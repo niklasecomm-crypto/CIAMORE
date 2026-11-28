@@ -1079,12 +1079,27 @@
 .ciamore-staffel { margin: 22px 0 6px; }
 .ciamore-staffel[hidden] { display: none !important; }
 
-.ciamore-staffel-head {
-  display: flex; align-items: baseline; gap: 9px;
-  margin: 0 2px 6px; flex-wrap: wrap;
+/* Eigener heller Block, damit die Staffel als zusammenhaengendes
+   Element gelesen wird und nicht als loser Text ueber dem Raster. */
+.ciamore-staffel-panel {
+  background: #f9f8f5; border-radius: 18px; padding: 20px 22px 14px;
 }
-.ciamore-staffel-head b { font-size: 15px; font-weight: 700; color: #1e1e1e; }
-.ciamore-staffel-head span { font-size: 13px; color: #6b655d; }
+
+.ciamore-staffel-head { text-align: center; margin: 0 0 4px; }
+.ciamore-staffel-head .cs-titel {
+  font-size: 17px; font-weight: 800; letter-spacing: -.3px;
+  color: #1e1e1e; line-height: 1.25;
+}
+/* Wechselt mit dem Stand des Kunden: sagt, wie viele Teile bis zur
+   naechsten Stufe fehlen und was der Schritt kostet. */
+.ciamore-staffel-head .cs-hinweis {
+  font-size: 12.5px; color: #6b655d; margin-top: 3px; line-height: 1.35;
+  /* Zwei Zeilen fest reservieren. Die Saetze sind je nach Stufe
+     unterschiedlich lang, und auf schmalen Handys brach mal einer um
+     und mal nicht. Dadurch ruckte das Produktraster um 15 px. */
+  min-height: 2.7em;
+}
+.ciamore-staffel-head .cs-hinweis b { color: #1e1e1e; font-weight: 700; }
 
 /* Die Schiene liegt hinter den Punkten. Ihre Breite wird vom Skript
    gesetzt: sie laeuft vom Mittelpunkt der ersten bis zum Mittelpunkt
@@ -1180,13 +1195,15 @@
   .ciamore-staffel-step .cs-plus { font-size: 10px; }
   .ciamore-staffel-step .cs-price { font-size: 16.5px; line-height: 24px; }
   .ciamore-staffel-step.is-active .cs-price { font-size: 18.5px; line-height: 24px; }
-  .ciamore-staffel-head { gap: 0 8px; margin-bottom: 6px; }
+  .ciamore-staffel-panel { padding: 15px 12px 10px; border-radius: 15px; }
+  .ciamore-staffel-head { margin-bottom: 3px; }
+  .ciamore-staffel-head .cs-titel { font-size: 15px; }
+  .ciamore-staffel-head .cs-hinweis { font-size: 11.5px; }
   /* Fahne etwas kleiner, aber IMMER mittig ueber ihrem Punkt. Sie darf
      seitlich in die Nachbarspalte ragen, dort steht nichts. Buendig
      ausrichten waere falsch: dann sitzt sie sichtbar schief ueber dem
      Punkt, und genau das faellt an der ersten und letzten Stufe auf. */
   .ciamore-staffel-step .cs-tag { font-size: 9.5px; padding: 3px 8px; letter-spacing: .3px; }
-  .ciamore-staffel-head span { font-size: 12px; }
 }
 </style>
 
@@ -1236,9 +1253,26 @@
       return isFinite(n) ? n : 0;
     }
 
+    /* "189,40 \u20ac" -> 189.4. Liefert NaN, wenn nichts Brauchbares dasteht. */
+    function preisLesen(text) {
+      var t = String(text || '').replace(/[^0-9.,]/g, '');
+      if (!t) return NaN;
+      t = t.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+      return parseFloat(t);
+    }
+
+    function teile(n) { return n === 1 ? '1 Teil' : n + ' Teile'; }
+
+    function setzeText(el, txt) {
+      if (el && el.textContent !== txt) el.textContent = txt;
+    }
+
     function html(st) {
-      var h = '<div class="ciamore-staffel-head"><b>Deine Staffel</b>'
-            + '<span>je mehr Teile, desto g\u00fcnstiger pro St\u00fcck</span></div>';
+      var h = '<div class="ciamore-staffel-panel">'
+            +   '<div class="ciamore-staffel-head">'
+            +     '<div class="cs-titel"></div>'
+            +     '<div class="cs-hinweis"></div>'
+            +   '</div>';
       /* Schiene: die Linie laeuft nur von Punktmitte zu Punktmitte, also
          auf jeder Seite eine halbe Spalte eingerueckt. */
       var halb = (100 / (2 * st.length)).toFixed(4);
@@ -1261,8 +1295,11 @@
         } else {
           preis = '-' + Math.round(s1.wert) + '%';
         }
+        /* Auf der letzten Stufe gibt es nichts mehr zu holen, deshalb
+           heisst die Fahne dort "Bestpreis" statt "Dein Set". */
+        var fahne = (i === st.length - 1) ? 'Bestpreis' : 'Dein Set';
         h += '<div class="ciamore-staffel-step">'
-           +   '<span class="cs-tag">Dein Set</span>'
+           +   '<span class="cs-tag">' + fahne + '</span>'
            +   '<span class="cs-dot"></span>'
            +   '<div class="cs-n">' + s1.menge + ' Teile</div>'
            +   '<div class="cs-price">' + preis + '</div>'
@@ -1270,7 +1307,52 @@
            +   '<div class="cs-plus">' + plus + '</div>'
            + '</div>';
       }
-      return h + '</div></div>';
+      return h + '</div></div></div>';
+    }
+
+    /* Ueberschrift und Hinweis haengen davon ab, wo der Kunde steht.
+       Unten in der Staffel treibt der Hinweis ihn eine Stufe hoeher,
+       auf der letzten Stufe wird daraus ein Lob. */
+    function texte(st, n, aktiv) {
+      var letzte = st.length - 1;
+
+      if (aktiv === letzte) {
+        var s1 = st[letzte];
+        var satz = teile(s1.menge) + ' f\u00fcr ' + eurKurz(s1.wert) + '.';
+        if (s1.typ === 'fixed_price') {
+          var proTeil = s1.wert / s1.menge;
+          var vorher = preisLesen((document.querySelector('.bogos-bp-total-original-price') || {}).textContent);
+          satz = teile(s1.menge) + ' f\u00fcr ' + eurKurz(s1.wert);
+          satz += (isFinite(vorher) && vorher > s1.wert)
+            ? ', jedes Teil ' + eur2(proTeil) + ' statt ' + eur2(vorher / s1.menge) + '.'
+            : ', macht ' + eur2(proTeil) + ' pro Teil.';
+        }
+        return { titel: 'Stark kombiniert. G\u00fcnstiger wird es nicht.', hinweis: satz };
+      }
+
+      var titel = 'Je mehr du kombinierst, desto g\u00fcnstiger';
+      var naechste = st[aktiv + 1];
+      var fehlt = naechste.menge - n;
+
+      /* Noch unterhalb der ersten Stufe: es gibt keinen Aufpreis zu
+         nennen, also sagen wir, wo die Staffel anfaengt. Bei leerem Set
+         als Einladung, sonst als Countdown auf die erste Stufe.
+         Achtung Dativ: "ab 3 TeilEN", nicht "ab 3 Teile". */
+      if (aktiv < 0) {
+        var ersteStufe = teile(naechste.menge) + ' f\u00fcr ' + eurKurz(naechste.wert);
+        return { titel: titel, hinweis: n > 0
+          ? 'Noch ' + teile(fehlt) + ' bis zur ersten Stufe: ' + ersteStufe + '.'
+          : 'Ab ' + naechste.menge + ' Teilen geht es los: ' + ersteStufe
+            + ', je ' + eur2(naechste.wert / naechste.menge) + '.' };
+      }
+
+      var ziel = (aktiv + 1 === letzte) ? 'bis zum Bestpreis' : 'bis ' + eurKurz(naechste.wert);
+      var hinweis = 'Noch ' + teile(fehlt) + ' ' + ziel;
+      if (naechste.typ === 'fixed_price' && st[aktiv].typ === 'fixed_price') {
+        var mehr = naechste.wert - st[aktiv].wert;
+        if (mehr > 0) hinweis += ', und das kostet nur ' + eurKurz(mehr) + ' mehr';
+      }
+      return { titel: titel, hinweis: hinweis + '.' };
     }
 
     /* Darf beliebig oft laufen. Schreibt nur, wenn sich wirklich etwas
@@ -1311,6 +1393,10 @@
           : '0%';
         if (fill.style.width !== anteil) fill.style.width = anteil;
       }
+
+      var t = texte(st, n, aktiv);
+      setzeText(box.querySelector('.cs-titel'), t.titel);
+      setzeText(box.querySelector('.cs-hinweis'), t.hinweis);
     }
 
     /* Der Observer feuert bei jeder DOM-Änderung, und BOGOS baut viel um.
