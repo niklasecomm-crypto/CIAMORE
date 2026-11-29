@@ -1174,48 +1174,6 @@ body.bundle-xmas .ciamore-feature-badge img[alt="Rückgaberecht"] {
           mask-image: url('https://cdn.shopify.com/s/files/1/0877/8157/2952/files/3_5e648fb8-7ee2-4c76-8940-ed6064cee137_800x800.png?v=1777708320') !important;
 }
 
-/* =====================================================================
-   X-MAS: STAFFEL-LEISTE MIT GOLDAKZENTEN
-
-   Die Leiste selbst steht in snippets/freegifts-snippet.liquid und ist
-   fuer alle Bundles gleich. Hier nur die Farbakzente fuer X-Mas, damit
-   sie zum Banner darueber passt. Heller Grund bleibt, Preise bleiben
-   schwarz: das ist die Zeile, die gelesen werden muss.
-   ===================================================================== */
-body.bundle-xmas .ciamore-staffel-panel {
-  background: #faf7f0;
-  /* Als inset, damit die Leiste nicht um 2px waechst. */
-  box-shadow: inset 0 0 0 1px rgba(186,146,66,.30);
-}
-
-/* Zurueckgelegter Teil der Schiene in Gold statt Schwarz. */
-body.bundle-xmas .ciamore-staffel-schiene .cs-fill {
-  background: linear-gradient(90deg, #a9792c 0%, #dcb55e 55%, #c79a46 100%);
-}
-
-/* Erreichte Stufen: Punkt in dunklem Gold, Haken bleibt weiss. */
-body.bundle-xmas .ciamore-staffel-step.is-done .cs-dot {
-  background: #a9792c; border-color: #a9792c;
-}
-/* Aktuelle Stufe. Der innere Ring muss die Farbe des Panels haben,
-   sonst sitzt ein weisser Hof auf dem warmen Grund. */
-body.bundle-xmas .ciamore-staffel-step.is-active .cs-dot {
-  background: #8a6420; border-color: #8a6420;
-  box-shadow: 0 0 0 3px #faf7f0, 0 0 0 4.5px #8a6420;
-}
-
-/* Die Fahne bekommt denselben Folienverlauf wie die Kennzeile oben.
-   Gilt fuer "Dein Set" und "Bestpreis" gleichermassen, die beiden
-   bleiben also untereinander identisch. */
-body.bundle-xmas .ciamore-staffel-step .cs-tag {
-  background: linear-gradient(100deg, #b58d2e 0%, #fffdf2 47%, #c49a46 100%);
-  color: #211704;
-}
-/* Weisser Haken waere auf dem hellen Verlauf nicht zu sehen. */
-body.bundle-xmas .ciamore-staffel-step .cs-tag .cs-hk path {
-  stroke: #211704;
-}
-
 /* ===================== NEW YEAR GLOW: MENÜ ===================== */
 /* Schwarze Schrift mit Funkeln: Buchstaben und Unterstrich sind mit dem
    Glitzer vom Banner gefüllt (fein, 260px). Gilt für Desktop-Leiste,
