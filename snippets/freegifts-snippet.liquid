@@ -1245,8 +1245,31 @@
       return null;
     }
 
-    /* Wie viele Teile liegen gerade im Bundle */
+    /* Wie viele Teile liegen gerade im Bundle.
+
+       NICHT ueber den Zaehler von BOGOS (.bogos-bp-widget-count): der
+       bleibt beim Entfernen des letzten Teils auf "1" stehen, obwohl
+       das Bundle leer ist. Am 29.11.2026 im Shop nachgestellt: keine
+       einzige Zeile im Panel, Summe 0,00 EUR, Zaehler trotzdem "1".
+
+       Verlaesslich sind die Mengenfelder im Panel. Es gibt genau eins
+       je gewaehlter Zeile, sein Wert ist die Stueckzahl, und bei
+       geleertem Bundle gibt es keins. Sie stehen nur im Panel, nicht
+       in den Produktkacheln, deshalb die Suche darauf eingrenzen. */
     function anzahl() {
+      var panel = document.querySelector('.bogos-bp-widget-container');
+      if (panel) {
+        var felder = panel.querySelectorAll('.bogos-bp-quantity-input');
+        var summe = 0;
+        for (var i = 0; i < felder.length; i++) {
+          var v = parseInt(String(felder[i].value || '').replace(/\D/g, ''), 10);
+          /* Zeile ohne lesbare Menge (z. B. waehrend der Kunde tippt)
+             zaehlt als ein Teil, die Zeile existiert ja. */
+          summe += (isFinite(v) && v > 0) ? v : 1;
+        }
+        return summe;
+      }
+      /* Panel noch nicht gebaut: dann ist der Zaehler das Beste, was da ist. */
       var el = document.querySelector('.bogos-bp-widget-count');
       if (!el) return 0;
       var n = parseInt(String(el.textContent || '').replace(/\D/g, ''), 10);
@@ -1412,9 +1435,28 @@
 
     /* BOGOS baut die Seite nach, und fgData kommt teils später.
        Deshalb Observer plus ein paar begrenzte Nachversuche. */
+    /* Nach jeder Aktion des Kunden ein paar Mal nachfassen.
+
+       Zwei Gruende: BOGOS baut nach einem Klick asynchron um, und eine
+       Aenderung am Wert eines Eingabefelds loest ueberhaupt keine
+       DOM-Mutation aus. Der Beobachter allein wuerde die Mengen-Knoepfe
+       also verpassen. Kurze feste Kette statt Dauerschleife, damit die
+       Seite nicht dauerhaft Arbeit leistet. */
+    var nachlauf = [];
+    function nachfassen() {
+      for (var i = 0; i < nachlauf.length; i++) clearTimeout(nachlauf[i]);
+      nachlauf = [];
+      anstossen();
+      var zeiten = [150, 400, 800, 1500];
+      for (var k = 0; k < zeiten.length; k++) nachlauf.push(setTimeout(anstossen, zeiten[k]));
+    }
+
     function start() {
       zeichnen();
       new MutationObserver(anstossen).observe(document.body, { childList: true, subtree: true, characterData: true });
+      document.addEventListener('click', nachfassen, true);
+      document.addEventListener('input', nachfassen, true);
+      document.addEventListener('change', nachfassen, true);
       var n = 0;
       var t = setInterval(function () {
         zeichnen();
