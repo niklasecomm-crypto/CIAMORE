@@ -1209,11 +1209,29 @@
 .ciamore-staffel-step .cs-tag {
   visibility: hidden; position: absolute; top: 2px; left: 50%;
   transform: translateX(-50%); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px;
   background: #121212; color: #fff;
   font-size: 10px; font-weight: 700; letter-spacing: .4px;
   text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
 }
 .ciamore-staffel-step.is-active .cs-tag { visibility: visible; }
+/* Die beste Stufe nennt ihr Ziel dauerhaft, auch wenn der Kunde noch
+   weiter unten steht. Sonst waere die Leiste bis zum Schluss stumm
+   darueber, wohin sie eigentlich fuehrt. */
+.ciamore-staffel-step .cs-tag.ist-ziel { visibility: visible; }
+
+/* Haken hinter dem Text, erst wenn der Kunde wirklich angekommen ist.
+   Er sitzt in der Fahne, die absolut positioniert ist, deshalb
+   verschiebt die groessere Breite nichts im Raster. */
+.ciamore-staffel-step .cs-tag .cs-hk {
+  display: none; position: relative; width: 8px; height: 9px; flex: none;
+}
+.ciamore-staffel-step .cs-tag .cs-hk::after {
+  content: ""; position: absolute; left: 1px; top: 0;
+  width: 3px; height: 6px; border: solid #fff;
+  border-width: 0 1.6px 1.6px 0; transform: rotate(45deg);
+}
+.ciamore-staffel-step.is-active .cs-tag .cs-hk { display: inline-block; }
 
 @media (max-width: 749px) {
   .ciamore-staffel { margin: 16px 0 4px; }
@@ -1380,8 +1398,9 @@
       for (var i = 0; i < st.length; i++) {
         var s1 = st[i], preis, proTeil = '';
         /* Die Fahne erscheint nur auf der Stufe, auf der der Kunde steht.
-           Auf der letzten heisst sie "Bestpreis" statt "Dein Set", und
-           dort springt beim Erreichen das Konfetti dahinter hervor. */
+           Ausnahme ist die letzte: die traegt dauerhaft "Bestpreis", und
+           sobald der Kunde dort ankommt, bekommt sie einen Haken hinter
+           den Text und das Konfetti springt dahinter hervor. */
         var letzte = (i === st.length - 1);
         if (s1.typ === 'fixed_price') {
           preis = eurKurz(s1.wert);
@@ -1390,7 +1409,9 @@
           preis = '-' + Math.round(s1.wert) + '%';
         }
         h += '<div class="ciamore-staffel-step">'
-           +   '<span class="cs-tag">' + (letzte ? 'Bestpreis' : 'Dein Set') + '</span>'
+           +   (letzte
+                 ? '<span class="cs-tag ist-ziel">Bestpreis<i class="cs-hk"></i></span>'
+                 : '<span class="cs-tag">Dein Set</span>')
            +   '<span class="cs-dot"></span>'
            +   '<div class="cs-n">' + s1.menge + ' Teile</div>'
            +   '<div class="cs-price">' + preis + '</div>'
