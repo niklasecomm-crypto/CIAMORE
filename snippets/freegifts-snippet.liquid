@@ -1209,10 +1209,15 @@
 .ciamore-staffel-step .cs-tag {
   visibility: hidden; position: absolute; top: 2px; left: 50%;
   transform: translateX(-50%); white-space: nowrap;
-  display: inline-flex; align-items: center; gap: 4px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   background: #121212; color: #fff;
   font-size: 10px; font-weight: 700; letter-spacing: .4px;
   text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
+  /* Gleiche Mindestbreite fuer alle Fahnen. Schrift, Hoehe und Polster
+     waren schon identisch, nur machte das laengere Wort "Bestpreis" die
+     Fahne breiter und damit optisch groesser als "Dein Set". In em, damit
+     es auf dem Handy mit der kleineren Schrift mitschrumpft. */
+  min-width: 7.6em;
 }
 .ciamore-staffel-step.is-active .cs-tag { visibility: visible; }
 /* Die beste Stufe nennt ihr Ziel dauerhaft, auch wenn der Kunde noch
