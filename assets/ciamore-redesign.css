@@ -1041,8 +1041,9 @@ body.bundle-xmas .bogos-bundle-page-header {
   /* Kein echter Rahmen mehr. Die Linie zeichnet ::after als Verlauf,
      weil eine border nur eine Farbe kann. */
   border: 0 !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.07),
-              0 16px 34px -20px rgba(0,0,0,.6) !important;
+  /* Kein Schlagschatten und keine Glanzkante. Der Kasten steht nur auf
+     seiner Goldlinie. */
+  box-shadow: none !important;
 }
 
 /* Rahmen als Goldverlauf.
@@ -1068,8 +1069,10 @@ body.bundle-xmas .bogos-bundle-page-header::after {
 
 /* Kennzeile als goldene Pille statt nackter Zeile */
 body.bundle-xmas .bogos-bundle-page-header::before {
-  /* Zwei geschuetzte Leerzeichen, sonst klebt der Stern am X. */
-  content: "\2726\00a0\00a0X-MAS SPECIAL" !important;
+  /* Zwei geschuetzte Leerzeichen, sonst klebt der Stern am Wort.
+     Das Leerzeichen hinter \00a0 beendet das Hex-Escape. Ohne das
+     frisst CSS den naechsten Buchstaben mit, wenn der A bis F ist. */
+  content: "\2726\00a0 \00a0 WEIHNACHTSAKTION" !important;
   /* BOGOS setzt den Header auf display:flex/column. Damit ist das
      ::before ein Flex-Item und inline-block wird zu block blockifiziert,
      die Pille lief also ueber die volle Breite. align-self haelt sie
@@ -1166,6 +1169,48 @@ body.bundle-xmas .ciamore-feature-badge img[alt="Lifetime Care"] {
 body.bundle-xmas .ciamore-feature-badge img[alt="Rückgaberecht"] {
   -webkit-mask-image: url('https://cdn.shopify.com/s/files/1/0877/8157/2952/files/3_5e648fb8-7ee2-4c76-8940-ed6064cee137_800x800.png?v=1777708320') !important;
           mask-image: url('https://cdn.shopify.com/s/files/1/0877/8157/2952/files/3_5e648fb8-7ee2-4c76-8940-ed6064cee137_800x800.png?v=1777708320') !important;
+}
+
+/* =====================================================================
+   X-MAS: STAFFEL-LEISTE MIT GOLDAKZENTEN
+
+   Die Leiste selbst steht in snippets/freegifts-snippet.liquid und ist
+   fuer alle Bundles gleich. Hier nur die Farbakzente fuer X-Mas, damit
+   sie zum Banner darueber passt. Heller Grund bleibt, Preise bleiben
+   schwarz: das ist die Zeile, die gelesen werden muss.
+   ===================================================================== */
+body.bundle-xmas .ciamore-staffel-panel {
+  background: #faf7f0;
+  /* Als inset, damit die Leiste nicht um 2px waechst. */
+  box-shadow: inset 0 0 0 1px rgba(186,146,66,.30);
+}
+
+/* Zurueckgelegter Teil der Schiene in Gold statt Schwarz. */
+body.bundle-xmas .ciamore-staffel-schiene .cs-fill {
+  background: linear-gradient(90deg, #a9792c 0%, #dcb55e 55%, #c79a46 100%);
+}
+
+/* Erreichte Stufen: Punkt in dunklem Gold, Haken bleibt weiss. */
+body.bundle-xmas .ciamore-staffel-step.is-done .cs-dot {
+  background: #a9792c; border-color: #a9792c;
+}
+/* Aktuelle Stufe. Der innere Ring muss die Farbe des Panels haben,
+   sonst sitzt ein weisser Hof auf dem warmen Grund. */
+body.bundle-xmas .ciamore-staffel-step.is-active .cs-dot {
+  background: #8a6420; border-color: #8a6420;
+  box-shadow: 0 0 0 3px #faf7f0, 0 0 0 4.5px #8a6420;
+}
+
+/* Die Fahne bekommt denselben Folienverlauf wie die Kennzeile oben.
+   Gilt fuer "Dein Set" und "Bestpreis" gleichermassen, die beiden
+   bleiben also untereinander identisch. */
+body.bundle-xmas .ciamore-staffel-step .cs-tag {
+  background: linear-gradient(100deg, #8a6420 0%, #fffdf2 47%, #a97f2f 100%);
+  color: #211704;
+}
+/* Weisser Haken waere auf dem hellen Verlauf nicht zu sehen. */
+body.bundle-xmas .ciamore-staffel-step .cs-tag .cs-hk path {
+  stroke: #211704;
 }
 
 /* ===================== NEW YEAR GLOW: MENÜ ===================== */
