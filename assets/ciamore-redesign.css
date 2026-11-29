@@ -1088,10 +1088,13 @@ body.bundle-xmas .bogos-bundle-page-header::before {
      Schrift fuer Metriken mitbringt. Gehoert zur Schriftgroesse 11px:
      wer die aendert, muss die Hoehe mitziehen. */
   line-height: 1 !important;
-  height: 21px !important;
+  /* 19 + 4 Abstand + 8 Eigenabstand des Titels = 31, genau so viel wie
+     die Kennzeile beim Black Week Bundle belegt (17 + 6 + 8). Damit
+     sind beide Kaesten gleich hoch, sofern der Titel einzeilig ist. */
+  height: 19px !important;
   padding: 0 12px !important;
   border-radius: 999px !important;
-  margin-bottom: 10px !important;
+  margin-bottom: 4px !important;
   box-shadow: 0 4px 14px -7px rgba(186,146,66,.95) !important;
 }
 
