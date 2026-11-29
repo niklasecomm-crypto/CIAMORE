@@ -1158,17 +1158,27 @@
   color: #1e1e1e; margin-top: 1px; line-height: 28px;
 }
 .ciamore-staffel-step .cs-per { font-size: 11px; color: #8b857c; margin-top: 2px; }
-/* Aufpreis zur Stufe darunter. Die Zeile wird immer gerendert, damit alle
-   Stufen gleich hoch bleiben und beim Wechsel nichts springt. */
-.ciamore-staffel-step .cs-plus {
-  font-size: 11.5px; font-weight: 700; color: #a9792c;
-  margin-top: 2px; min-height: 1.35em;
+/* Markierung der besten Stufe.
+
+   Hier stand frueher der Aufpreis zur Stufe darunter: +10 EUR, +10 EUR,
+   +4 EUR. Zwei gleiche Werte untereinander sahen nach Fehler aus. Der
+   wichtigere Grund fuer den Wegfall: kein Wert auf der Leiste darf sein
+   Hoch in der Mitte haben, sonst liest sich eine mittlere Stufe wie die
+   beste Wahl. Uebrig bleibt das Ziel. Das Argument fuer den naechsten
+   Schritt steht oben im Hinweis, wo es sich auf den Stand des Kunden
+   bezieht und immer nach vorne zeigt.
+
+   Die Zeile wird auf jeder Stufe gerendert, damit alle gleich hoch sind. */
+.ciamore-staffel-step .cs-best {
+  font-size: 10px; font-weight: 800; letter-spacing: .5px;
+  text-transform: uppercase; color: #a9792c;
+  margin-top: 3px; min-height: 1.5em;
 }
-/* Hinter dem Kunden liegende Stufen treten zurueck, der Aufpreis dort
-   interessiert nicht mehr. Kein display:none, sonst verrutscht die Spalte. */
+/* Hinter dem Kunden liegende Stufen treten zurueck. */
 .ciamore-staffel-step.is-done .cs-price { color: #a39d94; }
-.ciamore-staffel-step.is-done .cs-plus,
-.ciamore-staffel-step.is-active .cs-plus { visibility: hidden; }
+/* Steht der Kunde selbst auf der besten Stufe, sagt das schon die Fahne
+   darueber. Dann die zweite Nennung weg, Platz behalten. */
+.ciamore-staffel-step.is-active .cs-best { visibility: hidden; }
 
 .ciamore-staffel-step.is-active .cs-n { color: #121212; font-weight: 700; }
 .ciamore-staffel-step.is-active .cs-price { font-size: 23px; line-height: 28px; color: #121212; }
@@ -1192,7 +1202,7 @@
   .ciamore-staffel-step.is-active .cs-dot { top: 34px; }
   .ciamore-staffel-step .cs-n,
   .ciamore-staffel-step .cs-per,
-  .ciamore-staffel-step .cs-plus { font-size: 10px; }
+  .ciamore-staffel-step .cs-best { font-size: 9px; letter-spacing: .4px; }
   .ciamore-staffel-step .cs-price { font-size: 16.5px; line-height: 24px; }
   .ciamore-staffel-step.is-active .cs-price { font-size: 18.5px; line-height: 24px; }
   .ciamore-staffel-panel { padding: 15px 12px 10px; border-radius: 15px; }
@@ -1305,29 +1315,24 @@
          +   '</div>'
          +   '<div class="ciamore-staffel-grid" style="--cs-spalten:' + st.length + '">';
       for (var i = 0; i < st.length; i++) {
-        var s1 = st[i], preis, proTeil = '', plus = '';
+        var s1 = st[i], preis, proTeil = '';
+        /* Auf der letzten Stufe gibt es nichts mehr zu holen. Sie traegt
+           deshalb die Marke "Bestpreis", und wenn der Kunde dort steht,
+           heisst auch die Fahne so statt "Dein Set". */
+        var letzte = (i === st.length - 1);
         if (s1.typ === 'fixed_price') {
           preis = eurKurz(s1.wert);
           proTeil = 'je ' + eur2(s1.wert / s1.menge);
-          /* Aufpreis gegen\u00fcber der Stufe darunter. Wird per CSS nur auf
-             Stufen gezeigt, die der Kunde noch vor sich hat. */
-          if (i > 0 && st[i - 1].typ === 'fixed_price') {
-            var diff = s1.wert - st[i - 1].wert;
-            if (diff > 0) plus = '+' + eurKurz(diff);
-          }
         } else {
           preis = '-' + Math.round(s1.wert) + '%';
         }
-        /* Auf der letzten Stufe gibt es nichts mehr zu holen, deshalb
-           heisst die Fahne dort "Bestpreis" statt "Dein Set". */
-        var fahne = (i === st.length - 1) ? 'Bestpreis' : 'Dein Set';
         h += '<div class="ciamore-staffel-step">'
-           +   '<span class="cs-tag">' + fahne + '</span>'
+           +   '<span class="cs-tag">' + (letzte ? 'Bestpreis' : 'Dein Set') + '</span>'
            +   '<span class="cs-dot"></span>'
            +   '<div class="cs-n">' + s1.menge + ' Teile</div>'
            +   '<div class="cs-price">' + preis + '</div>'
            +   (proTeil ? '<div class="cs-per">' + proTeil + '</div>' : '')
-           +   '<div class="cs-plus">' + plus + '</div>'
+           +   '<div class="cs-best">' + (letzte ? 'Bestpreis' : '') + '</div>'
            + '</div>';
       }
       return h + '</div></div></div>';
