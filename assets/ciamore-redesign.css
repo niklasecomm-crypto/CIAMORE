@@ -882,10 +882,11 @@ body:not(.cm-vip) .bogos-bundle-page-header {
   border: 1px solid rgba(201,164,92,.6) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 36px -18px rgba(0,0,0,.65), 0 10px 30px -22px rgba(201,164,92,.5) !important;
 }
-.cm-vip .bogos-bundle-page-header::before {
-  background: linear-gradient(155deg, #3a3a3a 0%, #0d0d0d 45%, #000 75%, #1a1a1a 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
-}
+/* Die Zeile "★ TOP-DEAL" hatte hier einen eigenen dunklen Verlauf als
+   Hintergrund. Weil das Pseudoelement display:block ist, lief der ueber
+   die volle Breite und unterschied sich minimal vom Verlauf des Banners
+   dahinter: sichtbar als schwarzer Kasten hinter der Zeile. Entfernt,
+   das Banner bringt seinen Hintergrund schon selbst mit. */
 .cm-vip .bogos-bundle-page-header .ciamore-feature-badge {
   background: linear-gradient(145deg, #2b2b2b 0%, #141414 60%, #0b0b0b 100%) !important;
   border: 0 !important;
@@ -899,6 +900,20 @@ body.bundle-blackweek .bogos-bundle-page-header {
   background: #0a0a0a !important;
   color: #fff !important;
 }
+/* =====================================================================
+   KENNZEILE UEBER DEM TITEL
+
+   Standard ist "Bundle". Das stand bei 3 FUER 69, MIX YOUR SET und
+   X-MAS gleichzeitig da und sagte nichts. Jede Aktion bekommt ihre
+   eigene Zeile, damit die Banner unterscheidbar sind.
+   ===================================================================== */
+.bundle-3for69 .bogos-bundle-page-header::before {
+  content: "\2605 DER KLASSIKER" !important;
+}
+.bundle-50off .bogos-bundle-page-header::before {
+  content: "\2726 FREI KOMBINIERBAR" !important;
+}
+
 .bundle-blackweek .bogos-bundle-page-header::before {
   content: "★ DEAL DES JAHRES" !important;
   color: #c9a45c !important;
