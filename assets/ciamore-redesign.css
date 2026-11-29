@@ -1238,6 +1238,11 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
   -webkit-background-clip: text !important; background-clip: text !important;
   -webkit-text-fill-color: transparent !important; color: transparent !important;
 }
+/* Die Chip-Sektion haengt jedem cm-chip--vip von sich aus einen Stern an
+   (daher der Stern bei Black Week und bei 5 fuer 79). X-Mas soll keinen.
+   Die Sektionsregel ist spezifischer als alles, was hier sinnvoll
+   schreibbar waere, deshalb !important. */
+.cm-chips .cm-xm-chip .cm-chip__label::before { content: none !important; }
 /* Hoehere Spezifitaet als die VIP-Default-Regel. */
 .cm-chips[data-v="text"] .cm-xm-chip.cm-chip--vip::after {
   height: 2.5px !important;
