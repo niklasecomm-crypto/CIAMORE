@@ -44,9 +44,9 @@
       beide Handymenues, Chip-Leiste und die Kacheln in der Sektion
       "Bau dir deinen Stack.".
 
-   2. In dieselbe Sektion kommt eine X-Mas-Kachel, sonst bliebe dort
-      eine leere Reihe. Sie wird aus einer vorhandenen Karte geklont,
-      damit sie alle Styles erbt.
+   2. Die Sektion "Bau dir deinen Stack." wird ausgeblendet und
+      daneben eine Kopie davon gestellt, die nur die X-Mas-Kachel
+      enthaelt. Die echte Sektion bleibt dabei unangetastet.
 
    3. Auf den drei Bundle-Pfaden steht statt der Seite eine kurze
       Nachricht mit dem richtigen Bundle-Namen. Nur im Zeitfenster,
@@ -93,12 +93,36 @@
     });
   }
 
-  /* ---------- 2. X-Mas-Kachel in die Bundle-Sektion ----------------- */
-  function kachelEinsetzen() {
-    var liste = document.querySelector('.cm-bp__list');
-    if (!liste || liste.querySelector('[data-cm-xmas-karte]')) return;
-    var vorlage = liste.querySelector('a.cm-bp__card');
-    if (!vorlage) return;
+  /* ---------- 2. Eigene X-Mas-Sektion ------------------------------- */
+  /* Die bestehende Sektion "Bau dir deinen Stack." wird komplett
+     ausgeblendet und daneben eine Kopie davon gestellt, die nur die
+     X-Mas-Kachel enthaelt. Die Kopie erbt alle Styles, sieht also
+     identisch aus, und an der echten Sektion wird nichts veraendert:
+     sie taucht nach der Aktion unberuehrt wieder auf. */
+  function sektionEinsetzen() {
+    var alt = document.querySelector('section.cm-bp:not([data-cm-xmas-sektion])');
+    if (!alt) return;
+    if (document.querySelector('[data-cm-xmas-sektion]')) {
+      alt.style.setProperty('display', 'none', 'important');
+      return;
+    }
+    var vorlage = alt.querySelector('.cm-bp__list a.cm-bp__card');
+    if (!vorlage) return;   /* Karten noch nicht da, naechster Durchlauf */
+
+    var neu = alt.cloneNode(true);
+    neu.setAttribute('data-cm-xmas-sektion', '1');
+    neu.removeAttribute('id');
+    neu.style.removeProperty('display');
+    neu.querySelectorAll('[id]').forEach(function (e) { e.removeAttribute('id'); });
+
+    /* Der Satz darunter schickt den Kunden durch mehrere Bundles. Mit
+       nur einem waere das falsch, deshalb hier eine passende Zeile. */
+    var copy = neu.querySelector('.cm-bp__copy');
+    if (copy) copy.textContent =
+      'Kombinier deine Lieblinge zu deinem eigenen Set. Ab 3 Teilen wird jedes Stück günstiger.';
+
+    var liste = neu.querySelector('.cm-bp__list');
+    liste.innerHTML = '';
 
     var k = vorlage.cloneNode(true);
     k.setAttribute('data-cm-xmas-karte', '1');
@@ -132,7 +156,9 @@
       }
       reihe.style.setProperty('--n', '3 + 1');
     }
-    liste.insertBefore(k, liste.firstChild);
+    liste.appendChild(k);
+    alt.insertAdjacentElement('afterend', neu);
+    alt.style.setProperty('display', 'none', 'important');
   }
 
   /* ---------- 3. Nachricht statt der Bundle-Seite ------------------- */
@@ -174,7 +200,7 @@
 
   function lauf() {
     try {
-      if (imFenster) { einstiegeWeg(); kachelEinsetzen(); }
+      if (imFenster) { einstiegeWeg(); sektionEinsetzen(); }
       nachrichtZeigen();
     } catch (e) {}
   }
