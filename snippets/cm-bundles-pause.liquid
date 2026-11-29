@@ -22,8 +22,7 @@
   var ALT = {
     '28202': 'Mix your Set',
     '28201': '5 für 79€',
-    '28353': '3 für 69€',
-    '36355': 'X-Mas Bundle'   /* NUR ZUM TESTEN, vor dem 10.12. wieder raus */
+    '28353': '3 für 69€'
   };
   var XMAS_URL   = '/apps/secomapp_freegifts_get_order/bundle/36355';
   var XMAS_START = '2026-12-10T00:01:00+01:00';
@@ -57,6 +56,10 @@
     document.querySelectorAll('a[href*="/bundle/"]').forEach(function (a) {
       if (!istAltesBundle(a.getAttribute('href'))) return;
       if (a.closest('p, .cm-faq__answer, .rte')) return;
+      /* Die selbst eingesetzte Aktions-Kachel nie verstecken. Greift nur,
+         falls spaeter mal die ID der laufenden Aktion versehentlich in
+         ALT landet, kostet aber nichts. */
+      if (a.hasAttribute('data-cm-xmas-karte')) return;
       var ziel = a.closest(HUELLE) || a;
       if (ziel.getAttribute('data-cm-pause') === '1') return;
       ziel.setAttribute('data-cm-pause', '1');
