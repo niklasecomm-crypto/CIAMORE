@@ -1559,3 +1559,67 @@
     }
   })();
 </script>
+
+<script>
+  /* ======================================================================
+     PRODUKTBILDER IM BUNDLE-RASTER VERKLEINERN
+
+     BOGOS haengt die Bilder im Raster in Originalgroesse ein, teils
+     4096 Pixel breit (Tennis Armband 337 KB, Pure Zirconia 220 KB, ...),
+     angezeigt werden sie mit rund 235 Pixeln. Shopifys Bildserver kann
+     auf Zuruf verkleinern, BOGOS fragt nur nicht danach. Wir haengen die
+     Breite nachtraeglich an die Adresse.
+
+     Gemessen am 29.11.2026: dasselbe Bild mit width=700 sind 38 KB statt
+     94 bis 337 KB. Die Bundle-Seiten wogen vorher 5,1 MB, der groesste
+     Inhalt stand auf dem Handy erst nach 20 Sekunden.
+
+     700 Pixel fuer ein 235-Pixel-Kaestchen ist bewusst grosszuegig, damit
+     auch auf dem schaerfsten Display nichts weich wirkt.
+
+     WICHTIG, nicht aendern ohne nachzusehen: Das gilt NUR fuer das Raster
+     (.bogos-bp-product-img). Klickt der Kunde ein Produkt an, oeffnet
+     BOGOS eine Detailansicht mit der Klasse .bogos-product-img, dort wird
+     das Bild 560 Pixel breit gezeigt und BOGOS liefert schon passende
+     1254 Pixel. Die wird hier nicht angefasst.
+     ====================================================================== */
+  (function () {
+    if (!/\/bundle\/\d+/.test(window.location.pathname)) return;
+
+    var BREITE = 700;
+
+    function kleiner(el) {
+      if (!el || el.getAttribute('data-cm-breite')) return;
+      el.setAttribute('data-cm-breite', '1');
+      var src = el.getAttribute('src') || '';
+      /* Nur Shopify-Bilder, und nur wenn noch keine Breite drinsteht. */
+      if (!src || src.indexOf('/cdn/shop/') === -1 || /[?&]width=/.test(src)) return;
+      el.setAttribute('src', src + (src.indexOf('?') === -1 ? '?' : '&') + 'width=' + BREITE);
+    }
+
+    function durchsuchen(wurzel) {
+      if (!wurzel || !wurzel.querySelectorAll) return;
+      var liste = wurzel.querySelectorAll('img.bogos-bp-product-img');
+      for (var i = 0; i < liste.length; i++) kleiner(liste[i]);
+    }
+
+    /* Sofort und ungedrosselt reagieren, nicht erst im naechsten Bild:
+       sonst hat der Browser den Download schon angestossen und das Bild
+       wuerde zweimal geladen. Deshalb hier bewusst kein requestAnimationFrame
+       wie bei der Staffel-Leiste, und nur die neu eingefuegten Knoten
+       ansehen statt jedes Mal die ganze Seite. */
+    new MutationObserver(function (eintraege) {
+      for (var i = 0; i < eintraege.length; i++) {
+        var neu = eintraege[i].addedNodes;
+        for (var j = 0; j < neu.length; j++) {
+          var k = neu[j];
+          if (k.nodeType !== 1) continue;
+          if (k.matches && k.matches('img.bogos-bp-product-img')) kleiner(k);
+          else durchsuchen(k);
+        }
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+
+    durchsuchen(document);
+  })();
+</script>
