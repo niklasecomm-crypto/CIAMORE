@@ -49,9 +49,8 @@
       damit sie alle Styles erbt.
 
    3. Auf den drei Bundle-Pfaden steht statt der Seite eine kurze
-      Nachricht mit dem richtigen Bundle-Namen. Das gilt auch
-      ausserhalb des Zeitfensters, falls ein Angebot mal aus einem
-      anderen Grund nicht laeuft und der Proxy eine 404 liefert. */
+      Nachricht mit dem richtigen Bundle-Namen. Nur im Zeitfenster,
+      siehe Kommentar an nachrichtZeigen. */
 (function () {
   var ALT = {
     '28202': 'Mix your Set',
@@ -138,10 +137,20 @@
 
   /* ---------- 3. Nachricht statt der Bundle-Seite ------------------- */
   function nachrichtZeigen() {
+    /* Nur im Zeitfenster, und das entscheidet Liquid.
+
+       Vorher stand hier zusaetzlich: zeige die Nachricht auch dann,
+       wenn kein BOGOS-Inhalt da ist, um eine 404 abzufangen. Das war
+       ein Fehler und hat eine laufende Bundle-Seite zerschossen. BOGOS
+       baut seine Seite per Skript, beim ersten Durchlauf ist also noch
+       nichts da. Die Funktion hielt das faelschlich fuer ein totes
+       Bundle und hat den Inhalt ersetzt, bevor BOGOS ueberhaupt
+       anfangen konnte. Es gibt keine zuverlaessige Art, "ist noch am
+       Laden" von "kommt nie" zu unterscheiden, deshalb entscheidet
+       allein das Datum. */
+    if (!imFenster) return;
     var id = istAltesBundle(window.location.pathname);
     if (!id) return;
-    /* Ausserhalb des Fensters nur dann, wenn wirklich nichts da ist. */
-    if (!imFenster && document.querySelector('.bogos-bundle-page-container')) return;
     if (document.querySelector('[data-cm-pause-seite]')) return;
 
     var ziel = document.querySelector('main .container, main, .main-content');
@@ -158,13 +167,7 @@
       + '<a class="cm-pause__sek" href="/">Oder zurück zur Startseite</a>';
     box.querySelector('.cm-pause__kenn').textContent = ALT[id];
     box.querySelector('.cm-pause__text').textContent =
-      imFenster ? 'Es ist ab dem 25. Dezember wieder für dich da.'
-                : 'Schau in den nächsten Tagen nochmal vorbei.';
-    if (!imFenster) {
-      var b = box.querySelector('.cm-pause__btn');
-      b.setAttribute('href', '/collections/besteller');
-      b.textContent = 'Zu den Bestsellern';
-    }
+      'Es ist ab dem 25. Dezember wieder für dich da.';
     ziel.innerHTML = '';
     ziel.appendChild(box);
   }
