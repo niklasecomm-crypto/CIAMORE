@@ -1590,10 +1590,25 @@
 
     function kleiner(el) {
       if (!el || el.getAttribute('data-cm-breite')) return;
-      el.setAttribute('data-cm-breite', '1');
+
       var src = el.getAttribute('src') || '';
+
+      /* Noch keine Adresse gesetzt: BOGOS fuellt sie gleich nach. Hier
+         NICHT als erledigt markieren, sonst entwischt uns das Bild,
+         wenn die Adresse kommt. Der Beobachter unten horcht dafuer auf
+         Aenderungen am src-Attribut. */
+      if (!src) return;
+
+      el.setAttribute('data-cm-breite', '1');
+
       /* Nur Shopify-Bilder, und nur wenn noch keine Breite drinsteht. */
-      if (!src || src.indexOf('/cdn/shop/') === -1 || /[?&]width=/.test(src)) return;
+      if (src.indexOf('/cdn/shop/') === -1 || /[?&]width=/.test(src)) return;
+
+      /* Laedt der Browser dieses Bild schon, waere ein Umschreiben
+         schaedlich: das grosse Bild kommt trotzdem an und das kleine
+         zusaetzlich. Dann lieber die Finger weglassen. */
+      if (el.currentSrc) return;
+
       el.setAttribute('src', src + (src.indexOf('?') === -1 ? '?' : '&') + 'width=' + BREITE);
     }
 
@@ -1610,7 +1625,16 @@
        ansehen statt jedes Mal die ganze Seite. */
     new MutationObserver(function (eintraege) {
       for (var i = 0; i < eintraege.length; i++) {
-        var neu = eintraege[i].addedNodes;
+        var e = eintraege[i];
+
+        /* Adresse wurde nachtraeglich gesetzt oder geaendert */
+        if (e.type === 'attributes') {
+          var z = e.target;
+          if (z.classList && z.classList.contains('bogos-bp-product-img')) kleiner(z);
+          continue;
+        }
+
+        var neu = e.addedNodes;
         for (var j = 0; j < neu.length; j++) {
           var k = neu[j];
           if (k.nodeType !== 1) continue;
@@ -1618,7 +1642,10 @@
           else durchsuchen(k);
         }
       }
-    }).observe(document.documentElement, { childList: true, subtree: true });
+    }).observe(document.documentElement, {
+      childList: true, subtree: true,
+      attributes: true, attributeFilter: ['src']
+    });
 
     durchsuchen(document);
   })();
