@@ -572,7 +572,7 @@ mobile-menu .header__logo__link--drawer figure,
   text-align: center !important;
 }
 .cm-vip .bogos-bundle-page-header::before {
-  content: "★ TOP-DEAL"; color: var(--cm-gold); opacity: 1 !important;
+  content: "TOP-DEAL"; color: var(--cm-gold); opacity: 1 !important;
   line-height: 14px !important; height: 14px !important; overflow: hidden !important;
 }
 .cm-vip .bogos-bp-header-title { color: #fff !important; }
@@ -908,10 +908,10 @@ body.bundle-blackweek .bogos-bundle-page-header {
    eigene Zeile, damit die Banner unterscheidbar sind.
    ===================================================================== */
 .bundle-3for69 .bogos-bundle-page-header::before {
-  content: "\2605 DER KLASSIKER" !important;
+  content: "DER KLASSIKER" !important;
 }
 .bundle-50off .bogos-bundle-page-header::before {
-  content: "\2726 FREI KOMBINIERBAR" !important;
+  content: "FREI KOMBINIERBAR" !important;
 }
 
 .bundle-blackweek .bogos-bundle-page-header::before {
@@ -1069,10 +1069,7 @@ body.bundle-xmas .bogos-bundle-page-header::after {
 
 /* Kennzeile als goldene Pille statt nackter Zeile */
 body.bundle-xmas .bogos-bundle-page-header::before {
-  /* Zwei geschuetzte Leerzeichen, sonst klebt der Stern am Wort.
-     Das Leerzeichen hinter \00a0 beendet das Hex-Escape. Ohne das
-     frisst CSS den naechsten Buchstaben mit, wenn der A bis F ist. */
-  content: "\2726\00a0 \00a0 WEIHNACHTSAKTION" !important;
+  content: "WEIHNACHTSAKTION" !important;
   /* BOGOS setzt den Header auf display:flex/column. Damit ist das
      ::before ein Flex-Item und inline-block wird zu block blockifiziert,
      die Pille lief also ueber die volle Breite. align-self haelt sie
@@ -1238,11 +1235,14 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
   -webkit-background-clip: text !important; background-clip: text !important;
   -webkit-text-fill-color: transparent !important; color: transparent !important;
 }
-/* Die Chip-Sektion haengt jedem cm-chip--vip von sich aus einen Stern an
-   (daher der Stern bei Black Week und bei 5 fuer 79). X-Mas soll keinen.
-   Die Sektionsregel ist spezifischer als alles, was hier sinnvoll
-   schreibbar waere, deshalb !important. */
-.cm-chips .cm-xm-chip .cm-chip__label::before { content: none !important; }
+/* Die Chip-Sektion haengt jedem cm-chip--vip von sich aus einen Stern an.
+   Weg bei X-Mas und bei 5 fuer 79, Black Week behaelt seinen. Die
+   Sektionsregel ist spezifischer als alles, was hier sinnvoll schreibbar
+   waere, deshalb !important. */
+.cm-chips .cm-xm-chip .cm-chip__label::before,
+.cm-chips .cm-chip--vip[href*="/bundle/28201"] .cm-chip__label::before {
+  content: none !important;
+}
 /* Hoehere Spezifitaet als die VIP-Default-Regel. */
 .cm-chips[data-v="text"] .cm-xm-chip.cm-chip--vip::after {
   height: 2.5px !important;
@@ -2130,6 +2130,13 @@ html body mobile-menu .drawer__main-menu > .sliderule__wrapper > mobile-sliderul
 /* Black Week: goldener Pfeil (nur solange die Black-Week-Zeile eingefügt ist) */
 html body mobile-menu .drawer__main-menu > .sliderule__wrapper.cm-bw-sliderow > .sliderow::after {
   color: #c9a45c; opacity: .85;
+}
+/* X-Mas: Pfeil mit demselben Goldverlauf wie die Schrift der Zeile. */
+html body mobile-menu .drawer__main-menu > .sliderule__wrapper.cm-xm-sliderow > .sliderow::after {
+  background: linear-gradient(92deg, #8a6220 0%, #d8b45e 30%, #a9792c 55%, #e9cf8a 75%, #7c561d 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  opacity: 1;
 }
 
 /* -- Unterkategorien: eine Spalte, kein Bild, klein & gesperrt -- */
