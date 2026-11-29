@@ -979,6 +979,119 @@ body.bundle-newyearglow .bogos-bundle-page-header {
 .bundle-newyearglow .bogos-bundle-page-header .ciamore-feature-badge span { color: #fff !important; }
 .bundle-newyearglow .bogos-bundle-page-header .ciamore-feature-badge img { filter: invert(1) !important; }
 
+
+/* =====================================================================
+   X-MAS BUNDLE BANNER (BOGOS-Bundle 36355)
+
+   Mitternachtsblauer Grund, jeder Akzent in Gold: Rahmen, Kennzeile,
+   Titel, Badge-Linien und Icons. Der Titel ist eine Folienpraegung mit
+   harter Kante in der Wortmitte, daher die beiden gleichen Stopps bei
+   47 % und 53 %.
+
+   Fuer eine spaetere Aktion (z. B. Ostern) reicht es, in
+   freegifts-snippet.liquid die Klasse umzubenennen und hier die
+   Goldtoene und den Hintergrundverlauf zu tauschen. Die Struktur
+   bleibt.
+
+   Goldton-Spickzettel dieser Variante:
+     Linie/Rahmen  #cfa94e
+     Kern (Glow)   186,146,66
+     Textgold      #e8cd8c
+   ===================================================================== */
+body.bundle-xmas .bogos-bundle-page-header {
+  position: relative !important;
+  overflow: hidden !important;
+  color: #fff !important;
+  /* Goldstaub liegt als eigene Hintergrundebenen oben drauf. So braucht
+     es kein ::after, das sonst mit der Kennzeile um die Ebene streitet. */
+  background:
+    radial-gradient(circle 1.8px at 44% 25%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 12% 74%, rgba(246,224,164,0.34), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 77% 13%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.8px at 14% 61%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.8px at 33% 17%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 75% 21%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.8px at 76% 80%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 31% 11%, rgba(246,224,164,0.34), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 56% 24%, rgba(246,224,164,0.34), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 74% 29%, rgba(246,224,164,0.26), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 50% 18%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.8px at 82% 32%, rgba(246,224,164,0.44), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.8px at 43% 65%, rgba(246,224,164,0.34), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 41% 37%, rgba(246,224,164,0.26), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.4px at 13% 79%, rgba(246,224,164,0.44), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.4px at 46% 63%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.8px at 18% 71%, rgba(246,224,164,0.26), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.8px at 46% 25%, rgba(246,224,164,0.44), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 8% 91%, rgba(246,224,164,0.34), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.8px at 46% 50%, rgba(246,224,164,0.44), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.4px at 11% 17%, rgba(246,224,164,0.44), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 92% 91%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.8px at 96% 45%, rgba(246,224,164,0.34), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.4px at 94% 55%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 62% 51%, rgba(246,224,164,0.18), rgba(246,224,164,0) 100%),
+    radial-gradient(circle 1.0px at 66% 13%, rgba(246,224,164,0.34), rgba(246,224,164,0) 100%),
+    /* Schein in festen px, nicht in Prozent: sonst zieht er sich auf
+       dem Desktop ueber die ganze Breite auseinander und ist weg.
+       Der Grundverlauf laeuft senkrecht, damit das Blau auch im
+       sehr breiten Kasten oben steht und nicht nach links rutscht. */
+    radial-gradient(640px 320px at 50% -60px, rgba(186,146,66,.26), rgba(186,146,66,0) 70%),
+    linear-gradient(180deg, #1c2639 0%, #0e1422 55%, #06080f 100%) !important;
+  background-clip: padding-box !important;
+  /* Deckende Linie. Gold mit halber Deckkraft auf Dunkel wird braun. */
+  border: 1px solid #cfa94e !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07),
+              0 16px 34px -20px rgba(0,0,0,.6) !important;
+}
+
+/* Kennzeile als goldene Pille statt nackter Zeile */
+body.bundle-xmas .bogos-bundle-page-header::before {
+  /* Zwei geschuetzte Leerzeichen, sonst klebt der Stern am X. */
+  content: "\2726\00a0\00a0X-MAS SPECIAL" !important;
+  display: inline-block !important;
+  background: linear-gradient(100deg, #8a6420 0%, #fffdf2 47%, #a97f2f 100%) !important;
+  color: #211704 !important;
+  opacity: 1 !important;
+  font-size: 11px !important;
+  letter-spacing: .14em !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 4px 14px -7px rgba(186,146,66,.95) !important;
+}
+
+/* Titel: Goldfolie mit harter Kante */
+body.bundle-xmas .bogos-bp-header-title {
+  background: linear-gradient(94deg,
+    #6f4c16 0%, #b08a39 18%, #e7c877 34%, #fffdf2 47%,
+    #fffdf2 53%, #dcb55e 66%, #a97f2f 82%, #6f4c16 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent !important;
+}
+
+body.bundle-xmas .bogos-bp-header-subtitle {
+  color: rgba(234,230,219,.70) !important;
+  opacity: 1 !important;
+  text-wrap: balance;
+  max-width: 34em; margin-left: auto !important; margin-right: auto !important;
+}
+
+body.bundle-xmas .bogos-bundle-page-header .ciamore-feature-badge {
+  background: rgba(186,146,66,.07) !important;
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1px rgba(186,146,66,.45) !important;
+}
+body.bundle-xmas .bogos-bundle-page-header .ciamore-feature-badge span {
+  color: #f4efe3 !important;
+}
+/* Die Badge-Icons sind schwarze PNGs. invert(1) wuerde sie weiss machen,
+   diese Kette faerbt sie stattdessen auf #e8cd8c. Im Browser gegen eine
+   Flaeche in #e8cd8c geprueft: Abweichung 0/2/1 von 255. */
+body.bundle-xmas .bogos-bundle-page-header .ciamore-feature-badge img {
+  filter: brightness(0) saturate(100%) invert(47%) sepia(98%) saturate(444%)
+          hue-rotate(-37deg) brightness(200%) contrast(82%) !important;
+}
+
 /* ===================== NEW YEAR GLOW: MENÜ ===================== */
 /* Schwarze Schrift mit Funkeln: Buchstaben und Unterstrich sind mit dem
    Glitzer vom Banner gefüllt (fein, 260px). Gilt für Desktop-Leiste,
