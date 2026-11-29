@@ -1071,19 +1071,25 @@ body.bundle-xmas .bogos-bundle-page-header::before {
      ::before ein Flex-Item und inline-block wird zu block blockifiziert,
      die Pille lief also ueber die volle Breite. align-self haelt sie
      auf Inhaltsbreite und mittig. */
-  display: inline-block !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   align-self: center !important;
   background: linear-gradient(100deg, #8a6420 0%, #fffdf2 47%, #a97f2f 100%) !important;
   color: #211704 !important;
   opacity: 1 !important;
   font-size: 11px !important;
   letter-spacing: .14em !important;
-  /* Ohne feste Zeilenhoehe blaeht das Sternzeichen die Zeilenbox auf
-     (es kommt aus einer Fallback-Schrift mit hohen Metriken) und die
-     Pille wird 32px statt 21px hoch. Das allein machte den Kasten
-     13px hoeher als den vom Black Week Bundle. */
-  line-height: 1.2 !important;
-  padding: 4px 12px !important;
+  /* Das Sternzeichen kommt aus einer Fallback-Schrift. Deren Grundlinie
+     liegt so anders, dass die Zeilenbox selbst mit fester line-height
+     aufgeht: die Pille wurde 32px statt 21px hoch, und genau das machte
+     den Kasten hoeher als den vom Black Week Bundle. Eine feste Hoehe
+     plus Flex-Zentrierung schliesst das aus, egal was die Fallback-
+     Schrift fuer Metriken mitbringt. Gehoert zur Schriftgroesse 11px:
+     wer die aendert, muss die Hoehe mitziehen. */
+  line-height: 1 !important;
+  height: 21px !important;
+  padding: 0 12px !important;
   border-radius: 999px !important;
   margin-bottom: 10px !important;
   box-shadow: 0 4px 14px -7px rgba(186,146,66,.95) !important;
