@@ -1,0 +1,154 @@
+<script>
+/* Die drei Dauer-Bundles pausieren, solange die Weihnachtsaktion laeuft.
+
+   Drei Dinge passieren hier:
+
+   1. Alle Einstiege zu Mix your Set, 5 fuer 79 und 3 fuer 69 werden
+      ausgeblendet: Header-Menue, beide Handymenues, Chip-Leiste und die
+      Kacheln in der Sektion "Bau dir deinen Stack.".
+
+   2. In dieselbe Sektion kommt eine X-Mas-Kachel, sonst bliebe dort eine
+      leere Reihe. Sie wird aus einer vorhandenen Karte geklont, damit sie
+      alle Styles erbt.
+
+   3. Wer trotzdem auf einem der drei Bundle-Pfade landet, ueber Google,
+      eine alte Mail oder ein Lesezeichen, sieht statt der 404-Seite eine
+      kurze Nachricht mit dem richtigen Bundle-Namen.
+
+   Die Angebote selbst sind in BOGOS terminiert (Ende 9.12. 23:59). Ohne
+   aktives Angebot liefert der App-Proxy eine 404, darauf setzt Punkt 3
+   auf. Dieses Snippet macht also nichts scharf, es raeumt nur auf. */
+(function () {
+  var ALT = {
+    '28202': 'Mix your Set',
+    '28201': '5 für 79€',
+    '28353': '3 für 69€',
+    '36355': 'X-Mas Bundle'   /* NUR ZUM TESTEN, vor dem 10.12. wieder raus */
+  };
+  var XMAS_URL   = '/apps/secomapp_freegifts_get_order/bundle/36355';
+  var XMAS_START = '2026-12-10T00:01:00+01:00';
+  /* Das Ende liegt bewusst am 25.12. mittags, nicht am 24.12. um Mitternacht.
+     Die drei Angebote werden erst am Morgen des 25. wieder aktiviert, und in
+     der Luecke dazwischen soll weiter die Nachricht stehen statt einer 404. */
+  var XMAS_ENDE  = '2026-12-25T12:00:00+01:00';
+
+  var jetzt      = Date.now();
+  var imFenster  = jetzt >= new Date(XMAS_START).getTime()
+                && jetzt <= new Date(XMAS_ENDE).getTime();
+
+  /* Vorschau: ?cm-pause-vorschau=1 an eine beliebige Shop-URL haengen
+     zeigt den Zustand waehrend der Aktion, egal welches Datum. Betrifft
+     nur den eigenen Seitenaufruf, aendert nichts am Shop. Praktisch, um
+     vorher zu pruefen, wie die Startseite und die Menues dann aussehen. */
+  if (window.location.search.indexOf('cm-pause-vorschau=1') !== -1) imFenster = true;
+
+  function istAltesBundle(href) {
+    var m = String(href || '').match(/\/bundle\/(\d+)/);
+    return (m && ALT[m[1]]) ? m[1] : null;
+  }
+
+  /* ---------- 1. Einstiege ausblenden ------------------------------- */
+  /* Fliesstext ist absichtlich ausgenommen: ein Link mitten in einer
+     FAQ-Antwort wird nicht versteckt, der fuehrt dann auf die Nachricht
+     aus Punkt 3. Einen Satz zu zerreissen waere schlimmer. */
+  var HUELLE = '.menu__item, .sliderule__wrapper, .cm-bp__card, .cm-chip';
+
+  function einstiegeWeg() {
+    document.querySelectorAll('a[href*="/bundle/"]').forEach(function (a) {
+      if (!istAltesBundle(a.getAttribute('href'))) return;
+      if (a.closest('p, .cm-faq__answer, .rte')) return;
+      var ziel = a.closest(HUELLE) || a;
+      if (ziel.getAttribute('data-cm-pause') === '1') return;
+      ziel.setAttribute('data-cm-pause', '1');
+      ziel.style.setProperty('display', 'none', 'important');
+    });
+  }
+
+  /* ---------- 2. X-Mas-Kachel in die Bundle-Sektion ----------------- */
+  function kachelEinsetzen() {
+    var liste = document.querySelector('.cm-bp__list');
+    if (!liste || liste.querySelector('[data-cm-xmas-karte]')) return;
+    var vorlage = liste.querySelector('a.cm-bp__card');
+    if (!vorlage) return;
+
+    var k = vorlage.cloneNode(true);
+    k.setAttribute('data-cm-xmas-karte', '1');
+    k.removeAttribute('data-cm-pause');
+    k.style.removeProperty('display');
+    k.classList.add('is-featured');
+    k.setAttribute('href', XMAS_URL);
+
+    var setze = function (sel, txt) {
+      var e = k.querySelector(sel);
+      if (e) e.textContent = txt;
+    };
+    setze('.cm-bp__label', 'X-Mas Bundle');
+    setze('.cm-bp__badge', 'Weihnachten');
+    setze('.cm-bp__price', 'ab 55 €');
+    setze('.cm-bp__per',   'ab 3 Pieces');
+
+    /* Plaetzchen auf drei stellen, das ist die kleinste Staffel. */
+    var reihe = k.querySelector('.cm-bp__pieces');
+    if (reihe) {
+      var plus  = reihe.querySelector('.cm-bp__piece--plus');
+      var slots = reihe.querySelectorAll('.cm-bp__slot');
+      for (var i = 3; i < slots.length; i++) slots[i].remove();
+      for (var j = slots.length; j < 3; j++) {
+        var neu = slots[0].cloneNode(true);
+        neu.textContent = '';
+        var s = document.createElement('span');
+        s.textContent = String(j + 1);
+        neu.appendChild(s);
+        reihe.insertBefore(neu, plus || null);
+      }
+      reihe.style.setProperty('--n', '3 + 1');
+    }
+    liste.insertBefore(k, liste.firstChild);
+  }
+
+  /* ---------- 3. Nachricht statt 404 -------------------------------- */
+  function nachrichtZeigen() {
+    var id = istAltesBundle(window.location.pathname);
+    if (!id) return;
+    if (document.querySelector('.bogos-bundle-page-container')) return;  /* laeuft doch */
+    if (document.querySelector('[data-cm-pause-seite]')) return;
+
+    var ziel = document.querySelector('main .container, main, .main-content');
+    if (!ziel) return;
+
+    var box = document.createElement('div');
+    box.setAttribute('data-cm-pause-seite', '1');
+    box.className = 'cm-pause';
+    box.innerHTML =
+        '<div class="cm-pause__kenn"></div>'
+      + '<h1 class="cm-pause__titel">Das Bundle ist demnächst<br>wieder verfügbar</h1>'
+      + '<p class="cm-pause__text"></p>'
+      + '<a class="cm-pause__btn" href="' + XMAS_URL + '">Zum X-Mas Bundle</a>'
+      + '<a class="cm-pause__sek" href="/">Oder zurück zur Startseite</a>';
+    box.querySelector('.cm-pause__kenn').textContent = ALT[id];
+    box.querySelector('.cm-pause__text').textContent =
+      imFenster ? 'Es ist ab dem 25. Dezember wieder für dich da.'
+                : 'Schau in den nächsten Tagen nochmal vorbei.';
+    if (!imFenster) {
+      var b = box.querySelector('.cm-pause__btn');
+      b.setAttribute('href', '/collections/besteller');
+      b.textContent = 'Zu den Bestsellern';
+    }
+    ziel.innerHTML = '';
+    ziel.appendChild(box);
+  }
+
+  function lauf() {
+    try {
+      if (imFenster) { einstiegeWeg(); kachelEinsetzen(); }
+      nachrichtZeigen();
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lauf);
+  else lauf();
+  /* Nachzuegler abfangen: Drawer und Sektionen werden teils spaeter gebaut. */
+  var n = 0;
+  var iv = setInterval(function () { lauf(); if (++n > 20) clearInterval(iv); }, 300);
+})();
+</script>

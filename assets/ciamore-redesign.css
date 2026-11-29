@@ -1223,6 +1223,39 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
 .cm-bw-sliderow .sliderow__title > span { font-weight: 700 !important; }
 .cm-bw-sliderow .sliderow__title > span::before { content: "★  "; }
 
+/* ===================== PAUSIERTES BUNDLE ===================== */
+/* Nachricht statt 404, wenn jemand ueber einen alten Link auf ein
+   gerade pausiertes Bundle kommt. Eingesetzt von
+   snippets/cm-bundles-pause.liquid. */
+.cm-pause {
+  max-width: 520px; margin: 0 auto; padding: 64px 24px 72px; text-align: center;
+}
+.cm-pause__kenn {
+  font-size: 11px; font-weight: 800; letter-spacing: .12em;
+  text-transform: uppercase; color: #a39d94; margin-bottom: 12px;
+}
+.cm-pause__titel {
+  font-family: var(--cm-display); font-weight: 800; font-size: 27px;
+  line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase;
+  color: var(--cm-ink);
+}
+.cm-pause__text {
+  font-size: 14px; line-height: 1.45; color: var(--cm-muted); margin-top: 11px;
+}
+.cm-pause__btn {
+  display: block; margin: 22px auto 0; max-width: 260px;
+  background: #121212; color: #fff; border-radius: 999px;
+  padding: 13px 20px; font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.cm-pause__sek {
+  display: block; margin-top: 13px; font-size: 12.5px;
+  color: #8b857c; text-decoration: underline;
+}
+@media (min-width: 750px) {
+  .cm-pause { padding: 88px 24px 96px; }
+  .cm-pause__titel { font-size: 34px; }
+}
+
 /* ===================== X-MAS: NAVIGATION ===================== */
 /* Eingefuegt von snippets/cm-nav-xmas.liquid. Gleiche Mechanik wie Black
    Week: normaler Unterstrich-Tab in Hoehe und Form wie die anderen, nur
