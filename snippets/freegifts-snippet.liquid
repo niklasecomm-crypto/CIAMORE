@@ -1213,11 +1213,18 @@
   background: #121212; color: #fff;
   font-size: 10px; font-weight: 700; letter-spacing: .4px;
   text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
-  /* Gleiche Mindestbreite fuer alle Fahnen. Schrift, Hoehe und Polster
-     waren schon identisch, nur machte das laengere Wort "Bestpreis" die
-     Fahne breiter und damit optisch groesser als "Dein Set". In em, damit
-     es auf dem Handy mit der kleineren Schrift mitschrumpft. */
-  min-width: 7.6em;
+  /* BEWUSST KEINE feste Mindestbreite.
+
+     Erst erzwungen, damit "Bestpreis" neben "Dein Set" nicht breiter
+     wirkt. Das war falsch: bei gleicher Pillenbreite hat das laengere
+     Wort weniger Luft zum Rand (53 px Text in 72 px statt 44 px in
+     72 px), dadurch wirkte seine Schrift gedraengter und kleiner,
+     obwohl sie pixelgenau gleich gross ist. Ausserdem stiessen die
+     beiden Pillen auf dem Handy fast aneinander.
+
+     Gleiche Breite und gleich viel Luft gehen bei unterschiedlich
+     langen Woertern nicht zusammen. Die Luft ist wichtiger, deshalb
+     bestimmt das Polster die Breite. */
 }
 .ciamore-staffel-step.is-active .cs-tag { visibility: visible; }
 /* Die beste Stufe nennt ihr Ziel dauerhaft, auch wenn der Kunde noch
