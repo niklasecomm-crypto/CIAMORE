@@ -1048,7 +1048,12 @@ body.bundle-xmas .bogos-bundle-page-header {
 body.bundle-xmas .bogos-bundle-page-header::before {
   /* Zwei geschuetzte Leerzeichen, sonst klebt der Stern am X. */
   content: "\2726\00a0\00a0X-MAS SPECIAL" !important;
+  /* BOGOS setzt den Header auf display:flex/column. Damit ist das
+     ::before ein Flex-Item und inline-block wird zu block blockifiziert,
+     die Pille lief also ueber die volle Breite. align-self haelt sie
+     auf Inhaltsbreite und mittig. */
   display: inline-block !important;
+  align-self: center !important;
   background: linear-gradient(100deg, #8a6420 0%, #fffdf2 47%, #a97f2f 100%) !important;
   color: #211704 !important;
   opacity: 1 !important;
