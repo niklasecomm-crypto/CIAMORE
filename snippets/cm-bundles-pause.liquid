@@ -1,44 +1,73 @@
+{%- comment -%}
+  Zeitfenster der Weihnachtsaktion, serverseitig bestimmt.
+
+  Bewusst hier in Liquid und nicht im Skript: so steht schon beim
+  Ausliefern der Seite fest, ob pausiert wird. Das hat zwei Vorteile.
+  Die Seite eines pausierten Bundles blitzt nicht kurz auf, bevor das
+  Skript sie ersetzt. Und eine falsch gestellte Uhr auf dem Geraet des
+  Kunden kann den Zustand nicht verschieben.
+{%- endcomment -%}
+{%- assign cm_jetzt = 'now'                       | date: '%s' | times: 1 -%}
+{%- assign cm_von   = '2026-12-10T00:01:00+01:00' | date: '%s' | times: 1 -%}
+{%- assign cm_bis   = '2026-12-25T00:01:00+01:00' | date: '%s' | times: 1 -%}
+{%- assign cm_pause = false -%}
+{%- if cm_jetzt >= cm_von and cm_jetzt < cm_bis -%}{%- assign cm_pause = true -%}{%- endif -%}
+
+{%- assign cm_ist_bundleseite = false -%}
+{%- if request.path contains '/bundle/28202'
+    or request.path contains '/bundle/28201'
+    or request.path contains '/bundle/28353' -%}
+  {%- assign cm_ist_bundleseite = true -%}
+{%- endif -%}
+
+{%- if cm_pause and cm_ist_bundleseite -%}
+  {%- comment -%}
+    Inhalt von BOGOS gar nicht erst zeigen. Steht im Kopf der Seite,
+    greift also vor dem ersten Rendern.
+  {%- endcomment -%}
+  <style>.bogos-bundle-page-container, .bogos-bundle-page-overlay { display: none !important; }</style>
+{%- endif -%}
+
 <script>
 /* Die drei Dauer-Bundles pausieren, solange die Weihnachtsaktion laeuft.
 
-   Drei Dinge passieren hier:
+   Mix your Set, 5 fuer 79 und 3 fuer 69 bleiben in BOGOS durchgehend
+   aktiv. Gesperrt werden sie hier im Theme, rein ueber das Datum. Das
+   ist Absicht: BOGOS kennt pro Angebot nur ein Zeitfenster, haette man
+   dort ein Enddatum gesetzt, muesste sie jemand von Hand wieder
+   einschalten. So laeuft der Wechsel in beide Richtungen von allein,
+   auf die Minute.
 
-   1. Alle Einstiege zu Mix your Set, 5 fuer 79 und 3 fuer 69 werden
-      ausgeblendet: Header-Menue, beide Handymenues, Chip-Leiste und die
-      Kacheln in der Sektion "Bau dir deinen Stack.".
+   Drei Dinge passieren:
 
-   2. In dieselbe Sektion kommt eine X-Mas-Kachel, sonst bliebe dort eine
-      leere Reihe. Sie wird aus einer vorhandenen Karte geklont, damit sie
-      alle Styles erbt.
+   1. Alle Einstiege zu den drei werden ausgeblendet: Header-Menue,
+      beide Handymenues, Chip-Leiste und die Kacheln in der Sektion
+      "Bau dir deinen Stack.".
 
-   3. Wer trotzdem auf einem der drei Bundle-Pfade landet, ueber Google,
-      eine alte Mail oder ein Lesezeichen, sieht statt der 404-Seite eine
-      kurze Nachricht mit dem richtigen Bundle-Namen.
+   2. In dieselbe Sektion kommt eine X-Mas-Kachel, sonst bliebe dort
+      eine leere Reihe. Sie wird aus einer vorhandenen Karte geklont,
+      damit sie alle Styles erbt.
 
-   Die Angebote selbst sind in BOGOS terminiert (Ende 9.12. 23:59). Ohne
-   aktives Angebot liefert der App-Proxy eine 404, darauf setzt Punkt 3
-   auf. Dieses Snippet macht also nichts scharf, es raeumt nur auf. */
+   3. Auf den drei Bundle-Pfaden steht statt der Seite eine kurze
+      Nachricht mit dem richtigen Bundle-Namen. Das gilt auch
+      ausserhalb des Zeitfensters, falls ein Angebot mal aus einem
+      anderen Grund nicht laeuft und der Proxy eine 404 liefert. */
 (function () {
   var ALT = {
     '28202': 'Mix your Set',
     '28201': '5 für 79€',
     '28353': '3 für 69€'
   };
-  var XMAS_URL   = '/apps/secomapp_freegifts_get_order/bundle/36355';
-  var XMAS_START = '2026-12-10T00:01:00+01:00';
-  /* Das Ende liegt bewusst am 25.12. mittags, nicht am 24.12. um Mitternacht.
-     Die drei Angebote werden erst am Morgen des 25. wieder aktiviert, und in
-     der Luecke dazwischen soll weiter die Nachricht stehen statt einer 404. */
-  var XMAS_ENDE  = '2026-12-25T12:00:00+01:00';
+  var XMAS_URL = '/apps/secomapp_freegifts_get_order/bundle/36355';
 
-  var jetzt      = Date.now();
-  var imFenster  = jetzt >= new Date(XMAS_START).getTime()
-                && jetzt <= new Date(XMAS_ENDE).getTime();
+  /* Kommt aus Liquid, siehe Kommentar oben. */
+  var imFenster = {% if cm_pause %}true{% else %}false{% endif %};
 
   /* Vorschau: ?cm-pause-vorschau=1 an eine beliebige Shop-URL haengen
      zeigt den Zustand waehrend der Aktion, egal welches Datum. Betrifft
-     nur den eigenen Seitenaufruf, aendert nichts am Shop. Praktisch, um
-     vorher zu pruefen, wie die Startseite und die Menues dann aussehen. */
+     nur den eigenen Seitenaufruf und aendert nichts am Shop. Auf einer
+     Bundle-Seite greift sie nur teilweise, weil die Seite dann ja doch
+     ausgeliefert wird. */
   if (window.location.search.indexOf('cm-pause-vorschau=1') !== -1) imFenster = true;
 
   function istAltesBundle(href) {
@@ -47,18 +76,16 @@
   }
 
   /* ---------- 1. Einstiege ausblenden ------------------------------- */
-  /* Fliesstext ist absichtlich ausgenommen: ein Link mitten in einer
-     FAQ-Antwort wird nicht versteckt, der fuehrt dann auf die Nachricht
-     aus Punkt 3. Einen Satz zu zerreissen waere schlimmer. */
+  /* Fliesstext ist ausgenommen: ein Link mitten in einer FAQ-Antwort
+     wird nicht versteckt, der fuehrt dann auf die Nachricht aus Punkt 3.
+     Einen Satz zu zerreissen waere schlimmer. */
   var HUELLE = '.menu__item, .sliderule__wrapper, .cm-bp__card, .cm-chip';
 
   function einstiegeWeg() {
     document.querySelectorAll('a[href*="/bundle/"]').forEach(function (a) {
       if (!istAltesBundle(a.getAttribute('href'))) return;
       if (a.closest('p, .cm-faq__answer, .rte')) return;
-      /* Die selbst eingesetzte Aktions-Kachel nie verstecken. Greift nur,
-         falls spaeter mal die ID der laufenden Aktion versehentlich in
-         ALT landet, kostet aber nichts. */
+      /* Die selbst eingesetzte Aktions-Kachel nie verstecken. */
       if (a.hasAttribute('data-cm-xmas-karte')) return;
       var ziel = a.closest(HUELLE) || a;
       if (ziel.getAttribute('data-cm-pause') === '1') return;
@@ -109,11 +136,12 @@
     liste.insertBefore(k, liste.firstChild);
   }
 
-  /* ---------- 3. Nachricht statt 404 -------------------------------- */
+  /* ---------- 3. Nachricht statt der Bundle-Seite ------------------- */
   function nachrichtZeigen() {
     var id = istAltesBundle(window.location.pathname);
     if (!id) return;
-    if (document.querySelector('.bogos-bundle-page-container')) return;  /* laeuft doch */
+    /* Ausserhalb des Fensters nur dann, wenn wirklich nichts da ist. */
+    if (!imFenster && document.querySelector('.bogos-bundle-page-container')) return;
     if (document.querySelector('[data-cm-pause-seite]')) return;
 
     var ziel = document.querySelector('main .container, main, .main-content');
