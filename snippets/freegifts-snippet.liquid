@@ -1168,17 +1168,64 @@
    Schritt steht oben im Hinweis, wo es sich auf den Stand des Kunden
    bezieht und immer nach vorne zeigt.
 
-   Die Zeile wird auf jeder Stufe gerendert, damit alle gleich hoch sind. */
+   Die Zeile wird auf jeder Stufe gerendert, damit alle gleich hoch sind.
+   Die Marke steht immer an derselben Stelle, auch wenn der Kunde sie
+   erreicht. Sie wandert nicht nach oben, sonst springt sie im Blick. */
+/* Flex statt Textzeile: sonst verschiebt der Haken die Grundlinie und
+   die ganze Leiste wird um einen Pixel kuerzer, sobald er erscheint. */
 .ciamore-staffel-step .cs-best {
-  font-size: 10px; font-weight: 800; letter-spacing: .5px;
-  text-transform: uppercase; color: #a9792c;
-  margin-top: 3px; min-height: 1.5em;
+  margin-top: 5px; min-height: 18px;
+  display: flex; align-items: center; justify-content: center;
 }
+.ciamore-staffel-step .cs-best-pille {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #121212; color: #fff;
+  font-size: 9.5px; font-weight: 700; letter-spacing: .4px;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+}
+/* Haken erst, wenn der Kunde wirklich auf der besten Stufe steht. */
+.ciamore-staffel-step .cs-best-pille .cs-hk {
+  display: none; position: relative; width: 8px; height: 9px; flex: none;
+}
+.ciamore-staffel-step .cs-best-pille .cs-hk::after {
+  content: ""; position: absolute; left: 1px; top: 0;
+  width: 3px; height: 6px; border: solid #fff;
+  border-width: 0 1.6px 1.6px 0; transform: rotate(45deg);
+}
+.ciamore-staffel-step.is-active .cs-best-pille .cs-hk { display: inline-block; }
+
+/* Konfetti: springt beim Erreichen der besten Stufe hinter der Marke
+   hervor. Die Teilchen werden im Skript erzeugt, fliegen auseinander
+   und werden danach wieder entfernt. Nichts davon beeinflusst das
+   Layout: der Behaelter ist ein Punkt ohne Groesse. */
+.cs-konfetti {
+  position: absolute; left: 50%; top: 50%;
+  width: 0; height: 0; pointer-events: none; z-index: 1;
+}
+.cs-konfetti i {
+  position: absolute; left: 0; top: 0; width: 5px; height: 8px;
+  border-radius: 1px; opacity: 0;
+  animation: cs-flug var(--d) cubic-bezier(.16,.74,.38,1) var(--v) forwards;
+}
+@keyframes cs-flug {
+  0%   { opacity: 0; transform: translate(-50%, -50%) rotate(0deg) scale(.5); }
+  14%  { opacity: 1; }
+  70%  { opacity: 1;
+         transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)))
+                    rotate(calc(var(--r) * .7)) scale(1); }
+  100% { opacity: 0;
+         transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) + 15px))
+                    rotate(var(--r)) scale(.9); }
+}
+/* Wer in den Systemeinstellungen weniger Bewegung verlangt, bekommt
+   kein Konfetti. Das Skript fragt das zusaetzlich ab. */
+@media (prefers-reduced-motion: reduce) {
+  .cs-konfetti { display: none; }
+}
+
 /* Hinter dem Kunden liegende Stufen treten zurueck. */
 .ciamore-staffel-step.is-done .cs-price { color: #a39d94; }
-/* Steht der Kunde selbst auf der besten Stufe, sagt das schon die Fahne
-   darueber. Dann die zweite Nennung weg, Platz behalten. */
-.ciamore-staffel-step.is-active .cs-best { visibility: hidden; }
 
 .ciamore-staffel-step.is-active .cs-n { color: #121212; font-weight: 700; }
 .ciamore-staffel-step.is-active .cs-price { font-size: 23px; line-height: 28px; color: #121212; }
@@ -1202,7 +1249,7 @@
   .ciamore-staffel-step.is-active .cs-dot { top: 34px; }
   .ciamore-staffel-step .cs-n,
   .ciamore-staffel-step .cs-per,
-  .ciamore-staffel-step .cs-best { font-size: 9px; letter-spacing: .4px; }
+  .ciamore-staffel-step .cs-best-pille { font-size: 9px; padding: 3px 8px; letter-spacing: .3px; }
   .ciamore-staffel-step .cs-price { font-size: 16.5px; line-height: 24px; }
   .ciamore-staffel-step.is-active .cs-price { font-size: 18.5px; line-height: 24px; }
   .ciamore-staffel-panel { padding: 15px 12px 10px; border-radius: 15px; }
@@ -1300,6 +1347,48 @@
       if (el && el.textContent !== txt) el.textContent = txt;
     }
 
+    /* Konfetti hinter der Bestpreis-Marke, wenn der Kunde die hoechste
+       Stufe erreicht. Schwarz, weiss und grau, rundherum auseinander,
+       nach spaetestens 1,5 Sekunden ist alles wieder weg.
+
+       Die Teilchen liegen in einem Behaelter ohne Breite und Hoehe und
+       sind fuer Klicks unsichtbar, deshalb koennen sie nichts
+       verschieben und nichts blockieren. */
+    var KONFETTI_FARBEN = ['#121212', '#ffffff', '#b8b2a8', '#121212', '#6b655d', '#ffffff'];
+
+    function konfetti(ziel) {
+      if (!ziel) return;
+      /* Wer weniger Bewegung eingestellt hat, bekommt keine Animation. */
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var alt = ziel.querySelector('.cs-konfetti');
+      if (alt && alt.parentNode) alt.parentNode.removeChild(alt);
+
+      var huelle = document.createElement('span');
+      huelle.className = 'cs-konfetti';
+      var stueck = 18;
+      for (var i = 0; i < stueck; i++) {
+        var winkel = (Math.PI * 2 * i) / stueck + (Math.random() - 0.5) * 0.4;
+        var weite = 32 + Math.random() * 44;
+        var t = document.createElement('i');
+        var farbe = KONFETTI_FARBEN[i % KONFETTI_FARBEN.length];
+        t.style.setProperty('--x', (Math.cos(winkel) * weite).toFixed(1) + 'px');
+        t.style.setProperty('--y', (Math.sin(winkel) * weite * 0.8).toFixed(1) + 'px');
+        t.style.setProperty('--r', Math.round(-240 + Math.random() * 480) + 'deg');
+        t.style.setProperty('--d', (0.9 + Math.random() * 0.4).toFixed(2) + 's');
+        t.style.setProperty('--v', (Math.random() * 0.1).toFixed(2) + 's');
+        t.style.background = farbe;
+        /* Weiss auf hellem Grund braucht eine Kante, sonst sieht man es nicht. */
+        if (farbe === '#ffffff') t.style.boxShadow = '0 0 0 .5px rgba(0,0,0,.22)';
+        huelle.appendChild(t);
+      }
+      ziel.appendChild(huelle);
+      /* Laengstes Teilchen: 0,1 s Verzug plus 1,3 s Flug. */
+      setTimeout(function () {
+        if (huelle.parentNode) huelle.parentNode.removeChild(huelle);
+      }, 1500);
+    }
+
     function html(st) {
       var h = '<div class="ciamore-staffel-panel">'
             +   '<div class="ciamore-staffel-head">'
@@ -1316,9 +1405,9 @@
          +   '<div class="ciamore-staffel-grid" style="--cs-spalten:' + st.length + '">';
       for (var i = 0; i < st.length; i++) {
         var s1 = st[i], preis, proTeil = '';
-        /* Auf der letzten Stufe gibt es nichts mehr zu holen. Sie traegt
-           deshalb die Marke "Bestpreis", und wenn der Kunde dort steht,
-           heisst auch die Fahne so statt "Dein Set". */
+        /* Die letzte Stufe traegt unter dem Preis die Marke "Bestpreis".
+           Sie steht dort immer, erreicht oder nicht, und bekommt nur
+           einen Haken dazu, sobald der Kunde angekommen ist. */
         var letzte = (i === st.length - 1);
         if (s1.typ === 'fixed_price') {
           preis = eurKurz(s1.wert);
@@ -1327,12 +1416,14 @@
           preis = '-' + Math.round(s1.wert) + '%';
         }
         h += '<div class="ciamore-staffel-step">'
-           +   '<span class="cs-tag">' + (letzte ? 'Bestpreis' : 'Dein Set') + '</span>'
+           +   '<span class="cs-tag">Dein Set</span>'
            +   '<span class="cs-dot"></span>'
            +   '<div class="cs-n">' + s1.menge + ' Teile</div>'
            +   '<div class="cs-price">' + preis + '</div>'
            +   (proTeil ? '<div class="cs-per">' + proTeil + '</div>' : '')
-           +   '<div class="cs-best">' + (letzte ? 'Bestpreis' : '') + '</div>'
+           +   '<div class="cs-best">' + (letzte
+                 ? '<span class="cs-best-pille"><i class="cs-hk"></i>Bestpreis</span>'
+                 : '') + '</div>'
            + '</div>';
       }
       return h + '</div></div></div>';
@@ -1383,6 +1474,16 @@
       return { titel: titel, hinweis: hinweis + '.' };
     }
 
+    /* Stufe aus dem letzten Durchlauf, um das Erreichen der besten Stufe
+       als Moment zu erkennen. null heisst: noch nie gezeichnet. */
+    var zuletztAktiv = null;
+
+    /* Konfetti gehoert zu einer Handlung des Kunden, nicht zum Laden der
+       Seite. Wer mit vollem Bundle zurueckkommt oder neu laedt, baut die
+       Stufen erst nach und nach auf, das sieht von aussen aus wie ein
+       Erreichen. Deshalb erst ab der ersten echten Eingabe. */
+    var hatInteragiert = false;
+
     /* Darf beliebig oft laufen. Schreibt nur, wenn sich wirklich etwas
        \u00e4ndert, sonst w\u00fcrde der MutationObserver sich selbst ausl\u00f6sen. */
     function zeichnen() {
@@ -1425,6 +1526,15 @@
       var t = texte(st, n, aktiv);
       setzeText(box.querySelector('.cs-titel'), t.titel);
       setzeText(box.querySelector('.cs-hinweis'), t.hinweis);
+
+      /* Konfetti nur im Moment des Erreichens, nicht bei jedem Neuzeichnen.
+         Der erste Durchlauf setzt nur den Merker: wer die Seite mit schon
+         vollem Bundle laedt, wird nicht ungefragt beschossen. */
+      var letzterIdx = st.length - 1;
+      if (hatInteragiert && zuletztAktiv !== null && zuletztAktiv !== aktiv && aktiv === letzterIdx) {
+        konfetti(tiles[letzterIdx].querySelector('.cs-best-pille'));
+      }
+      zuletztAktiv = aktiv;
     }
 
     /* Der Observer feuert bei jeder DOM-Änderung, und BOGOS baut viel um.
@@ -1449,6 +1559,8 @@
        Seite nicht dauerhaft Arbeit leistet. */
     var nachlauf = [];
     function nachfassen() {
+      /* Ab jetzt darf Konfetti fliegen: der Kunde hat selbst etwas getan. */
+      hatInteragiert = true;
       for (var i = 0; i < nachlauf.length; i++) clearTimeout(nachlauf[i]);
       nachlauf = [];
       anstossen();
