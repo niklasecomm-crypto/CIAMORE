@@ -1054,9 +1054,12 @@ body.bundle-xmas .bogos-bundle-page-header::after {
   position: absolute; inset: 0; z-index: 2;
   border-radius: inherit; pointer-events: none;
   padding: 1px;
+  /* Die dunkelsten Stopps liegen bei #8a6420, nicht tiefer. Mit
+     #6f4c16 an den Enden verschwand die Kontur unten rechts fast
+     im dunklen Grund. */
   background: linear-gradient(120deg,
-    #6f4c16 0%, #b08a39 16%, #e7c877 32%, #fffdf2 47%,
-    #dcb55e 64%, #a97f2f 82%, #6f4c16 100%);
+    #8a6420 0%, #c49a4e 16%, #e7c877 32%, #fffdf2 47%,
+    #dcb55e 64%, #b08a39 82%, #8a6420 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
           mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
