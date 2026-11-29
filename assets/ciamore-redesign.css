@@ -1226,6 +1226,40 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
 .cm-bw-sliderow .sliderow__title > span { font-weight: 700 !important; }
 .cm-bw-sliderow .sliderow__title > span::before { content: "★  "; }
 
+/* ===================== X-MAS: NAVIGATION ===================== */
+/* Eingefuegt von snippets/cm-nav-xmas.liquid. Gleiche Mechanik wie Black
+   Week: normaler Unterstrich-Tab in Hoehe und Form wie die anderen, nur
+   Schrift und Unterstrich in Gold. Bewusst ohne Zeichen davor.
+
+   Der hellste Punkt im Verlauf bleibt bei #e9cf8a. Die Leiste liegt auf
+   #f8f6f3, ein hellerer Ton waere darauf kaum noch zu sehen. */
+.cm-chips .cm-xm-chip .cm-chip__label {
+  background: linear-gradient(92deg, #8a6220 0%, #d8b45e 30%, #a9792c 55%, #e9cf8a 75%, #7c561d 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+}
+/* Hoehere Spezifitaet als die VIP-Default-Regel. */
+.cm-chips[data-v="text"] .cm-xm-chip.cm-chip--vip::after {
+  height: 2.5px !important;
+  background: linear-gradient(90deg, #a8853f, #e6cf93, #a8853f) !important;
+  box-shadow: 0 1px 6px -1px rgba(201,164,92,.5) !important;
+}
+/* Header-Menue (nicht die Chip-Leiste) */
+html body .cm-xm-navlink span {
+  background: linear-gradient(92deg, #8a6220 0%, #d8b45e 30%, #a9792c 55%, #e9cf8a 75%, #7c561d 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+  font-weight: 700 !important;
+}
+/* Handy-Menue: normale Zeile, nur die Schrift in Gold. Das Menue liegt
+   auf Weiss, deshalb derselbe Verlauf wie oben und kein hellerer. */
+.cm-xm-sliderow .sliderow__title > span {
+  background: linear-gradient(92deg, #8a6220 0%, #d8b45e 30%, #a9792c 55%, #e9cf8a 75%, #7c561d 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+  font-weight: 700 !important;
+}
+
 /* Ausverkauft-Badge unten links (nur wenn alle Varianten ausverkauft), Form wie das Prozent-Badge */
 .product-item .cm-soldout {
   position: absolute; z-index: 3; left: 10px; bottom: 10px; pointer-events: none;
