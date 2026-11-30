@@ -1229,14 +1229,17 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
    Mitternachtsblau-Verlauf vom Banner getauscht, plus eine feine
    Goldlinie. Die Goldakzente (Badge, Pfeil) kommen schon von
    .is-featured und passen. */
-[data-cm-xmas-sektion] .cm-bp__card[data-cm-xmas-karte] {
+/* .is-featured mit im Selektor, damit die Spezifitaet die Theme-Regel
+   .cm-bp__card.is-featured schlaegt (sonst Gleichstand, und die inline
+   im Sektions-Markup stehende Theme-Regel gewinnt die Reihenfolge). */
+[data-cm-xmas-sektion] .cm-bp__card.is-featured[data-cm-xmas-karte] {
   background: linear-gradient(168deg, #1c2639 0%, #0e1422 55%, #06080f 100%) !important;
   border: 1px solid #cfa94e !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
 }
 /* Die Plaetzchen-Slots etwas dunkler, damit sie auf dem Blau nicht
    wie helle Kacheln herausstechen. */
-[data-cm-xmas-sektion] .cm-bp__card[data-cm-xmas-karte] .cm-bp__piece {
+[data-cm-xmas-sektion] .cm-bp__card.is-featured[data-cm-xmas-karte] .cm-bp__piece {
   background: rgba(255,255,255,.08) !important;
   color: #f0e6cf !important;
 }
