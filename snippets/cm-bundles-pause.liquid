@@ -8,7 +8,7 @@
   Kunden kann den Zustand nicht verschieben.
 {%- endcomment -%}
 {%- assign cm_jetzt = 'now'                       | date: '%s' | times: 1 -%}
-{%- assign cm_von   = '2026-11-01T00:01:00+01:00' | date: '%s' | times: 1 -%}
+{%- assign cm_von   = '2026-12-10T00:01:00+01:00' | date: '%s' | times: 1 -%}
 {%- assign cm_bis   = '2026-12-25T00:01:00+01:00' | date: '%s' | times: 1 -%}
 {%- assign cm_pause = false -%}
 {%- if cm_jetzt >= cm_von and cm_jetzt < cm_bis -%}{%- assign cm_pause = true -%}{%- endif -%}
