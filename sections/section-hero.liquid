@@ -1,5 +1,53 @@
 <!-- /sections/section-hero.liquid -->
-{%- render 'hero' -%}
+{%- comment -%}
+  Zeitsteuerung der Banner fuer die X-Mas-Aktion.
+
+  Das Feld "Nur waehrend der Aktion zeigen" (cm_nur_aktion) steht in den
+  Einstellungen jeder Banner-Sektion:
+
+    angehakt       -> Sektion erscheint NUR im Zeitraum unten
+    nicht angehakt -> Sektion wird im Zeitraum unten ausgeblendet
+
+  Die Pruefung laeuft auf Shopifys Server, nicht im Browser. Eine
+  ausgeblendete Sektion steht also gar nicht erst in der Seite, es
+  blitzt nichts auf, und es braucht nichts, das zur rechten Zeit
+  anspringt.
+
+  Der Zeitraum deckt sich mit dem BOGOS-Angebot 36355 und mit
+  snippets/cm-nav-xmas.liquid. Wer hier etwas aendert, muss beides
+  mitziehen, sonst steht der Banner da, waehrend die Bundle-Seite
+  schon 404 liefert.
+
+  Wichtig: ist bei KEINER Banner-Sektion das Haekchen gesetzt, hat die
+  Startseite im Zeitraum gar keinen Banner mehr. Im Theme-Editor wird
+  deshalb immer alles gezeigt (request.design_mode), damit sich
+  Sektionen beim Bearbeiten nicht vor dir verstecken.
+{%- endcomment -%}
+{%- liquid
+  assign cm_jetzt = 'now'                       | date: '%s' | times: 1
+  assign cm_von   = '2026-12-10T00:01:00+01:00' | date: '%s' | times: 1
+  assign cm_bis   = '2026-12-24T23:59:59+01:00' | date: '%s' | times: 1
+
+  assign cm_in_aktion = false
+  if cm_jetzt >= cm_von and cm_jetzt <= cm_bis
+    assign cm_in_aktion = true
+  endif
+
+  assign cm_nur_aktion = section.settings.cm_nur_aktion
+  assign cm_zeigen = true
+
+  if cm_nur_aktion and cm_in_aktion == false
+    assign cm_zeigen = false
+  endif
+  if cm_nur_aktion == false and cm_in_aktion
+    assign cm_zeigen = false
+  endif
+
+  if request.design_mode
+    assign cm_zeigen = true
+  endif
+-%}
+{%- if cm_zeigen -%}{%- render 'hero' -%}{%- endif -%}
 
 {% schema %}
 {
