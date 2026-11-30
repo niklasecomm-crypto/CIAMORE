@@ -1,0 +1,187 @@
+{%- comment -%}
+  X-Mas Laufband (Variante B) — durchlaufende obere Leiste mit Countdown.
+
+  Eigene Sektion, nach dem Vorbild des Black-Week-Bandes. Einmal in die
+  Kopfzeilen-Gruppe einfuegen, dann laeuft sie von allein.
+
+  Zeitsteuerung serverseitig: ausserhalb von 10.12. 00:01 bis 24.12.
+  23:59 wird gar nichts ausgegeben, die Leiste steht dann nicht einmal
+  im Quelltext. Im Theme-Editor wird sie immer gezeigt, damit sie sich
+  beim Bearbeiten nicht versteckt. Der Zeitraum deckt sich mit dem
+  BOGOS-Angebot 36355 und den anderen X-Mas-Bausteinen.
+
+  Animationslogik 1:1 vom Black-Week-Band: ein Segment wird gemessen,
+  so oft geklont, dass es den Bildschirm fuellt, und dann per
+  element.animate um genau eine Segmentbreite verschoben. Beim Sprung
+  zurueck steht das naechste Segment pixelgenau an derselben Stelle,
+  deshalb hakt nichts.
+{%- endcomment -%}
+{%- liquid
+  assign cm_jetzt = 'now'                       | date: '%s' | times: 1
+  assign cm_von   = '2026-12-10T00:01:00+01:00' | date: '%s' | times: 1
+  assign cm_bis   = '2026-12-24T23:59:59+01:00' | date: '%s' | times: 1
+
+  assign cm_zeigen = false
+  if cm_jetzt >= cm_von and cm_jetzt <= cm_bis
+    assign cm_zeigen = true
+  endif
+  if request.design_mode
+    assign cm_zeigen = true
+  endif
+-%}
+
+{%- if cm_zeigen -%}
+<div id="cmx-bar" aria-label="Weihnachtsaktion">
+  <div class="cmx-track"></div>
+</div>
+
+<style>
+  #cmx-bar{
+    position:relative; overflow:hidden; display:block;
+    background:linear-gradient(180deg,#1c2639 0%,#0b1120 100%);
+    box-shadow:inset 0 -1px 0 #b58d2e;
+  }
+  #cmx-bar .cmx-track{ display:flex; width:max-content; white-space:nowrap; will-change:transform; }
+  #cmx-bar .cmx-seg{
+    display:inline-block; white-space:nowrap; color:#fff;
+    font-family:'Figtree','DM Sans',sans-serif; font-size:12px; font-weight:600;
+    letter-spacing:.07em; text-transform:uppercase; padding:11px 0;
+    vertical-align:middle; flex:0 0 auto;
+  }
+  #cmx-bar .cmx-gold{
+    background:linear-gradient(92deg,#8a6220,#e7c877 28%,#c9a45c 52%,#fcefbf 72%,#a9792c);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent; font-weight:700;
+  }
+  #cmx-bar .cmx-sep{ color:#c9a45c; margin:0 16px; }
+  #cmx-bar .cmx-cd{ font-variant-numeric:tabular-nums; }
+  #cmx-bar .cmx-n{ color:#f0d79a; font-weight:800; font-variant-numeric:tabular-nums; display:inline-block; text-align:right; }
+  #cmx-bar .cmx-dot{ color:#c9a45c; margin:0 8px; }
+  @media (prefers-reduced-motion:reduce){ #cmx-bar .cmx-track{ transform:none !important; } }
+</style>
+
+<script>
+(function(){
+  var ENDE  = '2026-12-24T23:59:59+01:00';
+  var TEMPO = 92; /* Pixel pro Sekunde, wie beim Black-Week-Band */
+
+  var bar = document.getElementById('cmx-bar');
+  if(!bar) return;
+  var track = bar.querySelector('.cmx-track');
+  var endMs = new Date(ENDE).getTime();
+  var anim = null, letzteBreite = 0;
+
+  function pad(n){ return (n<10?'0':'')+n; }
+
+  /* Countdown-HTML, mit data-cd Markern zum spaeteren stummen Aktualisieren */
+  function cdHtml(){
+    var d = endMs - Date.now(); if(d<0) d=0;
+    var D=Math.floor(d/864e5), h=Math.floor(d%864e5/36e5), m=Math.floor(d%36e5/6e4), s=Math.floor(d%6e4/1e3);
+    var dot = '<span class="cmx-dot" data-cd="p">·</span>';
+    var out = '';
+    if(D>0) out += '<span class="cmx-n" data-cd="d">'+D+'</span> T'+dot;
+    out += '<span class="cmx-n" data-cd="h">'+pad(h)+'</span> Std'+dot;
+    out += '<span class="cmx-n" data-cd="m">'+pad(m)+'</span> Min'+dot;
+    out += '<span class="cmx-n" data-cd="s">'+pad(s)+'</span> Sek';
+    return out;
+  }
+
+  function segHtml(){
+    return '<span class="cmx-seg">'+
+      '<span class="cmx-gold">✦ Weihnachtsaktion</span>'+
+      '<span class="cmx-sep">•</span>Dein Set ab 55 €'+
+      '<span class="cmx-sep">•</span>Endet in <span class="cmx-cd">'+cdHtml()+'</span>'+
+      '<span class="cmx-sep">•</span>Kostenloser Versand ab 39€'+
+      '<span class="cmx-sep">•</span>100% Wasserfest'+
+      '<span class="cmx-sep">•</span></span>';
+  }
+
+  /* Zahlen aktualisieren, ohne das Band neu aufzubauen (sonst Ruckeln) */
+  function cdStumm(){
+    var d = endMs - Date.now(); if(d<0) d=0;
+    var D=Math.floor(d/864e5), h=Math.floor(d%864e5/36e5), m=Math.floor(d%36e5/6e4), s=Math.floor(d%6e4/1e3);
+    var werte = { d:String(D), h:pad(h), m:pad(m), s:pad(s) };
+    for(var k in werte){
+      var els = track.querySelectorAll('[data-cd="'+k+'"]');
+      for(var i=0;i<els.length;i++) els[i].textContent = werte[k];
+    }
+  }
+
+  function bauen(){
+    bar.style.display = 'block';
+    var fenster = bar.clientWidth || window.innerWidth;
+    if(!fenster) return;
+
+    track.innerHTML = segHtml();
+    var seg = track.firstChild.getBoundingClientRect().width;
+    if(!seg) return;
+
+    var kopien = Math.ceil(fenster / seg) + 1;
+    if(kopien < 2) kopien = 2;
+
+    var html = '';
+    for(var i=0;i<kopien;i++) html += segHtml();
+    track.innerHTML = html;
+    cdStumm();
+
+    seg = track.firstChild.getBoundingClientRect().width;
+    if(anim && anim.cancel) anim.cancel();
+    var dauer = Math.max(6, seg / TEMPO) * 1000;
+
+    if(track.animate){
+      anim = track.animate(
+        [{ transform:'translate3d(0,0,0)' }, { transform:'translate3d('+(-seg)+'px,0,0)' }],
+        { duration:dauer, iterations:Infinity, easing:'linear' }
+      );
+    } else {
+      var id='cmx-kf', alt=document.getElementById(id); if(alt) alt.remove();
+      var st=document.createElement('style'); st.id=id;
+      st.textContent='@keyframes cmx-marq{from{transform:translate3d(0,0,0)}to{transform:translate3d('+(-seg)+'px,0,0)}}';
+      document.head.appendChild(st);
+      track.style.animation='cmx-marq '+(dauer/1000)+'s linear infinite';
+    }
+    letzteBreite = fenster;
+  }
+
+  /* Normale obere Leisten im Aktionszeitraum ausblenden, damit nicht
+     zwei Baender uebereinander stehen. Gleicher Griff wie beim
+     Black-Week-Band. */
+  function andereWeg(){
+    var meine = bar.closest('.shopify-section');
+    var ann = document.querySelector('.page-announcement'); if(ann) ann.style.display='none';
+    var customs = document.querySelectorAll('.announcement-bar-custom-full');
+    for(var i=0;i<customs.length;i++){
+      var sec = customs[i].closest('.shopify-section');
+      if(sec && sec!==meine) sec.style.display='none';
+    }
+  }
+
+  bauen();
+  andereWeg(); setTimeout(andereWeg,500); setTimeout(andereWeg,1500);
+
+  var rt;
+  window.addEventListener('resize', function(){
+    if(Math.abs(window.innerWidth - letzteBreite) < 2) return;
+    clearTimeout(rt); rt=setTimeout(bauen,200);
+  });
+  setInterval(cdStumm, 1000);
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "X-Mas Laufband",
+  "tag": "section",
+  "class": "cm-marquee-xmas-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Durchlaufende Weihnachts-Leiste mit Countdown. Erscheint automatisch nur vom 10.12. bis 24.12. Zum Verschieben des Zeitraums die Datumswerte in sections/cm-marquee-xmas.liquid aendern."
+    }
+  ],
+  "presets": [
+    { "name": "X-Mas Laufband" }
+  ]
+}
+{% endschema %}
