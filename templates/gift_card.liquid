@@ -97,10 +97,9 @@
     /* Panel 2: Karte */
     .card {
       width: 138mm; height: 87mm; border-radius: 5mm; position: relative; overflow: hidden; color: #fff;
-      background: linear-gradient(145deg,#262629 0%,#0d0d0f 45%,#050506 70%,#1a1a1d 100%);
+      background: linear-gradient(145deg,#243249 0%,#0e1422 45%,#06080f 70%,#1c2639 100%);
     }
-    .card__glitter { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
-    .card__shine { position: absolute; inset: 0; background: linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 42%,rgba(255,255,255,0) 54%); }
+    .card__glitter { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; mix-blend-mode: screen; }
     .card__in { position: absolute; inset: 0; padding: 8mm 9mm; display: flex; flex-direction: column; justify-content: space-between; }
     .card__top { display: flex; justify-content: space-between; align-items: flex-start; }
     .card__logo { width: 40mm; height: auto; }
@@ -139,11 +138,11 @@
     /* ---------- Druck ---------- */
     @page { size: A4; margin: 0; }
     @media print {
-      html, body { background: #fff; width: 210mm; height: 297mm; }
+      html, body { background: #fff; width: 210mm; height: 297mm; margin: 0 !important; padding: 0 !important; overflow: hidden; }
       .gc-top, .gc-wallet { display: none !important; }
-      .gc-stage { padding: 0; display: block; }
-      .gc-scale { transform: none !important; height: auto !important; }
-      .sheet { box-shadow: none; page-break-after: avoid; break-after: avoid; }
+      .gc-stage { padding: 0 !important; margin: 0 !important; display: block; overflow: hidden; }
+      .gc-scale { transform: none !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
+      .sheet { box-shadow: none !important; margin: 0 !important; height: 296mm; overflow: hidden; page-break-inside: avoid; break-inside: avoid; break-after: avoid; }
       .card__val { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #d4ad62; }
     }
   </style>
@@ -206,7 +205,6 @@
         <section class="panel panel--2">
           <div class="card">
             <img class="card__glitter" src="{{ 'ciamore-newyearglow-bg.jpg' | asset_url }}" alt="">
-            <div class="card__shine"></div>
             <div class="card__in">
               <div class="card__top">
                 <img class="card__logo" src="{{ 'cm-logo-white.png' | asset_url }}" alt="Ciamore">
