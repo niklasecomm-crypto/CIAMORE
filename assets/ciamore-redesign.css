@@ -1223,6 +1223,24 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
 .cm-bw-sliderow .sliderow__title > span { font-weight: 700 !important; }
 .cm-bw-sliderow .sliderow__title > span::before { content: "★  "; }
 
+/* ===================== X-MAS-KACHEL (BLAU STATT SCHWARZ) ===================== */
+/* Die X-Mas-Kachel in der eigenen Bundle-Sektion erbt vom Theme den
+   schwarzen Top-Deal-Look (#161616). Hier wird nur der Grund gegen den
+   Mitternachtsblau-Verlauf vom Banner getauscht, plus eine feine
+   Goldlinie. Die Goldakzente (Badge, Pfeil) kommen schon von
+   .is-featured und passen. */
+[data-cm-xmas-sektion] .cm-bp__card[data-cm-xmas-karte] {
+  background: linear-gradient(168deg, #1c2639 0%, #0e1422 55%, #06080f 100%) !important;
+  border: 1px solid #cfa94e !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+/* Die Plaetzchen-Slots etwas dunkler, damit sie auf dem Blau nicht
+   wie helle Kacheln herausstechen. */
+[data-cm-xmas-sektion] .cm-bp__card[data-cm-xmas-karte] .cm-bp__piece {
+  background: rgba(255,255,255,.08) !important;
+  color: #f0e6cf !important;
+}
+
 /* ===================== PAUSIERTES BUNDLE ===================== */
 /* Nachricht statt 404, wenn jemand ueber einen alten Link auf ein
    gerade pausiertes Bundle kommt. Eingesetzt von

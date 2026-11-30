@@ -115,6 +115,10 @@
     neu.style.removeProperty('display');
     neu.querySelectorAll('[id]').forEach(function (e) { e.removeAttribute('id'); });
 
+    /* Nur ein Bundle in der Aktion, daher Singular statt "Unsere Bundles". */
+    var eyebrow = neu.querySelector('.cm-bp__eyebrow');
+    if (eyebrow) eyebrow.textContent = 'Unser Bundle';
+
     /* Der Satz darunter schickt den Kunden durch mehrere Bundles. Mit
        nur einem waere das falsch, deshalb hier eine passende Zeile. */
     var copy = neu.querySelector('.cm-bp__copy');
