@@ -894,13 +894,6 @@ body:not(.cm-vip) .bogos-bundle-page-header {
 }
 
 /* =====================================================================
-   BLACK WEEK BANNER — Gold-Folie (schwarzer Grund, Titel in Gold-Verlauf)
-   ===================================================================== */
-body.bundle-blackweek .bogos-bundle-page-header {
-  background: #0a0a0a !important;
-  color: #fff !important;
-}
-/* =====================================================================
    KENNZEILE UEBER DEM TITEL
 
    Standard ist "Bundle". Das stand bei 3 FUER 69, MIX YOUR SET und
@@ -912,31 +905,6 @@ body.bundle-blackweek .bogos-bundle-page-header {
 }
 .bundle-50off .bogos-bundle-page-header::before {
   content: "FREI KOMBINIERBAR" !important;
-}
-
-.bundle-blackweek .bogos-bundle-page-header::before {
-  content: "★ DEAL DES JAHRES" !important;
-  color: #c9a45c !important;
-  opacity: 1 !important;
-}
-.bundle-blackweek .bogos-bp-header-title {
-  background: linear-gradient(92deg, #b07f32 0%, #f6d98f 28%, #c9a45c 52%, #fcefbf 72%, #a9792c 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent !important;
-}
-.bundle-blackweek .bogos-bp-header-subtitle {
-  color: rgba(255,255,255,.66) !important;
-}
-.bundle-blackweek .bogos-bundle-page-header .ciamore-feature-badge {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: inset 0 0 0 1px rgba(201,164,92,.5) !important;
-}
-.bundle-blackweek .bogos-bundle-page-header .ciamore-feature-badge span {
-  color: #fff !important;
-}
-.bundle-blackweek .bogos-bundle-page-header .ciamore-feature-badge img {
-  filter: invert(1) !important;
 }
 
 /* =====================================================================
@@ -1089,13 +1057,13 @@ body.bundle-xmas .bogos-bundle-page-header::before {
   /* Das Sternzeichen kommt aus einer Fallback-Schrift. Deren Grundlinie
      liegt so anders, dass die Zeilenbox selbst mit fester line-height
      aufgeht: die Pille wurde 32px statt 21px hoch, und genau das machte
-     den Kasten hoeher als den vom Black Week Bundle. Eine feste Hoehe
+     den Kasten hoeher als die anderen Bundle-Banner. Eine feste Hoehe
      plus Flex-Zentrierung schliesst das aus, egal was die Fallback-
      Schrift fuer Metriken mitbringt. Gehoert zur Schriftgroesse 11px:
      wer die aendert, muss die Hoehe mitziehen. */
   line-height: 1 !important;
   /* 19 + 4 Abstand + 8 Eigenabstand des Titels = 31, genau so viel wie
-     die Kennzeile beim Black Week Bundle belegt (17 + 6 + 8). Damit
+     eine normale Kennzeile belegt (17 + 6 + 8). Damit
      sind beide Kaesten gleich hoch, sofern der Titel einzeilig ist. */
   height: 19px !important;
   padding: 0 12px !important;
@@ -1194,35 +1162,6 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
   height: 2.5px !important; box-shadow: none !important;
 }
 
-/* ===================== BLACK WEEK ===================== */
-/* Variante B: normaler Unterstrich-Tab wie die anderen (gleiche Höhe, Unterstrich),
-   aber Text und Stern in sattem, tiefem Gold plus glänzender Gold-Unterstrich.
-   Kein Pill mehr. Label UND ::before (Stern) bekommen den Verlauf, weil sich
-   -webkit-text-fill-color sonst auf den Stern vererbt. */
-.cm-chips .cm-bw-chip .cm-chip__label,
-.cm-chips .cm-bw-chip .cm-chip__label::before {
-  background: linear-gradient(92deg, #8a6220 0%, #d8b45e 30%, #a9792c 55%, #e9cf8a 75%, #7c561d 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-}
-/* Glänzender Gold-Unterstrich, höhere Spezifität als die VIP-Default-Regel. */
-.cm-chips[data-v="text"] .cm-bw-chip.cm-chip--vip::after {
-  height: 2.5px !important;
-  background: linear-gradient(90deg, #a8853f, #e6cf93, #a8853f) !important;
-  box-shadow: 0 1px 6px -1px rgba(201,164,92,.5) !important;
-}
-
-/* Handy-Menü: Black-Week-Zeile als normale Zeile, nur Text und Stern in sattem Gold
-   (kein dunkles Band mehr), damit es sich wie der Header-Tab einfügt. */
-.cm-bw-sliderow .sliderow__title > span,
-.cm-bw-sliderow .sliderow__title > span::before {
-  background: linear-gradient(92deg, #8a6220 0%, #d8b45e 30%, #a9792c 55%, #e9cf8a 75%, #7c561d 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-}
-.cm-bw-sliderow .sliderow__title > span { font-weight: 700 !important; }
-.cm-bw-sliderow .sliderow__title > span::before { content: "★  "; }
-
 /* ===================== X-MAS-KACHEL (BLAU STATT SCHWARZ) ===================== */
 /* Die X-Mas-Kachel in der eigenen Bundle-Sektion erbt vom Theme den
    schwarzen Top-Deal-Look (#161616). Hier wird nur der Grund gegen den
@@ -1290,7 +1229,7 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
   -webkit-text-fill-color: transparent !important; color: transparent !important;
 }
 /* Die Chip-Sektion haengt jedem cm-chip--vip von sich aus einen Stern an.
-   Weg bei X-Mas und bei 5 fuer 79, Black Week behaelt seinen. Die
+   Weg bei X-Mas und bei 5 fuer 79. Die
    Sektionsregel ist spezifischer als alles, was hier sinnvoll schreibbar
    waere, deshalb !important. */
 .cm-chips .cm-xm-chip .cm-chip__label::before,
@@ -2165,8 +2104,7 @@ html body mobile-menu .drawer__main-menu > .sliderule__wrapper > mobile-sliderul
   padding: 0 !important; min-height: 0 !important; height: auto !important;
 }
 /* Chevron rechts an jeder Hauptzeile, in der Schriftfarbe der Zeile.
-   Nur Black Week behält den goldenen Pfeil (Regel weiter unten); die Zeile
-   existiert nur im Black-Week-Zeitfenster, danach ist auch der Gold-Pfeil weg. */
+   Aktionszeilen (z. B. X-Mas) bekommen weiter unten eigene Pfeile. */
 html body mobile-menu .drawer__main-menu > .sliderule__wrapper > .sliderow::after {
   content: "\203A"; color: var(--cm-ink); font-size: 19px; line-height: 1; opacity: 1;
   margin-left: 12px; flex: 0 0 auto; font-weight: 400;
@@ -2180,10 +2118,6 @@ html body mobile-menu .drawer__main-menu > .sliderule__wrapper > mobile-sliderul
 }
 html body mobile-menu .drawer__main-menu > .sliderule__wrapper > mobile-sliderule.cm-acc-open > button.sliderow::after {
   transform: rotate(90deg);
-}
-/* Black Week: goldener Pfeil (nur solange die Black-Week-Zeile eingefügt ist) */
-html body mobile-menu .drawer__main-menu > .sliderule__wrapper.cm-bw-sliderow > .sliderow::after {
-  color: #c9a45c; opacity: .85;
 }
 /* X-Mas: Pfeil mit demselben Goldverlauf wie die Schrift der Zeile. */
 html body mobile-menu .drawer__main-menu > .sliderule__wrapper.cm-xm-sliderow > .sliderow::after {

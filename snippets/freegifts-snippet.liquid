@@ -84,7 +84,6 @@
    Absicherung: der Preis einer Zeile wird erst sichtbar, wenn er
    umgerechnet ist (Klasse cm-preis-ok). Nur in den Bundles mit
    Prozentrabatt, die Festpreis-Bundles rechnen nichts um. */
-.bundle-blackweek .bogos-step-item:not(.cm-preis-ok) .bogos-step-item-price,
 .bundle-50off .bogos-step-item:not(.cm-preis-ok) .bogos-step-item-price {
   visibility: hidden;
 }
@@ -116,14 +115,6 @@
   text-transform: uppercase;
   z-index: 2;
   pointer-events: none;
-}
-
-/* Black Week: schwarzes Badge ohne Gradient/Border */
-.bundle-blackweek .ciamore-sale-badge {
-  background: #111;
-  color: #fff;
-  border: none;
-  box-shadow: none;
 }
 
 /* Originalen BOGOS-Preis ausblenden wenn unser Preis da ist */
@@ -249,14 +240,6 @@
   text-align: left;
 }
 
-.bundle-blackweek .bogos-bp-widget-header::after {
-  content: 'Wähle mindestens 6 Pieces und spare 70% auf jedes!';
-  display: block;
-  font-size: 13px;
-  color: #000000ff;
-  margin-top: 4px;
-  text-align: left;
-}
 /* BIS HIER HIN */
 
 
@@ -273,8 +256,6 @@
     document.body.classList.add('bundle-5for79');
   } else if (path.includes('28353')) {
     document.body.classList.add('bundle-3for69');
-  } else if (path.includes('35605')) {
-    document.body.classList.add('bundle-blackweek');
   } else if (path.includes('36180')) {
     document.body.classList.add('bundle-newyearglow');
   } else if (path.includes('36355')) {
@@ -1069,7 +1050,7 @@
    oder fügst eine Stufe hinzu, ändert sich die Leiste automatisch mit.
 
    Sie erscheint nur bei Bundles mit MEHR ALS EINER Stufe. Die Bundles
-   mit nur einer Stufe (5 für 79, 3 für 69, Mix Your Set, Black Week,
+   mit nur einer Stufe (5 für 79, 3 für 69, Mix Your Set,
    New Year Glow) bleiben dadurch unverändert.
 
    Farben pro Aktion über die Body-Klasse umstellbar, z. B. unten bei

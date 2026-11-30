@@ -1,7 +1,7 @@
 {%- comment -%}
   X-Mas Laufband (Variante B) — durchlaufende obere Leiste mit Countdown.
 
-  Eigene Sektion, nach dem Vorbild des Black-Week-Bandes. Einmal in die
+  Eigene Sektion. Einmal in die
   Kopfzeilen-Gruppe einfuegen, dann laeuft sie von allein.
 
   Zeitsteuerung serverseitig: ausserhalb von 10.12. 00:01 bis 24.12.
@@ -10,7 +10,7 @@
   beim Bearbeiten nicht versteckt. Der Zeitraum deckt sich mit dem
   BOGOS-Angebot 36355 und den anderen X-Mas-Bausteinen.
 
-  Animationslogik 1:1 vom Black-Week-Band: ein Segment wird gemessen,
+  Animationslogik: ein Segment wird gemessen,
   so oft geklont, dass es den Bildschirm fuellt, und dann per
   element.animate um genau eine Segmentbreite verschoben. Beim Sprung
   zurueck steht das naechste Segment pixelgenau an derselben Stelle,
@@ -63,7 +63,7 @@
 <script>
 (function(){
   var ENDE  = '2026-12-24T23:59:59+01:00';
-  var TEMPO = 92; /* Pixel pro Sekunde, wie beim Black-Week-Band */
+  var TEMPO = 92; /* Pixel pro Sekunde */
 
   var bar = document.getElementById('cmx-bar');
   if(!bar) return;
@@ -144,8 +144,7 @@
   }
 
   /* Normale obere Leisten im Aktionszeitraum ausblenden, damit nicht
-     zwei Baender uebereinander stehen. Gleicher Griff wie beim
-     Black-Week-Band. */
+     zwei Baender uebereinander stehen. */
   function andereWeg(){
     var meine = bar.closest('.shopify-section');
     var ann = document.querySelector('.page-announcement'); if(ann) ann.style.display='none';

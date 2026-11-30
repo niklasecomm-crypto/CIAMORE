@@ -4,7 +4,7 @@
    Bestseller-Eintrag, damit alle Klassen, Attribute und Styles erhalten
    bleiben. Idempotent — fügt nie doppelt ein.
 
-   Gleiches Prinzip wie cm-nav-blackweek. Das Aussehen (Goldschrift,
+   Das Aussehen (Goldschrift,
    Goldunterstrich, kein Zeichen davor) steht in assets/ciamore-redesign.css
    unter den Klassen cm-xm-chip, cm-xm-navlink und cm-xm-sliderow. */
 (function () {
@@ -91,7 +91,6 @@
       clone.classList.remove('cm-chip--outline', 'cm-chip--soft', 'cm-chip--sale', 'cm-chip--bundle', 'cm-chip--dark', 'is-current');
       clone.removeAttribute('aria-current');
       clone.removeAttribute('data-cm-xm');
-      clone.removeAttribute('data-cm-bw');
       var media = clone.querySelector('.cm-chip__media');
       if (media) media.innerHTML = '';
       var label = clone.querySelector('.cm-chip__label');

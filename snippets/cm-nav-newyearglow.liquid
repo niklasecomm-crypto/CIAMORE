@@ -1,7 +1,7 @@
 <script>
 /* New Year Glow (BOGOS-Bundle 36180) in die Navigation einfügen:
    Desktop-Leiste, Header-Menü und Handymenü, direkt nach "Bestseller".
-   Gleiches Prinzip wie cm-nav-blackweek: vorhandenen Eintrag klonen.
+   Prinzip: vorhandenen Bestseller-Eintrag klonen.
 
    ZEITFENSTER: Nur zwischen NYG_START und NYG_END sichtbar.
    NYG_ENABLED = false schaltet alles komplett ab. */
@@ -22,8 +22,8 @@
     if (span) { span.textContent = txt; } else { a.textContent = txt; }
   }
   function strip(el) {
-    el.removeAttribute('data-cm-bw'); el.removeAttribute('data-cm-nyg');
-    el.querySelectorAll('[data-cm-bw],[data-cm-nyg]').forEach(function (x) { x.removeAttribute('data-cm-bw'); x.removeAttribute('data-cm-nyg'); });
+    el.removeAttribute('data-cm-nyg');
+    el.querySelectorAll('[data-cm-nyg]').forEach(function (x) { x.removeAttribute('data-cm-nyg'); });
   }
 
   function injectDesktop() {
@@ -32,10 +32,8 @@
       if (anchor.getAttribute('data-cm-nyg') === '1') return;
       var clone = anchor.cloneNode(true);
       strip(clone);
-      clone.classList.remove('cm-bw-navitem');
       clone.classList.add('cm-nyg-navitem');
       var ca = clone.querySelector('a.navlink--toplevel') || clone;
-      ca.classList.remove('cm-bw-navlink');
       ca.setAttribute('href', URL);
       ca.classList.add('cm-nyg-navlink');
       setLabel(ca, TEXT);
@@ -51,7 +49,6 @@
       if (anchor.getAttribute('data-cm-nyg') === '1') return;
       var clone = anchor.cloneNode(true);
       strip(clone);
-      clone.classList.remove('cm-bw-sliderow');
       clone.classList.add('cm-nyg-sliderow');
       var ca = clone.querySelector('a.sliderow__title');
       if (ca) { ca.setAttribute('href', URL); setLabel(ca, TEXT); }
@@ -67,7 +64,7 @@
       strip(clone);
       clone.setAttribute('href', URL);
       clone.classList.add('cm-nyg-chip', 'cm-chip--vip');
-      clone.classList.remove('cm-bw-chip', 'cm-chip--outline', 'cm-chip--soft', 'cm-chip--sale', 'cm-chip--bundle', 'cm-chip--dark', 'is-current');
+      clone.classList.remove('cm-chip--outline', 'cm-chip--soft', 'cm-chip--sale', 'cm-chip--bundle', 'cm-chip--dark', 'is-current');
       clone.removeAttribute('aria-current');
       var media = clone.querySelector('.cm-chip__media'); if (media) media.innerHTML = '';
       var label = clone.querySelector('.cm-chip__label');
