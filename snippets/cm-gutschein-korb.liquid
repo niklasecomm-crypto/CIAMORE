@@ -26,4 +26,12 @@
   body:has(.cart__item__image--gc) .free-shipping,
   body:has(.cm-nur-gutschein) .bogos-progressing-bar-view,
   body:has(.cm-nur-gutschein) .cart__aside .icon-text-list > li:first-child { display: none !important; }
+
+  /* Gutschein + Schmuck: Hinweis direkt unter dem Fortschrittsbalken */
+  body:has(.cart__item__image--gc):not(:has(.cm-nur-gutschein)) .bogos-progressing-bar-view::after {
+    content: "Hinweis: Gutscheine zählen nicht für Gratis-Versand und Geschenke. Es zählt nur der Schmuck.";
+    display: block; width: auto; margin: 10px 12px 4px; padding: 8px 12px;
+    border-radius: 8px; background: #f3efe7; color: #1c2639;
+    font-size: 12px; line-height: 1.4; text-align: center; font-weight: 500;
+  }
 </style>
