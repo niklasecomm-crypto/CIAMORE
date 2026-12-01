@@ -525,7 +525,12 @@
           try { window.print(); } catch (_) {}
         }
       }
-      gcPrintBtn && gcPrintBtn.addEventListener('click', gcMakePdf);
+      // Kunde will beim Tippen direkt die Druckervorschau (nicht erst eine
+      // PDF). iOS erlaubt die direkte Druckervorschau nur fuer die Webseite
+      // selbst (window.print). Der iOS-Druckrand gehoert bei diesem Weg dazu;
+      // ganz randloses A4 geht nur ueber den Computer. Die PDF-Funktion oben
+      // bleibt im Code, wird aktuell aber nicht aufgerufen.
+      gcPrintBtn && gcPrintBtn.addEventListener('click', function(){ try { window.print(); } catch (e) {} });
     })();
   </script>
 </body>
