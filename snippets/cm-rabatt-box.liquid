@@ -1,0 +1,156 @@
+{%- comment -%}
+  Rabattcode-Box auf der Produktseite ("oder nur xx € mit dem Code XMAS20").
+  Wird im Theme-Editor im Block "gutscheincode" (Custom code) mit
+  {% render 'cm-rabatt-box' %} eingebunden. Code hier ändern, nicht im Editor.
+
+  Rabattcode: XMAS20 (früher FALL20), 20 % ab 69 € auf 10 Kollektionen.
+  Beim Gutschein ausgeblendet: Rabattcodes gelten nie für Gutscheine.
+{%- endcomment -%}
+{%- unless product.gift_card? -%}
+<div class="gg-rabatt-wrapper">
+  <div class="gg-gutscheincode-wrapper" id="gg-box">
+    
+    <div class="gg-gutscheincode-text" id="gg-original-content">
+      <span class="gg-code-text">
+        oder nur <b id="discounted-price">--,-- €</b> mit dem Code 
+        <b class="gg-code" id="copy-code-button">
+          "XMAS20"
+          <svg viewBox="0 0 24 24" width="13" height="13">
+            <path d="M16 1H6a2 2 0 0 0-2 2v10h2V3h10V1zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H10V7h9v14z"/>
+          </svg>
+        </b>
+      </span>
+    </div>
+
+    <div id="gg-success-message">
+      Gutscheincode kopiert
+    </div>
+
+    <span class="gg-subtext" id="gg-subtext">
+      Ab einem Bestellwert von 69€
+    </span>
+
+  </div>
+</div>
+
+<style>
+.gg-rabatt-wrapper { margin: 15px 0; }
+
+.gg-gutscheincode-wrapper {
+  background: #FBF7F0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  text-align: center;
+  position: relative; /* wichtig */
+}
+
+.gg-gutscheincode-text {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.gg-gutscheincode-text b { font-weight: 700; }
+
+.gg-code { cursor: pointer; }
+
+.gg-code svg {
+  margin-left: 2px;
+  vertical-align: middle;
+  fill: #000;
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.gg-subtext {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* SUCCESS TEXT (zentriert über Box) */
+#gg-success-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+</style>
+
+<script>
+// ===== COPY BUTTON =====
+document.getElementById('copy-code-button').addEventListener('click', function() {
+  const couponCode = 'XMAS20';
+
+  navigator.clipboard.writeText(couponCode).then(function() {
+
+    const original = document.getElementById('gg-original-content');
+    const subtext = document.getElementById('gg-subtext');
+    const success = document.getElementById('gg-success-message');
+
+    // Inhalt nur unsichtbar machen (Platz bleibt erhalten)
+    original.style.visibility = 'hidden';
+    subtext.style.visibility = 'hidden';
+
+    // Success anzeigen
+    success.style.opacity = '1';
+
+    // Nach 1.5s zurück
+    setTimeout(() => {
+      original.style.visibility = 'visible';
+      subtext.style.visibility = 'visible';
+      success.style.opacity = '0';
+    }, 1500);
+
+    // Toast
+
+    
+  });
+});
+
+
+// ===== 20% BERECHNUNG =====
+function getCurrentProductPrice() {
+  let salePrice = document.querySelector('.product__price--sale');
+  if (salePrice) return extractNumber(salePrice.innerText);
+
+  let normalPrice = document.querySelector('.product__price');
+  if (normalPrice) return extractNumber(normalPrice.innerText);
+
+  return null;
+}
+
+function extractNumber(text) {
+  let match = text.replace(/\s/g, '').match(/(\d+[.,]\d{2})/);
+  if (!match) return null;
+  return parseFloat(match[1].replace(',', '.'));
+}
+
+function formatGermanPrice(number) {
+  return number.toLocaleString('de-DE', {
+    style: 'currency',
+    currency: 'EUR'
+  });
+}
+
+function updateDiscountPrice() {
+  let price = getCurrentProductPrice();
+  if (!price) return;
+
+  let discounted = price * 0.80;
+  let formatted = formatGermanPrice(discounted);
+
+  document.getElementById('discounted-price').innerText = formatted;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  updateDiscountPrice();
+});
+</script>
+{%- endunless -%}
