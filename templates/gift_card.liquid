@@ -226,11 +226,13 @@
        iOS-Safari, am PC bleibt das Blatt voll. */
     @page { size: A4; margin: 0; }
     @media print {
-      html, body { background: #0a0e16 !important; margin: 0 !important; padding: 0 !important; height: auto !important; }
+      html, body { background: #0a0e16 !important; margin: 0 !important; padding: 0 !important; height: auto !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .gc-top, .gc-wallet { display: none !important; }
       .gc-stage {
         display: block !important; margin: 0 !important; padding: 0 !important;
         overflow: hidden !important; background: #0a0e16 !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
       }
       .gc-scale { transform: none !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
       .sheet {
@@ -240,25 +242,49 @@
       }
       .sheet + * { display: none !important; }
     }
-    /* Nur iOS-Safari: Safari ignoriert beim Druck transform/zoom fuer die
-       Seitenaufteilung, daher echte kleinere Maße. Volle Breite (210 mm,
-       dunkel bis an beide Seitenkanten, kein weißer Seitenrand), Hoehe auf
-       252 mm gestaucht, damit es sicher auf EINE iOS-Seite passt. Karte und
-       Schrift bleiben fast in voller Groesse, nur die Hoehe wird enger. */
+    /* Nur iOS-Safari: iOS haelt sich beim Druck NICHT an @page margin:0 und
+       erzwingt oben/unten UND links/rechts einen eigenen Rand. Alles was
+       breiter/hoeher als der druckbare Bereich ist, wird abgeschnitten.
+       Darum sitzt das Blatt hier bewusst KLEINER als A4 (echte Maße, 82 %,
+       ~172x243 mm) und mittig, damit nichts beschnitten wird. Der dunkle
+       Rand rundherum kommt von der gc-stage/body-Fuellung (oben), nicht
+       weiss. Ganz randlos wie am PC geht auf dem iPhone technisch nicht. */
     @supports (-webkit-touch-callout: none) {
       @media print {
-        .sheet { width: 210mm !important; height: 252mm !important; transform: none !important; }
-        .panel { height: 84mm !important; }
-        .panel--2 { top: 84mm !important; }
-        .panel--3 { top: 168mm !important; }
-        .fold--a { top: 84mm !important; }
-        .fold--b { top: 168mm !important; }
-        .p1 { padding-top: 9mm !important; }
-        .p1__names { margin-bottom: 7mm !important; }
-        .karte { width: 130mm !important; }
-        .card { width: 130mm !important; height: 82mm !important; }
-        .p3 { padding-bottom: 10mm !important; }
-        .foot { bottom: 7mm !important; }
+        .sheet { width: 172.2mm !important; height: 243.5mm !important; transform: none !important; }
+        .panel { height: 81.2mm !important; padding: 0 14.8mm !important; }
+        .panel--2 { top: 81.2mm !important; }
+        .panel--3 { top: 162.4mm !important; }
+        .fold { width: 4.9mm !important; }
+        .fold--a { top: 81.2mm !important; }
+        .fold--b { top: 162.4mm !important; }
+        .p1 { padding-top: 12.3mm !important; }
+        .p1__logo { width: 37.7mm !important; }
+        .p1__label { margin-top: 5.7mm !important; font-size: 7.4pt !important; }
+        .p1__title { margin: 3.3mm 0 0 !important; font-size: 22.1pt !important; }
+        .p1__msg { margin: 3.3mm auto 0 !important; max-width: 114.8mm !important; font-size: 8.6pt !important; }
+        .p1__names { margin-bottom: 9mm !important; gap: 14.8mm !important; }
+        .p1__name { gap: 2.5mm !important; font-size: 8.2pt !important; }
+        .p1__name .val { max-width: 49.2mm !important; }
+        .p1__name .val--leer { width: 36.9mm !important; }
+        .karte { width: 113.2mm !important; border-radius: 4.1mm !important; }
+        .card { width: 113.2mm !important; height: 71.3mm !important; border-radius: 4.1mm !important; }
+        .card__in { padding: 6.6mm 7.4mm !important; }
+        .card__logo { width: 32.8mm !important; }
+        .card__tag { font-size: 5.3pt !important; margin-top: 1.3mm !important; }
+        .card__val { font-size: 44.3pt !important; }
+        .p3 { grid-template-columns: 1fr 29.5mm !important; gap: 8.2mm !important; padding-bottom: 12.3mm !important; }
+        .p3__h { font-size: 11.5pt !important; margin: 0 0 3.3mm !important; }
+        .p3 li { padding-left: 7.4mm !important; margin: 0 0 2.6mm !important; font-size: 8.2pt !important; }
+        .p3 li::before { width: 4.6mm !important; height: 4.6mm !important; font-size: 6.6pt !important; line-height: 4.6mm !important; }
+        .p3__code { margin-top: 0.8mm !important; font-size: 9pt !important; padding: 1.1mm 2.5mm !important; border-radius: 1.6mm !important; }
+        .p3__qrbox { width: 27.9mm !important; height: 27.9mm !important; padding: 2.1mm !important; border-radius: 2.5mm !important; }
+        .p3__qr #QrCode, .p3__qr #QrCode img, .p3__qr #QrCode canvas { width: 23.8mm !important; height: 23.8mm !important; }
+        .p3__qr small { margin-top: 2mm !important; font-size: 5.7pt !important; }
+        .foot { left: 14.8mm !important; right: 14.8mm !important; bottom: 7.4mm !important; font-size: 5.7pt !important; padding-top: 4.9mm !important; }
+        .foot__soc { gap: 1.6mm !important; }
+        .foot__soc svg { width: 3.4mm !important; height: 3.4mm !important; }
+        .foot__glow { height: 3.4mm !important; }
       }
     }
   </style>
