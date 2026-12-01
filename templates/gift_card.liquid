@@ -214,34 +214,38 @@
     }
 
     /* ---------- Druck ----------
-       EINE A4-Seite. Grund fuers bisherige "Seite 1 von 2": iOS/Safari gibt
-       beim Web-Druck nicht die volle Blatthoehe frei, sondern erzwingt einen
-       eigenen Mindestrand oben und unten (@page margin:0 wird dort ignoriert).
-       Dadurch ist die druckbare Hoehe kleiner als 297 mm, und ein volles
-       297-mm-Blatt kippt mit dem Rest immer auf Seite 2. Die Felder einzeln
-       kleiner zu machen geht nicht: Feld 1 (Grussseite) braucht bei langem
-       Text schon fast die vollen 99 mm. Loesung: der KOMPLETTE Bogen wird als
-       Ganzes auf 86 % skaliert (ca. 255 mm hoch) und sitzt in einem 256 mm
-       hohen, beschnittenen Rahmen. Design bleibt 1:1 identisch, nur kleiner;
-       alle drei Felder, Falze und auch lange Grusstexte skalieren proportional
-       mit. 255 mm liegt sicher unter dem, was iOS maximal freigibt. */
+       Standard (PC/Mac, Android): das Blatt ist volles A4 (210x297 mm) und
+       fuellt die Seite randlos aus. Dunkler Hintergrund bis an jede Kante.
+
+       Sonderfall iOS/Safari (iPhone/iPad): iOS gibt beim Web-Druck die volle
+       Blatthoehe nicht frei, sondern erzwingt einen eigenen Mindestrand oben
+       und unten (@page margin:0 wird dort ignoriert). Ein volles 297-mm-Blatt
+       kippt dadurch immer auf Seite 2. Nur auf iOS wird deshalb der KOMPLETTE
+       Bogen auf 86 % (~255 mm) skaliert, damit es eine Seite bleibt. Die
+       Weiche @supports(-webkit-touch-callout:none) trifft ausschliesslich
+       iOS-Safari, am PC bleibt das Blatt voll. */
     @page { size: A4; margin: 0; }
     @media print {
       html, body { background: #0a0e16 !important; margin: 0 !important; padding: 0 !important; height: auto !important; }
       .gc-top, .gc-wallet { display: none !important; }
       .gc-stage {
         display: block !important; margin: 0 !important; padding: 0 !important;
-        height: 256mm !important; overflow: hidden !important;
-        background: #0a0e16 !important;
+        overflow: hidden !important; background: #0a0e16 !important;
       }
       .gc-scale { transform: none !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
       .sheet {
         box-shadow: none !important; margin: 0 auto !important;
         width: 210mm !important; height: 297mm !important; overflow: hidden !important;
-        transform: scale(0.86) !important; transform-origin: top center !important;
         page-break-inside: avoid; break-inside: avoid;
       }
       .sheet + * { display: none !important; }
+    }
+    /* Nur iOS-Safari: Bogen schrumpfen, damit er auf eine Seite passt. */
+    @supports (-webkit-touch-callout: none) {
+      @media print {
+        .gc-stage { height: 256mm !important; }
+        .sheet { height: 297mm !important; transform: scale(0.86) !important; transform-origin: top center !important; }
+      }
     }
   </style>
   {{ content_for_header }}
