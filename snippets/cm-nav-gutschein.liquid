@@ -1,0 +1,96 @@
+<script>
+/* "Gutschein" in die Navigation einfügen: Desktop-Leiste, Pill-Leiste
+   und Handymenü. Dauerhaft, ohne Zeitfenster.
+
+   Position: direkt RECHTS neben "X-Mas Bundle" (im Handymenü darunter).
+   Solange X-Mas nicht sichtbar ist (vor dem 10.12. und nach dem 24.12.),
+   sitzt er an derselben Stelle direkt nach "Bestseller". Fügt X-Mas sich
+   später ebenfalls direkt nach Bestseller ein, landet es automatisch
+   VOR dem Gutschein, die Reihenfolge stimmt also immer:
+   Bestseller, X-Mas Bundle, Gutschein.
+
+   Klont den Bestseller-Eintrag wie cm-nav-xmas, damit Klassen und Styles
+   passen. Idempotent, fügt nie doppelt ein. */
+(function () {
+  var GS_URL  = '/products/ciamore-guthaben';
+  var GS_TEXT = 'Gutschein';
+  var GS_IMG  = {{ 'cm-gc-karte-50.jpg' | asset_url | json }};
+  var hier = location.pathname.indexOf(GS_URL) === 0;
+
+  function setLabel(a, txt) {
+    var span = a.querySelector('span');
+    if (span) { span.textContent = txt; } else { a.textContent = txt; }
+  }
+  function strip(el) {
+    ['data-cm-xm', 'data-cm-gs', 'data-cm-nyg', 'aria-current'].forEach(function (k) {
+      el.removeAttribute(k);
+      el.querySelectorAll('[' + k + ']').forEach(function (x) { x.removeAttribute(k); });
+    });
+  }
+  /* Nach X-Mas einsetzen, wenn es direkt hinter dem Anker steht, sonst
+     direkt hinter den Anker. */
+  function ziel(anchor, xmKlasse) {
+    var n = anchor.nextElementSibling;
+    return (n && n.classList && n.classList.contains(xmKlasse)) ? n : anchor;
+  }
+  function schonDa(anchor, gsKlasse) {
+    var p = anchor.parentElement;
+    return p && p.querySelector(':scope > .' + gsKlasse);
+  }
+
+  function injectDesktop() {
+    document.querySelectorAll('.header__menu a.navlink--toplevel[href*="/collections/besteller"]').forEach(function (best) {
+      var anchor = best.closest('.menu__item') || best;
+      if (schonDa(anchor, 'cm-gs-navitem')) return;
+      var clone = anchor.cloneNode(true);
+      strip(clone);
+      clone.classList.remove('cm-xm-navitem', 'cm-nyg-navitem');
+      clone.classList.add('cm-gs-navitem');
+      var ca = clone.querySelector('a.navlink--toplevel') || clone;
+      ca.classList.remove('cm-xm-navlink', 'cm-nyg-navlink');
+      ca.setAttribute('href', GS_URL);
+      setLabel(ca, GS_TEXT);
+      ziel(anchor, 'cm-xm-navitem').insertAdjacentElement('afterend', clone);
+    });
+  }
+
+  function injectMobile() {
+    document.querySelectorAll('a.sliderow__title[href*="/collections/besteller"]').forEach(function (a) {
+      var row = a.closest('.sliderow'); if (!row) return;
+      var anchor = row.closest('.sliderule__wrapper') || row;
+      if (schonDa(anchor, 'cm-gs-sliderow')) return;
+      var clone = anchor.cloneNode(true);
+      strip(clone);
+      clone.classList.remove('cm-xm-sliderow', 'cm-nyg-sliderow');
+      clone.classList.add('cm-gs-sliderow');
+      var ca = clone.querySelector('a.sliderow__title');
+      if (ca) { ca.setAttribute('href', GS_URL); setLabel(ca, GS_TEXT); }
+      ziel(anchor, 'cm-xm-sliderow').insertAdjacentElement('afterend', clone);
+    });
+  }
+
+  function injectChips() {
+    document.querySelectorAll('.cm-chips__track a.cm-chip[href*="/collections/besteller"]').forEach(function (best) {
+      if (schonDa(best, 'cm-gs-chip')) return;
+      var clone = best.cloneNode(true);
+      strip(clone);
+      clone.setAttribute('href', GS_URL);
+      clone.classList.remove('cm-xm-chip', 'cm-nyg-chip', 'cm-chip--vip', 'cm-chip--sale', 'cm-chip--bundle', 'cm-chip--dark', 'is-current');
+      clone.classList.add('cm-gs-chip');
+      if (hier) { clone.classList.add('is-current'); clone.setAttribute('aria-current', 'page'); }
+      var img = clone.querySelector('.cm-chip__media img');
+      if (img) { img.src = GS_IMG; img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.alt = ''; }
+      var label = clone.querySelector('.cm-chip__label');
+      if (label) { label.textContent = GS_TEXT; } else { setLabel(clone, GS_TEXT); }
+      ziel(best, 'cm-xm-chip').insertAdjacentElement('afterend', clone);
+    });
+  }
+
+  function run() {
+    try { injectDesktop(); injectMobile(); injectChips(); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  var tries = 0;
+  var iv = setInterval(function () { run(); if (++tries > 20) clearInterval(iv); }, 300);
+})();
+</script>
