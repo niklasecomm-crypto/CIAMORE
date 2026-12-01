@@ -5,11 +5,14 @@
      Ecken wie auf der Produktseite. Die Klasse cart__item__image--gc
      setzt snippets/cart-line-items.liquid.
 
-  2. Gutschein im Warenkorb: Gratis-Versand-Leiste und BOGOS-Balken
-     verschwinden (sie würden den Gutschein falsch mitzählen). Liegen NUR
-     Gutscheine drin, verschwindet zusätzlich "1-3 Tage Lieferzeit". Erkannt am Marker
-     .cm-nur-gutschein aus snippets/cart-line-items.liquid.
-     Reines CSS, kein Skript, greift nur in genau diesem Fall.
+  2. Gutschein im Warenkorb: Der BOGOS-Balken zählt den Gutschein nicht
+     mit (in BOGOS > Booster > Fortschrittsbalken ist "Ciamore Guthaben"
+     ausgeschlossen), zeigt also nur den Schmuckwert. Die Gratis-Versand-
+     Leiste vom Theme würde den Gutschein mitzählen und ist deshalb aus,
+     sobald ein Gutschein drin ist. Liegen NUR Gutscheine drin (Marker
+     .cm-nur-gutschein aus snippets/cart-line-items.liquid), verschwinden
+     zusätzlich der BOGOS-Balken und "1-3 Tage Lieferzeit".
+     Reines CSS, kein Skript.
 {%- endcomment -%}
 <style>
   .cart__item__image--gc a,
@@ -19,12 +22,8 @@
   .cart__item__image--gc a { display: flex; align-items: center; height: 100%; }
   .cart__item__image--gc img { height: auto !important; aspect-ratio: 1800 / 1132; object-fit: cover !important; border-radius: 6px; }
 
-  /* Liegt ein Gutschein im Warenkorb (auch zusammen mit Schmuck), rechnen
-     beide Leisten falsch: sie zählen den Gutschein mit. Shopify zählt ihn
-     beim Gratis-Versand nicht, BOGOS gibt dafür kein Geschenk. Die Leisten
-     würden also Versand oder Geschenke versprechen, die es nicht gibt.
-     Deshalb sind sie ausgeblendet, sobald ein Gutschein drin ist. */
-  body:has(.cart__item__image--gc) .bogos-progressing-bar-view,
+  /* Theme-Leiste zählt den Gutschein mit, Shopify beim Versand aber nicht. */
   body:has(.cart__item__image--gc) .free-shipping,
+  body:has(.cm-nur-gutschein) .bogos-progressing-bar-view,
   body:has(.cm-nur-gutschein) .cart__aside .icon-text-list > li:first-child { display: none !important; }
 </style>
