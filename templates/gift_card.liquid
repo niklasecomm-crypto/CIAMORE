@@ -254,7 +254,13 @@
        geht auf dem iPhone technisch nicht, aber die Seitenraender sind weg. */
     @supports (-webkit-touch-callout: none) {
       @media print {
-        .sheet { width: 210mm !important; height: 243.5mm !important; transform: none !important; }
+        /* Blatt vertikal mittig: dann ist der Rand oben und unten gleich,
+           egal wie viel der Drucker frei laesst (nicht mehr unten alles). */
+        html, body { height: 100% !important; }
+        .gc-stage { display: flex !important; flex-direction: column !important;
+          align-items: center !important; justify-content: center !important;
+          min-height: 100% !important; overflow: hidden !important; }
+        .sheet { width: 210mm !important; height: 243.5mm !important; transform: none !important; flex: 0 0 auto !important; }
         .panel { height: 81.2mm !important; padding: 0 33mm !important; }
         .panel--2 { top: 81.2mm !important; }
         .panel--3 { top: 162.4mm !important; }
