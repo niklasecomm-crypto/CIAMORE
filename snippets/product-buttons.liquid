@@ -150,6 +150,62 @@
           .cm-gc-felder__hint { margin: 2px 0 0; font-size: 12px; opacity: .65; }
           .cm-gc-felder input.cm-fehlt { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192,57,43,.12); }
         </style>
+        {%- comment -%}
+          X-Mas-Preis für den Gutschein. Die Rabatte selbst sind automatische
+          Shopify-Rabatte ("X-Mas Guthaben: ..."), die greifen im Warenkorb.
+          Shopify zeigt sie auf der Produktseite aber nicht an, deshalb steht
+          hier der Aktionspreis. MUSS zu den Rabatten passen:
+            50 € -> 45 €   80 € -> 65 €   100 € -> 80 €   (bis 24.12. 23:59)
+        {%- endcomment -%}
+        {%- liquid
+          assign gc_x_jetzt = 'now' | date: '%s' | times: 1
+          assign gc_x_bis = '2026-12-24T23:59:59+01:00' | date: '%s' | times: 1
+        -%}
+        {%- if gc_x_jetzt <= gc_x_bis -%}
+          <div class="cm-gc-preis" data-cm-gc-preis hidden>
+            <div class="cm-gc-preis__row"><span class="cm-gc-preis__jetzt" data-jetzt></span><s class="cm-gc-preis__alt" data-alt></s><span class="cm-gc-preis__spar" data-spar></span></div>
+            <div class="cm-gc-preis__sub" data-sub></div>
+          </div>
+          <style>
+            .cm-gc-preis { margin: 4px 0 14px; }
+            .cm-gc-preis__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+            .cm-gc-preis__jetzt { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
+            .cm-gc-preis__alt { font-size: 17px; opacity: .5; }
+            .cm-gc-preis__spar { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: #1c2639; border-radius: 999px; padding: 5px 10px; }
+            .cm-gc-preis__sub { margin-top: 6px; font-size: 13px; opacity: .75; }
+            .cm-gc-preis-aktiv .product__price__wrap { display: none !important; }
+          </style>
+          <script>
+            (function () {
+              if (!document.currentScript) return;
+              var box = document.currentScript.previousElementSibling.previousElementSibling;
+              var form = box.closest('form');
+              var PREIS = { {%- for v in product.variants -%}"{{ v.id }}": {{ v.price }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} };
+              var AKTION = { 5000: 4500, 8000: 6500, 10000: 8000 };
+              var BIS = new Date('2026-12-24T23:59:59+01:00').getTime();
+              function eur(c) { return (c / 100).toFixed(2).replace('.', ',') + ' €'; }
+              /* direkt unter den normalen Preis setzen */
+              var wrap = document.querySelector('.product__price__wrap');
+              if (wrap && wrap.parentNode) wrap.parentNode.insertBefore(box, wrap.nextSibling);
+              function render() {
+                var inp = form && form.querySelector('[name="id"]');
+                var wert = inp && PREIS[inp.value];
+                var neu = wert && AKTION[wert];
+                if (!neu || Date.now() > BIS) { box.hidden = true; document.body.classList.remove('cm-gc-preis-aktiv'); return; }
+                box.querySelector('[data-jetzt]').textContent = eur(neu);
+                box.querySelector('[data-alt]').textContent = eur(wert);
+                box.querySelector('[data-spar]').textContent = 'Du sparst ' + eur(wert - neu).replace(',00', '');
+                box.querySelector('[data-sub]').textContent = eur(wert).replace(',00', '') + ' Guthaben für nur ' + eur(neu).replace(',00', '') + ' · X-Mas-Aktion bis 24.12.';
+                box.hidden = false;
+                document.body.classList.add('cm-gc-preis-aktiv');
+              }
+              render();
+              if (form) form.addEventListener('change', function () { setTimeout(render, 50); });
+              var last = null;
+              setInterval(function () { var i = form && form.querySelector('[name="id"]'); if (i && i.value !== last) { last = i.value; render(); } }, 300);
+            })();
+          </script>
+        {%- endif -%}
         <script>
           /* Für und Von sind Pflicht. Das Theme schickt das Formular per
              Skript ab, die Browser-Prüfung von "required" greift dabei
