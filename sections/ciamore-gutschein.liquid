@@ -1,0 +1,141 @@
+{%- comment -%}
+  CIAMORE | Gutschein-Fächer — drei Guthaben-Karten (50/80/100 €) aufgefächert.
+  Platz: direkt unter der Bundle-Section ("Bau dir deinen Stack").
+{%- endcomment -%}
+
+{%- assign gc_url = section.settings.product_url -%}
+{%- if gc_url == blank -%}{%- assign gc_url = '/products/ciamore-guthaben' -%}{%- endif -%}
+{%- assign l50 = section.settings.link_50 | default: gc_url -%}
+{%- assign l80 = section.settings.link_80 | default: gc_url -%}
+{%- assign l100 = section.settings.link_100 | default: gc_url -%}
+
+<section class="cm-gsfan cm-gsfan--{{ section.id }} {% if section.settings.dark %}cm-gsfan--dark{% else %}cm-gsfan--light{% endif %}">
+  <div class="cm-gsfan__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="cm-gsfan__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h2 class="cm-gsfan__title">
+      {{ section.settings.heading }}
+      {%- if section.settings.heading_gold != blank %} <span class="cm-gsfan__foil">{{ section.settings.heading_gold }}</span>{% endif -%}
+    </h2>
+
+    <div class="cm-gsfan__fan">
+      <span class="cm-gsfan__glow" aria-hidden="true"></span>
+      <a class="cm-gsfan__card c1" href="{{ l50 }}" aria-label="Gutschein 50 €">
+        <img src="{{ 'cm-gc-karte-50.jpg' | asset_url }}" alt="CIAMORE Geschenkgutschein 50 €" loading="lazy" width="1800" height="1100">
+      </a>
+      <a class="cm-gsfan__card c3" href="{{ l100 }}" aria-label="Gutschein 100 €">
+        <img src="{{ 'cm-gc-karte-100.jpg' | asset_url }}" alt="CIAMORE Geschenkgutschein 100 €" loading="lazy" width="1800" height="1100">
+      </a>
+      <a class="cm-gsfan__card c2" href="{{ l80 }}" aria-label="Gutschein 80 €">
+        <img src="{{ 'cm-gc-karte-80.jpg' | asset_url }}" alt="CIAMORE Geschenkgutschein 80 €" loading="lazy" width="1800" height="1100">
+      </a>
+    </div>
+
+    {%- if section.settings.text != blank -%}
+      <p class="cm-gsfan__sub">{{ section.settings.text }}</p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="cm-gsfan__btn" href="{{ section.settings.button_link | default: gc_url }}">
+        {{ section.settings.button_label }}
+        <span class="cm-gsfan__arr" aria-hidden="true">→</span>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .cm-gsfan--{{ section.id }}{
+    --gsf-foil:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
+    padding:{{ section.settings.pt_mobile }}px 16px {{ section.settings.pb_mobile }}px;
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .cm-gsfan--{{ section.id }}.cm-gsfan--dark{
+    background:radial-gradient(120% 120% at 50% 0%,#101b31 0%,#0b1220 50%,#070b13 100%);color:#efe8d6;
+  }
+  .cm-gsfan--{{ section.id }}.cm-gsfan--light{
+    background:linear-gradient(180deg,#fbf9f3,#f6f3ea);color:#0c1320;
+  }
+  .cm-gsfan--{{ section.id }} .cm-gsfan__inner{max-width:760px;margin:0 auto}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__eyebrow{
+    margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  }
+  .cm-gsfan--{{ section.id }}.cm-gsfan--dark .cm-gsfan__eyebrow{color:#e6c972}
+  .cm-gsfan--{{ section.id }}.cm-gsfan--light .cm-gsfan__eyebrow{color:#a9802c}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__title{
+    margin:12px 0 0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;
+    line-height:1.08;letter-spacing:-0.01em;font-size:{{ section.settings.size_mobile }}px;
+  }
+  .cm-gsfan--{{ section.id }} .cm-gsfan__foil{
+    background:var(--gsf-foil);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cm-gsfan--{{ section.id }} .cm-gsfan__fan{
+    position:relative;max-width:600px;height:270px;margin:26px auto 4px;
+  }
+  .cm-gsfan--{{ section.id }} .cm-gsfan__card{
+    position:absolute;top:50%;width:52%;border-radius:14px;overflow:hidden;display:block;
+    border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 44px -18px rgba(0,0,0,.72);
+    transition:transform .22s ease,box-shadow .22s ease;
+  }
+  .cm-gsfan--{{ section.id }}.cm-gsfan--light .cm-gsfan__card{border-color:rgba(12,19,32,.12)}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__card img{width:100%;height:auto;display:block}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__card.c1{left:-2%;transform:translateY(-53%) rotate(-8deg);z-index:1}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__card.c2{left:24%;transform:translateY(-50%) rotate(0);z-index:3}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__card.c3{left:50%;transform:translateY(-53%) rotate(8deg);z-index:2}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__card:hover{transform:translateY(-58%) rotate(0) scale(1.03);z-index:5;box-shadow:0 28px 50px -18px rgba(0,0,0,.8)}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__glow{
+    position:absolute;left:50%;top:48%;width:80%;height:72%;transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side,rgba(230,201,114,.22),transparent 72%);filter:blur(6px);pointer-events:none;
+  }
+  .cm-gsfan--{{ section.id }}.cm-gsfan--light .cm-gsfan__glow{background:radial-gradient(closest-side,rgba(169,128,44,.14),transparent 72%)}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__sub{
+    margin:18px auto 0;max-width:42ch;line-height:1.5;font-size:14.5px;font-family:var(--cm-body,sans-serif);
+  }
+  .cm-gsfan--{{ section.id }}.cm-gsfan--dark .cm-gsfan__sub{color:#c3cad9}
+  .cm-gsfan--{{ section.id }}.cm-gsfan--light .cm-gsfan__sub{color:#5a6475}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__btn{
+    display:inline-flex;align-items:center;gap:9px;margin-top:24px;border-radius:999px;
+    font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;font-size:14px;letter-spacing:.04em;
+    padding:14px 26px;text-decoration:none;background:var(--gsf-foil);color:#1a1200;min-height:44px;
+  }
+  .cm-gsfan--{{ section.id }} .cm-gsfan__arr{font-size:16px;line-height:0}
+
+  @media (min-width:750px){
+    .cm-gsfan--{{ section.id }}{padding:{{ section.settings.pt }}px var(--outer,24px) {{ section.settings.pb }}px}
+    .cm-gsfan--{{ section.id }} .cm-gsfan__title{font-size:{{ section.settings.size }}px}
+    .cm-gsfan--{{ section.id }} .cm-gsfan__fan{height:330px;max-width:600px}
+    .cm-gsfan--{{ section.id }} .cm-gsfan__card{width:43%}
+    .cm-gsfan--{{ section.id }} .cm-gsfan__card.c1{left:1%}
+    .cm-gsfan--{{ section.id }} .cm-gsfan__card.c2{left:28.5%}
+    .cm-gsfan--{{ section.id }} .cm-gsfan__card.c3{left:56%}
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Ciamore Gutschein-Fächer",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kleine Überzeile", "default": "Noch kein Geschenk?" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Verschenke" },
+    { "type": "text", "id": "heading_gold", "label": "Überschrift (Goldwort, optional)", "default": "CIAMORE" },
+    { "type": "text", "id": "text", "label": "Text unter dem Fächer", "default": "Für kleine und große Schmuckwünsche. Digital, sofort per Mail." },
+    { "type": "checkbox", "id": "dark", "label": "Dunkler Hintergrund", "default": true },
+    { "type": "header", "content": "Links" },
+    { "type": "url", "id": "product_url", "label": "Gutschein-Produkt (Basis-Link)" },
+    { "type": "url", "id": "link_50", "label": "Link Karte 50 € (optional)" },
+    { "type": "url", "id": "link_80", "label": "Link Karte 80 € (optional)" },
+    { "type": "url", "id": "link_100", "label": "Link Karte 100 € (optional)" },
+    { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Zum Gutschein" },
+    { "type": "url", "id": "button_link", "label": "Button-Link" },
+    { "type": "header", "content": "Größe & Abstände" },
+    { "type": "range", "id": "size", "label": "Schriftgröße Desktop", "min": 24, "max": 56, "step": 2, "unit": "px", "default": 40 },
+    { "type": "range", "id": "size_mobile", "label": "Schriftgröße Handy", "min": 20, "max": 40, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "pt", "label": "Abstand oben (Desktop)", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "pb", "label": "Abstand unten (Desktop)", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "pt_mobile", "label": "Abstand oben (Handy)", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 40 },
+    { "type": "range", "id": "pb_mobile", "label": "Abstand unten (Handy)", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 40 }
+  ],
+  "presets": [{ "name": "Ciamore Gutschein-Fächer" }]
+}
+{% endschema %}

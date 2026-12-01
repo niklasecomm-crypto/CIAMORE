@@ -137,6 +137,25 @@
         "mt_mobile": 14
       }
     },
+    "cm_gutschein": {
+      "type": "ciamore-gutschein",
+      "settings": {
+        "eyebrow": "Noch kein Geschenk?",
+        "heading": "Verschenke",
+        "heading_gold": "CIAMORE",
+        "text": "Für kleine und große Schmuckwünsche. Digital, sofort per Mail.",
+        "dark": true,
+        "product_url": "/products/ciamore-guthaben",
+        "button_label": "Zum Gutschein",
+        "button_link": "/products/ciamore-guthaben",
+        "size": 40,
+        "size_mobile": 28,
+        "pt": 64,
+        "pb": 64,
+        "pt_mobile": 40,
+        "pb_mobile": 40
+      }
+    },
     "cm_heading_clover": {
       "type": "ciamore-heading",
       "disabled": true,
@@ -598,6 +617,7 @@
     "hero",
     "rotating_banner_YjiPmL",
     "cm_bundles",
+    "cm_gutschein",
     "cm_heading_clover",
     "section_collection_VHpQr8",
     "section_divider_ejGUpr",
