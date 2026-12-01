@@ -27,11 +27,14 @@
   body:has(.cm-nur-gutschein) .bogos-progressing-bar-view,
   body:has(.cm-nur-gutschein) .cart__aside .icon-text-list > li:first-child { display: none !important; }
 
-  /* Gutschein + Schmuck: Hinweis direkt unter dem Fortschrittsbalken */
+  /* Gutschein + Schmuck: Hinweis direkt unter dem Fortschrittsbalken,
+     Silber-Verlauf wie die X-MAS20-Box auf der Produktseite. */
   body:has(.cart__item__image--gc):not(:has(.cm-nur-gutschein)) .bogos-progressing-bar-view::after {
     content: "Hinweis: Gutscheine zählen nicht für Gratis-Versand und Geschenke. Es zählt nur der Schmuck.";
     display: block; width: auto; margin: 10px 12px 4px; padding: 8px 12px;
-    border-radius: 8px; background: #f3efe7; color: #1c2639;
+    border-radius: 8px; color: #212121;
+    background: linear-gradient(135deg, #fbfbfa 0%, #ecebe8 55%, #e2e0dc 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px #e6e4e0;
     font-size: 12px; line-height: 1.4; text-align: center; font-weight: 500;
   }
 </style>
