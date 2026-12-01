@@ -213,18 +213,22 @@
     }
 
     /* ---------- Druck ----------
-       Alles muss garantiert auf EINE A4-Seite. Deshalb bleibt jede Höhe
-       unter 297 mm: body und Blatt sind 296 mm, nichts reicht bis zur
-       Seitenkante. Das verhindert die leere zweite Seite, die iOS/Mail-
-       Apps sonst erzeugen, sobald Inhalt exakt 297 mm hoch ist. */
+       Garantiert EINE A4-Seite. Safari/iOS erzeugt sonst eine leere zweite
+       Seite, weil es absolut positionierte Bereiche beim Druck nicht sauber
+       abschneidet und die volle Höhe bis zur Blattkante zählt. Zwei Sicherungen:
+       1) Das Blatt steht im Druck auf position:fixed, also AUSSERHALB des
+          normalen Flusses. Der body hat dann keinen Fluss-Inhalt mehr und
+          damit keine Höhe, die eine zweite Seite auslösen könnte.
+       2) Das Blatt ist 296 mm statt 297 mm, nichts reicht bis an die Kante. */
     @page { size: A4; margin: 0; }
     @media print {
-      html { background: #0a0e16; width: 210mm; height: 296mm; margin: 0 !important; padding: 0 !important; overflow: hidden; }
-      body { background: #0a0e16; width: 210mm; height: 296mm; margin: 0 !important; padding: 0 !important; overflow: hidden; }
+      html { background: #0a0e16 !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: hidden !important; }
+      body { background: #0a0e16 !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: hidden !important; }
       .gc-top, .gc-wallet { display: none !important; }
-      .gc-stage { padding: 0 !important; margin: 0 !important; display: block; overflow: hidden; height: 296mm !important; }
-      .gc-scale { transform: none !important; height: 296mm !important; margin: 0 !important; padding: 0 !important; }
-      .sheet { box-shadow: none !important; margin: 0 !important; height: 296mm !important; overflow: hidden;
+      .gc-stage { position: fixed !important; top: 0 !important; left: 0 !important; width: 210mm !important; height: 296mm !important;
+        margin: 0 !important; padding: 0 !important; display: block !important; overflow: hidden !important; background: #0a0e16 !important; }
+      .gc-scale { transform: none !important; width: 210mm !important; height: 296mm !important; margin: 0 !important; padding: 0 !important; }
+      .sheet { box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 296mm !important; overflow: hidden !important;
         page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; }
       .sheet + * { display: none !important; }
     }
