@@ -137,7 +137,7 @@
             <label>Für *<input type="text" name="properties[Für]" maxlength="24" placeholder="z. B. Lisa" autocomplete="off" required data-cm-pflicht></label>
             <label>Von *<input type="text" name="properties[Von]" maxlength="24" placeholder="dein Name" autocomplete="off" required data-cm-pflicht></label>
           </div>
-          <label>Persönliche Nachricht (optional)<textarea name="properties[Nachricht]" maxlength="140" rows="2" placeholder="z. B. Frohe Weihnachten! Such dir was Schönes aus."></textarea></label>
+          <label>Persönliche Nachricht (optional) <span class="cm-gc-felder__zahl" data-cm-zahl>0/130</span><textarea name="properties[Nachricht]" maxlength="130" rows="2" data-cm-nachricht placeholder="z. B. Frohe Weihnachten! Such dir was Schönes aus."></textarea></label>
           <p class="cm-gc-felder__hint">* Pflichtfeld. Steht so auf dem A4-Blatt zum Ausdrucken, das du per Mail bekommst.</p>
         </div>
         <style>
@@ -148,6 +148,7 @@
           .cm-gc-felder label { display: block; font-size: 12px; letter-spacing: .04em; margin-bottom: 10px; }
           .cm-gc-felder input, .cm-gc-felder textarea { display: block; width: 100%; margin-top: 5px; padding: 11px 12px; font: inherit; font-size: 15px; letter-spacing: 0; border: 1px solid #ddd7cc; border-radius: 10px; background: #fff; box-sizing: border-box; resize: vertical; }
           .cm-gc-felder__hint { margin: 2px 0 0; font-size: 12px; opacity: .65; }
+          .cm-gc-felder__zahl { float: right; opacity: .55; font-variant-numeric: tabular-nums; }
           .cm-gc-felder input.cm-fehlt { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192,57,43,.12); }
         </style>
         {%- comment -%}
@@ -242,6 +243,10 @@
             form.addEventListener('click', function (e) {
               if (e.target.closest('[type="submit"], button[name="add"]')) pruefen(e);
             }, true);
+            /* Zeichenzähler für die Nachricht (max. 130, passt auf 2 Zeilen
+               auf dem A4-Blatt, siehe templates/gift_card.liquid) */
+            var ta = form.querySelector('[data-cm-nachricht]'), z = form.querySelector('[data-cm-zahl]');
+            if (ta && z) { var upd = function () { z.textContent = ta.value.length + '/130'; }; ta.addEventListener('input', upd); upd(); }
             form.addEventListener('input', function (e) {
               if (e.target.matches('[data-cm-pflicht]') && e.target.value.trim()) e.target.classList.remove('cm-fehlt');
             });
