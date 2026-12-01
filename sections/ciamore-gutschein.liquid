@@ -46,6 +46,10 @@
       </a>
     </div>
 
+    {%- if section.settings.between_text != blank -%}
+      <p class="cm-gsfan__between">{{ section.settings.between_text }}</p>
+    {%- endif -%}
+
     {%- if section.settings.content_style == 'text' -%}
       {%- if section.settings.text != blank -%}
         <p class="cm-gsfan__sub">{{ section.settings.text }}</p>
@@ -59,8 +63,8 @@
     {%- endif -%}
     {%- if section.settings.button_label != blank -%}
       <a class="cm-gsfan__btn" href="{{ section.settings.button_link | default: gc_url }}">
-        {{ section.settings.button_label }}
-        <span class="cm-gsfan__arr" aria-hidden="true">→</span>
+        <span>{{ section.settings.button_label }}</span>
+        <svg class="cm-gsfan__arr" viewBox="0 0 26 8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4"></line><path d="M20.5 1.2 L24 4 L20.5 6.8"></path></svg>
       </a>
     {%- endif -%}
   </div>
@@ -125,12 +129,18 @@
   .cm-gsfan--{{ section.id }} .cm-gsfan__amt span{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase}
   .cm-gsfan--{{ section.id }}.cm-gsfan--dark .cm-gsfan__amt span{color:#9aa6ba}
   .cm-gsfan--{{ section.id }}.cm-gsfan--light .cm-gsfan__amt span{color:#8b7a52}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__between{margin:16px auto 0;max-width:38ch;font-size:13.5px;line-height:1.5;font-family:var(--cm-body,sans-serif);letter-spacing:.012em}
+  .cm-gsfan--{{ section.id }}.cm-gsfan--dark .cm-gsfan__between{color:#aab3c2}
+  .cm-gsfan--{{ section.id }}.cm-gsfan--light .cm-gsfan__between{color:#6b7280}
   .cm-gsfan--{{ section.id }} .cm-gsfan__btn{
-    display:inline-flex;align-items:center;gap:9px;margin-top:24px;border-radius:999px;
-    font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;font-size:14px;letter-spacing:.04em;
-    padding:14px 26px;text-decoration:none;background:var(--gsf-foil);color:#1a1200;min-height:44px;
+    display:inline-flex;align-items:center;gap:12px;margin-top:26px;border-radius:999px;
+    font-family:var(--cm-display,'Jost',sans-serif);font-weight:400;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;
+    padding:15px 30px;text-decoration:none;background:var(--gsf-foil);color:#1a1200;min-height:44px;
+    box-shadow:0 10px 26px -12px rgba(230,201,114,.5);transition:gap .25s ease,box-shadow .25s ease;
   }
-  .cm-gsfan--{{ section.id }} .cm-gsfan__arr{font-size:16px;line-height:0}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__btn:hover{gap:18px;box-shadow:0 14px 32px -12px rgba(230,201,114,.72)}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__arr{width:26px;height:8px;display:block;flex:0 0 auto}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__arr line,.cm-gsfan--{{ section.id }} .cm-gsfan__arr path{stroke:#1a1200;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
   @media (min-width:750px){
     .cm-gsfan--{{ section.id }}{padding:{{ section.settings.pt }}px var(--outer,24px) {{ section.settings.pb }}px}
@@ -152,6 +162,7 @@
     { "type": "text", "id": "heading_gold", "label": "Überschrift (Goldwort, optional)", "default": "CIAMORE" },
     { "type": "select", "id": "content_style", "label": "Unter dem Fächer anzeigen", "options": [ { "value": "amounts", "label": "Betrags-Boxen (50/80/100)" }, { "value": "text", "label": "Textzeile" } ], "default": "amounts" },
     { "type": "text", "id": "amt_label", "label": "Beschriftung der Boxen", "default": "Guthaben" },
+    { "type": "text", "id": "between_text", "label": "Grauer Text zwischen Fächer und Boxen", "default": "Wähle deinen Wunschbetrag" },
     { "type": "text", "id": "text", "label": "Text unter dem Fächer", "default": "Für kleine und große Schmuckwünsche. Digital, sofort per Mail." },
     { "type": "checkbox", "id": "dark", "label": "Dunkler Hintergrund", "default": true },
     { "type": "header", "content": "Links" },
