@@ -1,9 +1,9 @@
 {%- comment -%}
-  Rabattcode-Box auf der Produktseite ("oder nur xx € mit dem Code XMAS20").
+  Rabattcode-Box auf der Produktseite ("oder nur xx € mit dem Code X-MAS20").
   Wird im Theme-Editor im Block "gutscheincode" (Custom code) mit
   {% render 'cm-rabatt-box' %} eingebunden. Code hier ändern, nicht im Editor.
 
-  Rabattcode: XMAS20 (früher FALL20), 20 % ab 69 € auf 10 Kollektionen.
+  Rabattcode: X-MAS20 (früher FALL20), 20 % ab 69 € auf 10 Kollektionen.
   Beim Gutschein ausgeblendet: Rabattcodes gelten nie für Gutscheine.
 {%- endcomment -%}
 {%- unless product.gift_card? -%}
@@ -14,7 +14,7 @@
       <span class="gg-code-text">
         oder nur <b id="discounted-price">--,-- €</b> mit dem Code 
         <b class="gg-code" id="copy-code-button">
-          "XMAS20"
+          "X-MAS20"
           <svg viewBox="0 0 24 24" width="13" height="13">
             <path d="M16 1H6a2 2 0 0 0-2 2v10h2V3h10V1zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H10V7h9v14z"/>
           </svg>
@@ -86,7 +86,7 @@
 <script>
 // ===== COPY BUTTON =====
 document.getElementById('copy-code-button').addEventListener('click', function() {
-  const couponCode = 'XMAS20';
+  const couponCode = 'X-MAS20';
 
   navigator.clipboard.writeText(couponCode).then(function() {
 
