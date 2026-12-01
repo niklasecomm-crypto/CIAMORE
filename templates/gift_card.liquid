@@ -280,8 +280,11 @@
             {%- endif -%}
             <div class="p1__label">GESCHENKGUTSCHEIN</div>
             <h2 class="p1__title">Ein kleines Funkeln<br>nur für dich</h2>
+            {%- comment -%} Ohne persönliche Nachricht steht hier ein fester Satz, sonst wäre zwischen Titel und Für/Von eine große Lücke. {%- endcomment -%}
             {%- if gc_message != blank -%}
               <p class="p1__msg">„{{ gc_message | escape }}“</p>
+            {%- else -%}
+              <p class="p1__msg p1__msg--standard">Such dir aus, was dich zum Strahlen bringt.</p>
             {%- endif -%}
             {%- comment -%}
               Für/Von sind beim Kauf Pflicht. Fehlt trotzdem ein Name (z. B.
