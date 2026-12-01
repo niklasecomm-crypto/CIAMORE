@@ -1,0 +1,25 @@
+{%- comment -%}
+  Warenkorb-Anpassungen für den Gutschein (Ciamore Guthaben).
+
+  1. Gutschein-Bild im Warenkorb: ohne Kasten-Hintergrund, mit runden
+     Ecken wie auf der Produktseite. Die Klasse cart__item__image--gc
+     setzt snippets/cart-line-items.liquid.
+
+  2. Nur Gutscheine im Warenkorb: dann gibt es keinen Versand. Die
+     Versand-Hinweise (Gratis-Versand-Leiste, BOGOS-Fortschrittsbalken,
+     "1-3 Tage Lieferzeit") werden ausgeblendet. Erkannt am Marker
+     .cm-nur-gutschein aus snippets/cart-line-items.liquid.
+     Reines CSS, kein Skript, greift nur in genau diesem Fall.
+{%- endcomment -%}
+<style>
+  .cart__item__image--gc a,
+  .cart__item__image--gc .lazy-image { background: transparent !important; }
+  .cart__item__image--gc a::before,
+  .cart__item__image--gc a::after { display: none !important; }
+  .cart__item__image--gc a { display: flex; align-items: center; height: 100%; }
+  .cart__item__image--gc img { height: auto !important; aspect-ratio: 1800 / 1132; object-fit: cover !important; border-radius: 6px; }
+
+  body:has(.cm-nur-gutschein) .bogos-progressing-bar-view,
+  body:has(.cm-nur-gutschein) .free-shipping,
+  body:has(.cm-nur-gutschein) .cart__aside .icon-text-list > li:first-child { display: none !important; }
+</style>

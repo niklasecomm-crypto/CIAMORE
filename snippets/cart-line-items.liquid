@@ -62,7 +62,7 @@
       </a>
       {%- endunless -%}
 
-      <div class="cart__item__image{% unless line_item.image %} image--empty{% endunless %}">
+      <div class="cart__item__image{% unless line_item.image %} image--empty{% endunless %}{% if line_item.gift_card %} cart__item__image--gc{% endif %}">
         <a href="{{ line_item.url }}" aria-label="{{ line_item.title | escape }}">
           {%- if line_item.image -%}
             <div class="lazy-image is-loading">
@@ -254,7 +254,11 @@
 
             {%- assign discount_price = discount.amount | money -%}
 
-            <span>{{ 'cart.general.discount_label' | t: amount: discount_price, title: discount.discount_application.title }}</span>
+            {%- if line_item.gift_card -%}
+              <span>Du sparst {{ discount_price }} mit der X-Mas-Aktion</span>
+            {%- else -%}
+              <span>{{ 'cart.general.discount_label' | t: amount: discount_price, title: discount.discount_application.title }}</span>
+            {%- endif -%}
           </p>
         {%- endfor -%}
       {%- endif -%}
@@ -296,8 +300,24 @@
   {%- assign upsell_items_html = upsell_items_html | append: upsell_line_item -%}
 {%- endfor -%}
 
+{%- comment -%}
+  Ciamore: Liegen im Warenkorb nur Gutscheine (nichts, was verschickt wird,
+  Express-Bearbeitung zählt nicht), steht hier ein unsichtbarer Marker.
+  snippets/cm-gutschein-korb.liquid blendet daran per CSS die
+  Versand-Hinweise aus (Gratis-Versand-Leiste, BOGOS-Leiste, Lieferzeit).
+  Wird bei jeder Warenkorb-Änderung vom Theme neu ausgeliefert.
+{%- endcomment -%}
+{%- liquid
+  assign cm_versandartikel = 0
+  for it in cart.items
+    if it.requires_shipping and it.product.handle != 'express-bearbeitung'
+      assign cm_versandartikel = cm_versandartikel | plus: 1
+    endif
+  endfor
+-%}
 {%- case part -%}
   {%- when 'line-items' -%}
+    {%- if cart.item_count > 0 and cm_versandartikel == 0 -%}<i class="cm-nur-gutschein" hidden></i>{%- endif -%}
     {{- line_items_html -}}
 
   {%- when 'upsell-items' -%}

@@ -20,7 +20,8 @@
   {%- for item in cart.items -%}
     {%- if item.variant_id == express_variant.id -%}
       {%- assign express_in_cart = true -%}
-    {%- else -%}
+    {%- elsif item.requires_shipping -%}
+      {%- comment -%} Nur Artikel, die verschickt werden. Gutscheine zählen nicht. {%- endcomment -%}
       {%- assign other_items = other_items | plus: item.quantity -%}
     {%- endif -%}
   {%- endfor -%}
@@ -192,7 +193,7 @@
       var others = 0;
       cart.items.forEach(function (item) {
         if (item.variant_id === vid) expressLine = item;
-        else others += item.quantity;
+        else if (item.requires_shipping) others += item.quantity; /* Gutscheine zählen nicht */
       });
 
       document.querySelectorAll('[data-express-toggle]').forEach(function (box) {
