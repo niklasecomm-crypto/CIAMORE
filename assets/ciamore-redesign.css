@@ -1374,12 +1374,12 @@ html body.template-product .gg-subtext { display: block; margin-top: 3px; color:
 .cm-pdp-tile--icon span { white-space: normal; overflow: visible; }
 
 /* Lieferzeit / Klarna ohne Kästen: zwei Spalten, getrennt durch eine feine Linie */
-html body .cm-pdp-tiles { gap: 0 !important; }
+html body .cm-pdp-tiles { gap: 0 !important; grid-template-columns: auto auto !important; justify-content: center !important; }
 html body .cm-pdp-tile--icon {
   background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important;
-  padding: 2px 12px !important; position: relative;
+  padding: 2px 16px !important; position: relative;
 }
-html body .cm-pdp-tile--icon:first-child { padding-left: 2px !important; }
+html body .cm-pdp-tile--icon:first-child { padding-left: 0 !important; }
 html body .cm-pdp-tile--icon + .cm-pdp-tile--icon::before {
   content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 1px; background: #e7e4e0;
 }
