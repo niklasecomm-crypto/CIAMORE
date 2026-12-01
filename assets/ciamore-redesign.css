@@ -1366,9 +1366,9 @@ html body.template-product .gg-code svg { fill: #212121 !important; stroke: none
 html body.template-product .gg-subtext { display: block; margin-top: 3px; color: #4d4d4d !important; font-size: 12.5px !important; }
 
 /* Lieferzeit / Klarna: Symbole aus dem alten Shop */
-.cm-pdp-tile--icon { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px; }
+.cm-pdp-tile--icon { display: flex !important; flex-direction: row !important; align-items: flex-start; gap: 10px; }
 .cm-pdp-tile--icon > div { display: flex; flex-direction: column; min-width: 0; }
-.cm-pdp-tile__icon { flex: 0 0 auto; width: 18px; height: 18px; object-fit: contain; border-radius: 4px; }
+.cm-pdp-tile__icon { flex: 0 0 auto; width: 18px; height: 18px; object-fit: contain; border-radius: 4px; margin-top: 1px; }
 .cm-pdp-tile__icon--flag { width: 20px; height: 13px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
 .cm-pdp-tile--icon b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cm-pdp-tile--icon span { white-space: normal; overflow: visible; }
@@ -1381,7 +1381,7 @@ html body .cm-pdp-tile--icon {
 }
 html body .cm-pdp-tile--icon:first-child { padding-left: 2px !important; }
 html body .cm-pdp-tile--icon + .cm-pdp-tile--icon::before {
-  content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: #e7e4e0;
+  content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 1px; background: #e7e4e0;
 }
 html body .cm-pdp-tile--icon span { color: #4d4d4d !important; }
 
