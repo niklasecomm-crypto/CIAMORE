@@ -503,7 +503,11 @@
           var imgData = canvas.toDataURL('image/jpeg', 0.92);
           var JsPDF = window.jspdf.jsPDF;
           var pdf = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+          /* Minimaler Bleed (1 mm ueber jede Kante hinaus), damit das Bild
+             garantiert bis an den Blattrand reicht und kein hauchduenner
+             weisser Streifen bleibt. Die Gutschein-Raender sind nur dunkler
+             Hintergrund, da geht nichts vom Inhalt verloren. */
+          pdf.addImage(imgData, 'JPEG', -1, -1, 212, 299, undefined, 'FAST');
           var blob = pdf.output('blob');
           var url = URL.createObjectURL(blob);
           gcPrintBtn.disabled = false; gcPrintBtn.textContent = orig;
