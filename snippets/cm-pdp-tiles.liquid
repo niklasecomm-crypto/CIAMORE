@@ -1,0 +1,14 @@
+{%- comment -%}
+  Infozeile unter den Varianten (links Lieferung, rechts Klarna).
+  Eingebunden im Theme-Editor im Block "1-3 Tage / Klarna Custom Code"
+  mit {% render 'cm-pdp-tiles' %}. Hier ändern, nicht im Editor.
+  Beim Gutschein steht links "Sofort per Mail" statt Lieferzeit und Flagge.
+{%- endcomment -%}
+<div class="cm-pdp-tiles">
+  {%- if product.gift_card? -%}
+  <div class="cm-pdp-tile cm-pdp-tile--icon"><svg class="cm-pdp-tile__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><div><b>Sofort per Mail</b><span>Zum Ausdrucken &amp; Verschenken</span></div></div>
+  {%- else -%}
+  <div class="cm-pdp-tile cm-pdp-tile--icon"><img class="cm-pdp-tile__icon cm-pdp-tile__icon--flag" src="https://cdn.shopify.com/s/files/1/0877/8157/2952/files/Flag_of_germany_800_480_1_800x800.png?v=1777579334&width=60" alt="" width="20" height="13" loading="lazy"><div><b>In 1-3 Tagen bei dir</b><span>Versand aus DE</span></div></div>
+  {%- endif -%}
+  <div class="cm-pdp-tile cm-pdp-tile--icon"><img class="cm-pdp-tile__icon" src="https://cdn.shopify.com/s/files/1/0877/8157/2952/files/klarna-icon_800x800.png?v=1777579020&width=60" alt="" width="18" height="18" loading="lazy"><div><b>Später bezahlen</b><span>Mit Klarna</span></div></div>
+</div>
