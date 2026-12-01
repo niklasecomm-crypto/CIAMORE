@@ -141,6 +141,17 @@
             {%- if properties_html != '' -%}
               {{ properties_html }}
             {%- endif -%}
+
+            {%- comment -%} Gutschein + Schmuck im Warenkorb: kurzer Hinweis, dass der Gutschein bei Balken/Geschenken/Versand nicht zählt {%- endcomment -%}
+            {%- if line_item.gift_card -%}
+              {%- assign cm_mit_versand = false -%}
+              {%- for cm_i in cart.items -%}
+                {%- if cm_i.requires_shipping and cm_i.product.handle != 'express-bearbeitung' -%}{%- assign cm_mit_versand = true -%}{%- endif -%}
+              {%- endfor -%}
+              {%- if cm_mit_versand -%}
+                <p class="cm-gc-hinweis" style="margin:4px 0 0;font-size:12px;line-height:1.4;color:#1c2639;font-weight:500;">Zählt nicht für Gratis-Versand &amp; Geschenke</p>
+              {%- endif -%}
+            {%- endif -%}
           </div>
         </div>
 
@@ -261,17 +272,6 @@
             {%- endif -%}
           </p>
         {%- endfor -%}
-      {%- endif -%}
-
-      {%- comment -%} Gutschein + Schmuck im Warenkorb: kurzer Hinweis, dass der Gutschein bei Balken/Geschenken/Versand nicht zählt {%- endcomment -%}
-      {%- if line_item.gift_card -%}
-        {%- assign cm_mit_versand = false -%}
-        {%- for cm_i in cart.items -%}
-          {%- if cm_i.requires_shipping and cm_i.product.handle != 'express-bearbeitung' -%}{%- assign cm_mit_versand = true -%}{%- endif -%}
-        {%- endfor -%}
-        {%- if cm_mit_versand -%}
-          <p class="cm-gc-hinweis" style="margin:6px 0 0;font-size:12px;line-height:1.4;color:#1c2639;font-weight:500;">Zählt nicht für Gratis-Versand &amp; Geschenke</p>
-        {%- endif -%}
       {%- endif -%}
     </div>
   {%- endcapture -%}
