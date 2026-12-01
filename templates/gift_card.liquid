@@ -128,8 +128,12 @@
     .p1__title { margin: 4mm 0 0; font: 700 27pt/1.05 'CmBric', sans-serif; letter-spacing: -.02em; }
     .p1__msg { margin: 4mm auto 0; max-width: 140mm; font-size: 10.5pt; line-height: 1.45; font-style: italic; }
     .p1__names { margin-top: auto; margin-bottom: 11mm; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
-    .p1__name { display: flex; align-items: flex-end; gap: 3mm; font: 600 9pt 'CmFig', sans-serif; letter-spacing: .2em; }
-    .p1__name span.line { flex: 1; height: 7mm; font: 400 13pt 'CmBric', sans-serif; letter-spacing: 0; text-align: left; padding-left: 2mm; }
+    /* Für/Von: Name in exakt derselben Schrift wie das Wort davor, auf
+       einer Grundlinie. Fehlt ein Name, steht dort eine Linie zum
+       Reinschreiben von Hand. */
+    .p1__name { display: flex; align-items: baseline; gap: 3mm; font: 600 10pt 'CmFig', sans-serif; letter-spacing: .22em; text-transform: uppercase; text-align: left; }
+    .p1__name .val { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .p1__name .val--leer { display: inline-block; height: 1em; }
 
     .karte { width: 138mm; height: auto; display: block; border-radius: 5mm; }
     .card {
@@ -153,7 +157,9 @@
     .p3__qrbox { width: 34mm; height: 34mm; margin: 0 auto; padding: 2.5mm; border-radius: 3mm; background: #fff; }
     .p3__qr #QrCode, .p3__qr #QrCode img, .p3__qr #QrCode canvas { width: 29mm !important; height: 29mm !important; display: block; }
     .p3__qr small { display: block; margin-top: 2.4mm; font: 600 7pt 'CmFig', sans-serif; letter-spacing: .16em; text-transform: uppercase; line-height: 1.45; }
-    .foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .04em; padding-top: 3mm; }
+    .foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font: 600 7pt 'CmFig', sans-serif; letter-spacing: .24em; text-transform: uppercase; padding-top: 3.2mm; }
+    .foot--c, .foot--d { justify-content: center; }
+    .foot i { font-style: normal; color: var(--gold); margin: 0 2.2mm; }
 
     /* --- Look: dunkel (ganzes Blatt blau) --- */
     .sheet--dark { background: #0a0e16 radial-gradient(120% 60% at 50% 0%, #1a2336 0%, #0a0e16 60%); color: #fff; }
@@ -162,7 +168,8 @@
     .sheet--dark .p1__label { color: var(--gold); }
     .sheet--dark .p1__msg { color: #c3c9d3; }
     .sheet--dark .p1__name { color: #8a92a1; }
-    .sheet--dark .p1__name span.line { border-bottom: .3mm solid #4a5366; color: #fff; }
+    .sheet--dark .p1__name .val { color: #fff; }
+    .sheet--dark .p1__name .val--leer { border-bottom: .3mm solid #4a5366; }
     .sheet--dark .p3 li { color: #c3c9d3; }
     .sheet--dark .p3 li b { color: #fff; }
     .sheet--dark .p3 li::before { background: var(--gold); color: var(--navy-deep); }
@@ -176,7 +183,8 @@
     .sheet--light .p1__label { color: var(--gold-dark); }
     .sheet--light .p1__msg { color: #4a5366; }
     .sheet--light .p1__name { color: #6a7280; }
-    .sheet--light .p1__name span.line { border-bottom: .3mm solid #b8bfcc; color: var(--navy); }
+    .sheet--light .p1__name .val { color: var(--navy); }
+    .sheet--light .p1__name .val--leer { border-bottom: .3mm solid #b8bfcc; }
     .sheet--light .karte, .sheet--light .card { box-shadow: 0 6mm 12mm -6mm rgba(10,14,22,.45); }
     .sheet--light .p3 li { color: #3a4458; }
     .sheet--light .p3 li b { color: var(--navy); }
@@ -262,8 +270,8 @@
               <p class="p1__msg">„{{ gc_message | escape }}“</p>
             {%- endif -%}
             <div class="p1__names">
-              <div class="p1__name">FÜR <span class="line">{{ gc_to | escape }}</span></div>
-              <div class="p1__name">VON <span class="line">{{ gc_from | escape }}</span></div>
+              <div class="p1__name">Für <span class="val{% if gc_to == blank %} val--leer{% endif %}">{{ gc_to | escape }}</span></div>
+              <div class="p1__name">Von <span class="val{% if gc_from == blank %} val--leer{% endif %}">{{ gc_from | escape }}</span></div>
             </div>
           </div>
         </section>
@@ -303,9 +311,18 @@
           </div>
         </section>
 
-        <footer class="foot">
-          <span>ciamore.de · Wasserfester Schmuck</span>
-          <span>{% if gift_card.expires_on %}Gültig bis {{ gc_expiry }}{% else %}Guthaben über {{ gc_value }}{% endif %}</span>
+        {%- assign gc_foot = 'a' -%}
+        <footer class="foot foot--{{ gc_foot }}">
+          {%- case gc_foot -%}
+            {%- when 'a' -%}
+              <span>Made to make you glow ✦</span><span>ciamore.de</span>
+            {%- when 'b' -%}
+              <span>ciamore.de</span><span>@ciamore.de auf Instagram</span>
+            {%- when 'c' -%}
+              <span class="foot__mid">100 % wasserfest <i>✦</i> 18k vergoldet <i>✦</i> kein Abfärben</span>
+            {%- when 'd' -%}
+              <span class="foot__mid">Luxury you deserve <i>✦</i> ciamore.de</span>
+          {%- endcase -%}
         </footer>
       </article>
     </div>
