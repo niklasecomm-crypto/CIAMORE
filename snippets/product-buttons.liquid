@@ -115,6 +115,34 @@
         {%- render 'gift-card-recipient-form', product: product, form: form -%}
       {%- endif -%}
 
+      {%- comment -%}
+        Ciamore: Für/Von/Nachricht für den Gutschein. Landen als
+        Bestellpositions-Eigenschaften am Gutschein (gift_card.properties)
+        und werden auf dem A4-Blatt in templates/gift_card.liquid gedruckt.
+        Alles optional. Die Mail geht weiter an den Käufer, der das Blatt
+        ausdruckt und selbst übergibt.
+      {%- endcomment -%}
+      {%- if product.gift_card? -%}
+        <div class="cm-gc-felder">
+          <p class="cm-gc-felder__h">Für dein Gutscheinblatt <span>(optional)</span></p>
+          <div class="cm-gc-felder__row">
+            <label>Für<input type="text" name="properties[Für]" maxlength="24" placeholder="z. B. Lisa" autocomplete="off"></label>
+            <label>Von<input type="text" name="properties[Von]" maxlength="24" placeholder="dein Name" autocomplete="off"></label>
+          </div>
+          <label>Persönliche Nachricht<textarea name="properties[Nachricht]" maxlength="140" rows="2" placeholder="z. B. Frohe Weihnachten! Such dir was Schönes aus."></textarea></label>
+          <p class="cm-gc-felder__hint">Steht so auf dem A4-Blatt zum Ausdrucken, das du per Mail bekommst.</p>
+        </div>
+        <style>
+          .cm-gc-felder { margin: 0 0 18px; padding: 16px; border-radius: 14px; background: #f6f4f0; }
+          .cm-gc-felder__h { margin: 0 0 10px; font-weight: 600; font-size: 14px; }
+          .cm-gc-felder__h span { font-weight: 400; opacity: .6; }
+          .cm-gc-felder__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+          .cm-gc-felder label { display: block; font-size: 12px; letter-spacing: .04em; margin-bottom: 10px; }
+          .cm-gc-felder input, .cm-gc-felder textarea { display: block; width: 100%; margin-top: 5px; padding: 11px 12px; font: inherit; font-size: 15px; letter-spacing: 0; border: 1px solid #ddd7cc; border-radius: 10px; background: #fff; box-sizing: border-box; resize: vertical; }
+          .cm-gc-felder__hint { margin: 2px 0 0; font-size: 12px; opacity: .65; }
+        </style>
+      {%- endif -%}
+
       <div
         class="product__submit{% if buybutton_setting %} product__submit--spb{% endif %}"
         {% if animation_name %}

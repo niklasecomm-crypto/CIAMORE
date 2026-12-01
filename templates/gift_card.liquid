@@ -31,12 +31,22 @@
   assign gc_balance = gift_card.balance | money_without_trailing_zeros | strip_html
   assign gc_code = gift_card.code | format_code
   assign gc_expiry = gift_card.expires_on | date: '%d.%m.%Y'
-  assign gc_to = gift_card.recipient.nickname | default: gift_card.recipient.name
-  assign gc_from = ''
-  if gc_to != blank and gift_card.customer
+  comment
+    Für/Von/Nachricht: zuerst aus den Feldern auf der Produktseite
+    (gift_card.properties), sonst aus Shopifys Empfänger-Formular.
+  endcomment
+  assign gc_to = gift_card.properties['Für'] | strip
+  if gc_to == blank
+    assign gc_to = gift_card.recipient.nickname | default: gift_card.recipient.name
+  endif
+  assign gc_from = gift_card.properties['Von'] | strip
+  if gc_from == blank and gift_card.recipient and gift_card.customer
     assign gc_from = gift_card.customer.first_name
   endif
-  assign gc_message = gift_card.message
+  assign gc_message = gift_card.properties['Nachricht'] | strip
+  if gc_message == blank
+    assign gc_message = gift_card.message
+  endif
 
   assign gc_iv = gift_card.initial_value
   assign gc_karte = ''
@@ -268,10 +278,12 @@
             {%- if gc_message != blank -%}
               <p class="p1__msg">„{{ gc_message | escape }}“</p>
             {%- endif -%}
+            {%- if gc_to != blank or gc_from != blank -%}
             <div class="p1__names">
-              <div class="p1__name">Für <span class="val">{{ gc_to | escape }}</span></div>
-              <div class="p1__name">Von <span class="val">{{ gc_from | escape }}</span></div>
+              {%- if gc_to != blank -%}<div class="p1__name">Für <span class="val">{{ gc_to | escape }}</span></div>{%- endif -%}
+              {%- if gc_from != blank -%}<div class="p1__name">Von <span class="val">{{ gc_from | escape }}</span></div>{%- endif -%}
             </div>
+            {%- endif -%}
           </div>
         </section>
 
