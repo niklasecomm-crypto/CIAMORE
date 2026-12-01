@@ -214,22 +214,28 @@
     }
 
     /* ---------- Druck ----------
-       Garantiert EINE A4-Seite MIT Inhalt. iOS/Safari gibt beim Druck nicht
-       die volle Blatthöhe frei (erzwingt eigene Ränder, ignoriert @page
-       margin:0), dadurch kippt der untere Teil sonst auf Seite 2. Reine
-       mm-Höhen helfen dagegen nicht. Lösung: das ganze Blatt wird per zoom
-       echt verkleinert (zoom ändert die Layout-Größe, nicht nur optisch wie
-       transform, und Safari rendert es im Druck). So passt der Inhalt sicher
-       in den druckbaren Bereich. Die interne Aufteilung (Falzlinien bei 1/3
-       und 2/3) bleibt erhalten, nur eben verkleinert. */
+       Garantiert EINE A4-Seite MIT Inhalt. iOS/Safari gibt beim Web-Druck
+       nicht ganz die volle Blatthöhe frei, dadurch kippte der untere Teil
+       sonst auf Seite 2. zoom/transform helfen in Safari beim Druck nicht
+       (ändern die Layout-Höhe nicht). Darum sind hier die ECHTEN mm-Maße
+       des Blatts auf 282 mm reduziert und die drei Felder + Falzlinien
+       proportional mitgeschoben (je 94 mm statt 99 mm). Der Inhalt bleibt
+       voll groß, es reicht nur kein Bereich mehr bis zur Blattkante. Unten
+       bleibt ein schmaler dunkler Rand wie das Blatt, seitlich volle Breite. */
     @page { size: A4; margin: 0; }
     @media print {
       html, body { background: #0a0e16 !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: hidden !important; }
       .gc-top, .gc-wallet { display: none !important; }
       .gc-stage { margin: 0 !important; padding: 0 !important; display: block !important; overflow: hidden !important; height: auto !important; background: #0a0e16 !important; }
       .gc-scale { transform: none !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
-      .sheet { box-shadow: none !important; margin: 0 auto !important; width: 210mm !important; height: 297mm !important;
-        zoom: 0.9; overflow: hidden !important; page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; }
+      .sheet { box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 282mm !important; overflow: hidden !important;
+        page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; }
+      .sheet .panel { height: 94mm !important; }
+      .sheet .panel--2 { top: 94mm !important; }
+      .sheet .panel--3 { top: 188mm !important; }
+      .sheet .fold--a { top: 94mm !important; }
+      .sheet .fold--b { top: 188mm !important; }
+      .sheet .foot { bottom: 8mm !important; }
       .sheet + * { display: none !important; }
     }
   </style>
@@ -373,6 +379,11 @@
       }
       window.addEventListener('resize', fit);
       fit();
+
+      // Beim Drucken die Bildschirm-Skalierung entfernen, damit nur das
+      // Druck-CSS zählt (sonst stört die fit()-Skalierung den Ausdruck).
+      window.addEventListener('beforeprint', function () { wrap.style.transform = ''; wrap.style.height = ''; });
+      window.addEventListener('afterprint', fit);
 
       // Code kopieren
       var btn = document.getElementById('CopyCode');
