@@ -134,13 +134,14 @@
   .cm-gsfan--{{ section.id }}.cm-gsfan--light .cm-gsfan__between{color:#6b7280}
   .cm-gsfan--{{ section.id }} .cm-gsfan__btn{
     display:inline-flex;align-items:center;gap:12px;margin-top:26px;border-radius:999px;
-    font-family:var(--cm-display,'Jost',sans-serif);font-weight:400;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;
-    padding:15px 30px;text-decoration:none;background:var(--gsf-foil);color:#1a1200;min-height:44px;
-    box-shadow:0 10px 26px -12px rgba(230,201,114,.5);transition:gap .25s ease,box-shadow .25s ease;
+    font-family:var(--cm-display,'Jost',sans-serif);font-weight:500;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
+    padding:15px 30px;text-decoration:none;background:#0e1830;color:#e6c972;min-height:44px;
+    border:1px solid rgba(230,201,114,.55);box-shadow:inset 0 0 0 1px rgba(230,201,114,.12);
+    transition:gap .25s ease,border-color .25s ease,box-shadow .25s ease;
   }
-  .cm-gsfan--{{ section.id }} .cm-gsfan__btn:hover{gap:18px;box-shadow:0 14px 32px -12px rgba(230,201,114,.72)}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__btn:hover{gap:18px;border-color:#e6c972;box-shadow:inset 0 0 0 1px rgba(230,201,114,.25),0 10px 26px -14px rgba(230,201,114,.4)}
   .cm-gsfan--{{ section.id }} .cm-gsfan__arr{width:26px;height:8px;display:block;flex:0 0 auto}
-  .cm-gsfan--{{ section.id }} .cm-gsfan__arr line,.cm-gsfan--{{ section.id }} .cm-gsfan__arr path{stroke:#1a1200;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__arr line,.cm-gsfan--{{ section.id }} .cm-gsfan__arr path{stroke:#e6c972;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
   @media (min-width:750px){
     .cm-gsfan--{{ section.id }}{padding:{{ section.settings.pt }}px var(--outer,24px) {{ section.settings.pb }}px}
