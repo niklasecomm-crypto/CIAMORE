@@ -34,6 +34,14 @@
   if product.selling_plan_groups.size > 0
     assign buybutton_setting = false
   endif
+
+  comment
+    Ciamore: Beim Gutschein keine Express-Buttons (Apple Pay usw.), die
+    würden die Pflichtfelder Für/Von überspringen.
+  endcomment
+  if product.gift_card?
+    assign buybutton_setting = false
+  endif
 -%}
 
 {%- capture quantity_selector -%}
@@ -124,13 +132,13 @@
       {%- endcomment -%}
       {%- if product.gift_card? -%}
         <div class="cm-gc-felder">
-          <p class="cm-gc-felder__h">Für dein Gutscheinblatt <span>(optional)</span></p>
+          <p class="cm-gc-felder__h">Für dein Gutscheinblatt</p>
           <div class="cm-gc-felder__row">
-            <label>Für<input type="text" name="properties[Für]" maxlength="24" placeholder="z. B. Lisa" autocomplete="off"></label>
-            <label>Von<input type="text" name="properties[Von]" maxlength="24" placeholder="dein Name" autocomplete="off"></label>
+            <label>Für *<input type="text" name="properties[Für]" maxlength="24" placeholder="z. B. Lisa" autocomplete="off" required data-cm-pflicht></label>
+            <label>Von *<input type="text" name="properties[Von]" maxlength="24" placeholder="dein Name" autocomplete="off" required data-cm-pflicht></label>
           </div>
-          <label>Persönliche Nachricht<textarea name="properties[Nachricht]" maxlength="140" rows="2" placeholder="z. B. Frohe Weihnachten! Such dir was Schönes aus."></textarea></label>
-          <p class="cm-gc-felder__hint">Steht so auf dem A4-Blatt zum Ausdrucken, das du per Mail bekommst.</p>
+          <label>Persönliche Nachricht (optional)<textarea name="properties[Nachricht]" maxlength="140" rows="2" placeholder="z. B. Frohe Weihnachten! Such dir was Schönes aus."></textarea></label>
+          <p class="cm-gc-felder__hint">* Pflichtfeld. Steht so auf dem A4-Blatt zum Ausdrucken, das du per Mail bekommst.</p>
         </div>
         <style>
           .cm-gc-felder { margin: 0 0 18px; padding: 16px; border-radius: 14px; background: #f6f4f0; }
@@ -140,7 +148,40 @@
           .cm-gc-felder label { display: block; font-size: 12px; letter-spacing: .04em; margin-bottom: 10px; }
           .cm-gc-felder input, .cm-gc-felder textarea { display: block; width: 100%; margin-top: 5px; padding: 11px 12px; font: inherit; font-size: 15px; letter-spacing: 0; border: 1px solid #ddd7cc; border-radius: 10px; background: #fff; box-sizing: border-box; resize: vertical; }
           .cm-gc-felder__hint { margin: 2px 0 0; font-size: 12px; opacity: .65; }
+          .cm-gc-felder input.cm-fehlt { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192,57,43,.12); }
         </style>
+        <script>
+          /* Für und Von sind Pflicht. Das Theme schickt das Formular per
+             Skript ab, die Browser-Prüfung von "required" greift dabei
+             nicht sicher. Deshalb hier selbst prüfen, vor dem Theme
+             (Capture-Phase), und das Hinzufügen notfalls stoppen. */
+          (function () {
+            if (!document.currentScript) return;
+            var box = document.currentScript.previousElementSibling.previousElementSibling;
+            var form = box && box.closest('form');
+            if (!form || form.dataset.cmPflicht) return;
+            form.dataset.cmPflicht = '1';
+            function pruefen(e) {
+              var leer = [].filter.call(form.querySelectorAll('[data-cm-pflicht]'), function (i) {
+                var fehlt = !i.value.trim();
+                i.classList.toggle('cm-fehlt', fehlt);
+                return fehlt;
+              });
+              if (leer.length) {
+                e.preventDefault(); e.stopImmediatePropagation();
+                leer[0].focus();
+                if (leer[0].reportValidity) leer[0].reportValidity();
+              }
+            }
+            form.addEventListener('submit', pruefen, true);
+            form.addEventListener('click', function (e) {
+              if (e.target.closest('[type="submit"], button[name="add"]')) pruefen(e);
+            }, true);
+            form.addEventListener('input', function (e) {
+              if (e.target.matches('[data-cm-pflicht]') && e.target.value.trim()) e.target.classList.remove('cm-fehlt');
+            });
+          })();
+        </script>
       {%- endif -%}
 
       <div

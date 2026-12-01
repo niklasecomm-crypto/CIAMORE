@@ -142,6 +142,7 @@
        einer Grundlinie, ohne Linie darunter. */
     .p1__name { display: flex; align-items: baseline; gap: 3mm; font: 600 10pt 'CmFig', sans-serif; letter-spacing: .22em; text-transform: uppercase; text-align: left; }
     .p1__name .val { max-width: 60mm; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .p1__name .val--leer { display: inline-block; width: 45mm; height: 1em; border-bottom: .3mm solid currentColor; opacity: .5; }
 
     .karte { width: 138mm; height: auto; display: block; border-radius: 5mm; }
     .card {
@@ -278,12 +279,15 @@
             {%- if gc_message != blank -%}
               <p class="p1__msg">„{{ gc_message | escape }}“</p>
             {%- endif -%}
-            {%- if gc_to != blank or gc_from != blank -%}
+            {%- comment -%}
+              Für/Von sind beim Kauf Pflicht. Fehlt trotzdem ein Name (z. B.
+              Gutschein im Admin angelegt), steht dort eine Linie zum
+              Reinschreiben, damit die Zeile nie leer ist.
+            {%- endcomment -%}
             <div class="p1__names">
-              {%- if gc_to != blank -%}<div class="p1__name">Für <span class="val">{{ gc_to | escape }}</span></div>{%- endif -%}
-              {%- if gc_from != blank -%}<div class="p1__name">Von <span class="val">{{ gc_from | escape }}</span></div>{%- endif -%}
+              <div class="p1__name">Für {% if gc_to != blank %}<span class="val">{{ gc_to | escape }}</span>{% else %}<span class="val val--leer"></span>{% endif %}</div>
+              <div class="p1__name">Von {% if gc_from != blank %}<span class="val">{{ gc_from | escape }}</span>{% else %}<span class="val val--leer"></span>{% endif %}</div>
             </div>
-            {%- endif -%}
           </div>
         </section>
 
