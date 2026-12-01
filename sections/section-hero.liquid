@@ -13,10 +13,10 @@
   blitzt nichts auf, und es braucht nichts, das zur rechten Zeit
   anspringt.
 
-  Der Zeitraum deckt sich mit dem BOGOS-Angebot 36355 und mit
-  snippets/cm-nav-xmas.liquid. Wer hier etwas aendert, muss beides
-  mitziehen, sonst steht der Banner da, waehrend die Bundle-Seite
-  schon 404 liefert.
+  Der Start liegt bewusst VOR dem BOGOS-Angebot 36355 (10.12.): der
+  X-Mas-Banner kuendigt die Aktion ab dem 01.12. schon an. Deshalb hat
+  er bis zum 10.12. keinen Link, die Bundle-Seite ist vorher noch zu.
+  Das Ende deckt sich mit BOGOS 36355 und snippets/cm-nav-xmas.liquid.
 
   Wichtig: ist bei KEINER Banner-Sektion das Haekchen gesetzt, hat die
   Startseite im Zeitraum gar keinen Banner mehr. Im Theme-Editor wird
@@ -25,7 +25,7 @@
 {%- endcomment -%}
 {%- liquid
   assign cm_jetzt = 'now'                       | date: '%s' | times: 1
-  assign cm_von   = '2026-12-10T00:01:00+01:00' | date: '%s' | times: 1
+  assign cm_von   = '2026-12-01T00:00:00+01:00' | date: '%s' | times: 1
   assign cm_bis   = '2026-12-24T23:59:59+01:00' | date: '%s' | times: 1
 
   assign cm_in_aktion = false
