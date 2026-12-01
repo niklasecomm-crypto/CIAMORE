@@ -498,25 +498,28 @@
           var JsPDF = window.jspdf.jsPDF;
           var pdf = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
           pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
-          var url = URL.createObjectURL(pdf.output('blob'));
-          // Die fertige A4-PDF unsichtbar laden und direkt den Druckdialog
-          // oeffnen. So sieht der Kunde direkt die Druckvorschau (gutes A4),
-          // nicht erst eine PDF. Klappt das Drucken aus dem iframe nicht
-          // (manche iOS-Versionen), oeffnet sich die PDF als Rueckfallebene.
-          var oldFrame = document.getElementById('gcPrintFrame'); if (oldFrame) oldFrame.parentNode.removeChild(oldFrame);
-          var frame = document.createElement('iframe');
-          frame.id = 'gcPrintFrame';
-          frame.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0;border:0;';
-          var printed = false;
-          frame.onload = function(){
-            setTimeout(function(){
-              try { frame.contentWindow.focus(); frame.contentWindow.print(); printed = true; }
-              catch (err) { window.location.href = url; }
-            }, 400);
-          };
-          frame.src = url;
-          document.body.appendChild(frame);
+          var blob = pdf.output('blob');
+          var url = URL.createObjectURL(blob);
           gcPrintBtn.disabled = false; gcPrintBtn.textContent = orig;
+          // 1) Handy (iOS/Android): natives Teilen-/Druckmenue. "Drucken" ist
+          //    sofort da (ein Tipp), ohne die PDF-Ansicht und das "..."-Menue.
+          try {
+            var file = new File([blob], 'CIAMORE-Gutschein-A4.pdf', { type: 'application/pdf' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              try { await navigator.share({ files: [file], title: 'CIAMORE Gutschein' }); return; }
+              catch (se) { if (se && se.name === 'AbortError') return; }
+            }
+          } catch (fe) {}
+          // 2) Desktop: PDF unsichtbar laden und direkt den Druckdialog oeffnen.
+          try {
+            var oldFrame = document.getElementById('gcPrintFrame'); if (oldFrame) oldFrame.parentNode.removeChild(oldFrame);
+            var frame = document.createElement('iframe');
+            frame.id = 'gcPrintFrame';
+            frame.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0;border:0;';
+            frame.onload = function(){ setTimeout(function(){ try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (err) { window.location.href = url; } }, 400); };
+            frame.src = url;
+            document.body.appendChild(frame);
+          } catch (ie) { window.location.href = url; }
         } catch (e) {
           gcPrintBtn.disabled = false; gcPrintBtn.textContent = orig;
           try { window.print(); } catch (_) {}
