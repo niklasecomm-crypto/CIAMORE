@@ -254,13 +254,13 @@
        geht auf dem iPhone technisch nicht, aber die Seitenraender sind weg. */
     @supports (-webkit-touch-callout: none) {
       @media print {
-        .sheet { width: 210mm !important; height: 255mm !important; transform: none !important; }
-        .panel { height: 85mm !important; padding: 0 33mm !important; }
-        .panel--2 { top: 85mm !important; }
-        .panel--3 { top: 170mm !important; }
+        .sheet { width: 210mm !important; height: 243.5mm !important; transform: none !important; }
+        .panel { height: 81.2mm !important; padding: 0 33mm !important; }
+        .panel--2 { top: 81.2mm !important; }
+        .panel--3 { top: 162.4mm !important; }
         .fold { width: 4.9mm !important; }
-        .fold--a { top: 85mm !important; }
-        .fold--b { top: 170mm !important; }
+        .fold--a { top: 81.2mm !important; }
+        .fold--b { top: 162.4mm !important; }
         .p1 { padding-top: 12.3mm !important; }
         .p1__logo { width: 37.7mm !important; }
         .p1__label { margin-top: 5.7mm !important; font-size: 7.4pt !important; }
@@ -270,8 +270,8 @@
         .p1__name { gap: 2.5mm !important; font-size: 8.2pt !important; }
         .p1__name .val { max-width: 49.2mm !important; }
         .p1__name .val--leer { width: 36.9mm !important; }
-        .karte { width: 133mm !important; border-radius: 4.1mm !important; }
-        .card { width: 133mm !important; height: 83mm !important; border-radius: 4.1mm !important; }
+        .karte { width: 127mm !important; border-radius: 4.1mm !important; }
+        .card { width: 127mm !important; height: 80mm !important; border-radius: 4.1mm !important; }
         .card__in { padding: 6.6mm 7.4mm !important; }
         .card__logo { width: 32.8mm !important; }
         .card__tag { font-size: 5.3pt !important; margin-top: 1.3mm !important; }
@@ -324,7 +324,7 @@
     </div>
 
     <div class="gc-actions">
-      <button type="button" class="gc-btn gc-btn--primary" onclick="window.print()">Gutschein ausdrucken</button>
+      <button type="button" class="gc-btn gc-btn--primary" id="GcPrint">Gutschein ausdrucken</button>
       <a class="gc-link" href="{{ shop.url }}">Zum Onlineshop</a>
     </div>
     <p class="gc-tip">Tipp: Im Druckdialog „Ränder: Keine“ und „Hintergrundgrafiken“ aktivieren, dann sieht das Blatt am schönsten aus.</p>
@@ -451,6 +451,63 @@
           new QRCode(document.getElementById('QrCode'), { text: {{ gift_card.url | json }}, width: 300, height: 300, colorDark: '#1c2639', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel ? QRCode.CorrectLevel.M : undefined });
         }
       });
+
+      // --- Gutschein als A4-PDF erzeugen (echtes DIN-A4-Format, randlos im
+      //     PDF), statt Web-Druck. iOS legt um JEDE Webseite einen Druckrand
+      //     und ignoriert @page margin:0; eine PDF hat ihre eigene A4-Seite,
+      //     die der Drucker fuellt. Bilder werden vorher CORS-sauber geladen
+      //     und der QR-Canvas in ein Bild umgewandelt, sonst scheitert der
+      //     Export. Wenn etwas schiefgeht, faellt es auf window.print() zurueck. */
+      var gcPrintBtn = document.getElementById('GcPrint');
+      var gcLibsLoaded = false;
+      function gcLoadScript(src){ return new Promise(function (res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function(){ rej(new Error('load ' + src)); }; document.head.appendChild(s); }); }
+      async function gcEnsureLibs(){
+        if (gcLibsLoaded) return;
+        if (!window.html2canvas) await gcLoadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+        if (!(window.jspdf && window.jspdf.jsPDF)) await gcLoadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+        gcLibsLoaded = true;
+      }
+      async function gcMakePdf(){
+        var orig = gcPrintBtn.textContent;
+        try {
+          gcPrintBtn.disabled = true; gcPrintBtn.textContent = 'Wird erstellt …';
+          await gcEnsureLibs();
+          if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+          var sheet = document.querySelector('.sheet');
+          await Promise.all([].slice.call(sheet.querySelectorAll('img')).map(function (img){
+            return new Promise(function (res){
+              var src = img.currentSrc || img.src;
+              if (!src || src.indexOf('data:') === 0) { res(); return; }
+              img.crossOrigin = 'anonymous';
+              img.onload = res; img.onerror = res;
+              img.src = src + (src.indexOf('?') > -1 ? '&' : '?') + '_co=1';
+              setTimeout(res, 6000);
+            });
+          }));
+          var q = document.getElementById('QrCode'), cv = q && q.querySelector('canvas');
+          if (cv) {
+            var u = cv.toDataURL('image/png'); q.innerHTML = '';
+            var qim = new Image(); qim.src = u; qim.style.cssText = 'width:29mm;height:29mm;display:block';
+            await new Promise(function (r){ qim.onload = r; qim.onerror = r; setTimeout(r, 2000); });
+            q.appendChild(qim);
+          }
+          wrap.style.transform = ''; wrap.style.height = '';
+          var canvas = await html2canvas(sheet, { scale: 2, useCORS: true, backgroundColor: '#0a0e16', imageTimeout: 8000 });
+          if (typeof fit === 'function') fit();
+          var imgData = canvas.toDataURL('image/jpeg', 0.92);
+          var JsPDF = window.jspdf.jsPDF;
+          var pdf = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+          var url = URL.createObjectURL(pdf.output('blob'));
+          gcPrintBtn.textContent = 'PDF geöffnet';
+          window.location.href = url;
+          setTimeout(function(){ gcPrintBtn.disabled = false; gcPrintBtn.textContent = orig; }, 1500);
+        } catch (e) {
+          gcPrintBtn.disabled = false; gcPrintBtn.textContent = orig;
+          try { window.print(); } catch (_) {}
+        }
+      }
+      gcPrintBtn && gcPrintBtn.addEventListener('click', gcMakePdf);
     })();
   </script>
 </body>
