@@ -187,8 +187,17 @@
               /* direkt unter den normalen Preis setzen */
               var wrap = document.querySelector('.product__price__wrap');
               if (wrap && wrap.parentNode) wrap.parentNode.insertBefore(box, wrap.nextSibling);
+              /* Die Varianten-ID steht in einem Feld, das per form="…" zum
+                 Formular gehört, aber außerhalb davon sitzt. form.elements
+                 findet auch solche Felder. */
+              function idFeld() {
+                if (!form) return null;
+                var f = form.elements.namedItem('id');
+                if (f && !f.value && f.length) f = f[0];
+                return f || form.querySelector('[name="id"]');
+              }
               function render() {
-                var inp = form && form.querySelector('[name="id"]');
+                var inp = idFeld();
                 var wert = inp && PREIS[inp.value];
                 var neu = wert && AKTION[wert];
                 if (!neu || Date.now() > BIS) { box.hidden = true; document.body.classList.remove('cm-gc-preis-aktiv'); return; }
@@ -202,7 +211,7 @@
               render();
               if (form) form.addEventListener('change', function () { setTimeout(render, 50); });
               var last = null;
-              setInterval(function () { var i = form && form.querySelector('[name="id"]'); if (i && i.value !== last) { last = i.value; render(); } }, 300);
+              setInterval(function () { var i = idFeld(); if (i && i.value !== last) { last = i.value; render(); } }, 300);
             })();
           </script>
         {%- endif -%}
