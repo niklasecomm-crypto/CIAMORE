@@ -16,11 +16,35 @@
         "include_margins": false
       }
     },
+    "section_hero_8c6PqN": {
+      "type": "section-hero",
+      "name": "Image banner",
+      "settings": {
+        "cm_nur_aktion": true,
+        "image_1": "shopify://shop_images/Ciamore_Banner_ALLE_20.png",
+        "link": "",
+        "width": "wrapper--full",
+        "height": "image-height",
+        "flex_align_desktop": "align--middle-center-desktop",
+        "content_width": 50,
+        "mobile_image": "shopify://shop_images/Ciamore_Banner_ALLE_20.png",
+        "mobile_height": "image-height--mobile",
+        "flex_align_mobile": "align--middle-center-mobile",
+        "color_scheme": "",
+        "show_text_background": false,
+        "overlay_opacity": 0,
+        "show_overlay_text": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_placeholder": true
+      }
+    },
     "hero": {
       "type": "section-hero",
       "settings": {
-        "image_1": "shopify://shop_images/Ciamore_BlackWeek_Banner_26k.png",
-        "link": "",
+        "cm_nur_aktion": false,
+        "image_1": "shopify://shop_images/Ciamore_Banner_ALLE_18.png",
+        "link": "/apps/secomapp_freegifts_get_order/bundle/35605",
         "width": "wrapper--full",
         "height": "image-height",
         "flex_align_desktop": "align--bottom-left-desktop",
@@ -69,6 +93,33 @@
       "settings": {
         "interval": 6,
         "show_dots": true
+      }
+    },
+    "ciamore_gutschein_HVBUfD": {
+      "type": "ciamore-gutschein",
+      "name": "Ciamore Gutschein-Fächer",
+      "settings": {
+        "eyebrow": "Du weißt nicht, was?",
+        "heading": "Schenk, was immer",
+        "heading_gold": "passt",
+        "content_style": "amounts",
+        "amt_label": "Guthaben",
+        "between_text": "Wähle deinen Wunschbetrag",
+        "text": "Für kleine und große Schmuckwünsche. Digital, sofort per Mail.",
+        "dark": true,
+        "full_height": true,
+        "product_url": "",
+        "link_50": "",
+        "link_80": "",
+        "link_100": "",
+        "button_label": "Zum Gutschein",
+        "button_link": "",
+        "size": 40,
+        "size_mobile": 28,
+        "pt": 64,
+        "pb": 64,
+        "pt_mobile": 40,
+        "pb_mobile": 40
       }
     },
     "cm_bundles": {
@@ -135,25 +186,6 @@
         "button_link": "https://www.ciamore.de/apps/secomapp_freegifts_get_order/bundle/28202",
         "mt": 24,
         "mt_mobile": 14
-      }
-    },
-    "cm_gutschein": {
-      "type": "ciamore-gutschein",
-      "settings": {
-        "eyebrow": "Noch kein Geschenk?",
-        "heading": "Verschenke",
-        "heading_gold": "CIAMORE",
-        "text": "Für kleine und große Schmuckwünsche. Digital, sofort per Mail.",
-        "dark": true,
-        "product_url": "/products/ciamore-guthaben",
-        "button_label": "Zum Gutschein",
-        "button_link": "/products/ciamore-guthaben",
-        "size": 40,
-        "size_mobile": 28,
-        "pt": 64,
-        "pb": 64,
-        "pt_mobile": 40,
-        "pb_mobile": 40
       }
     },
     "cm_heading_clover": {
@@ -614,10 +646,11 @@
   },
   "order": [
     "17596791132a7e12b4",
+    "section_hero_8c6PqN",
     "hero",
     "rotating_banner_YjiPmL",
+    "ciamore_gutschein_HVBUfD",
     "cm_bundles",
-    "cm_gutschein",
     "cm_heading_clover",
     "section_collection_VHpQr8",
     "section_divider_ejGUpr",
