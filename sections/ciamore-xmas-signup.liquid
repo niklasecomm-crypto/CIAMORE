@@ -165,6 +165,26 @@
     tick(); setInterval(tick, 1000);
   }
 
+  /* iOS Scroll-Sprung beim Fokus verhindern */
+  var emailInput = document.querySelector('.cmxs--{{ section.id }} .cmxs__input');
+  if (emailInput) {
+    emailInput.addEventListener('focus', function() {
+      var rect = this.getBoundingClientRect();
+      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      /* Zielposition: Input soll im oberen Drittel des sichtbaren Bereichs landen */
+      var ziel = scrollY + rect.top - (window.innerHeight * 0.3);
+      /* Kurzer Delay, damit iOS seinen eigenen Scroll-Versuch abfeuert,
+         dann überschreiben wir ihn sanft */
+      var self = this;
+      setTimeout(function() {
+        window.scrollTo({ top: Math.max(0, ziel), behavior: 'smooth' });
+      }, 120);
+      setTimeout(function() {
+        window.scrollTo({ top: Math.max(0, ziel), behavior: 'smooth' });
+      }, 350);
+    });
+  }
+
   /* Klaviyo Subscribe */
   var form = document.querySelector('.cmxs--{{ section.id }} .cmxs__form');
   if (form) {
