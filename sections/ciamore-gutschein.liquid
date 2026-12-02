@@ -23,8 +23,9 @@
 {%- assign l80 = section.settings.link_80 | default: u80 -%}
 {%- assign l100 = section.settings.link_100 | default: u100 -%}
 
-<section class="cm-gsfan cm-gsfan--{{ section.id }} {% if section.settings.dark %}cm-gsfan--dark{% else %}cm-gsfan--light{% endif %}">
+<section class="cm-gsfan cm-gsfan--{{ section.id }} {% if section.settings.dark %}cm-gsfan--dark{% else %}cm-gsfan--light{% endif %}{% if section.settings.full_height %} cm-gsfan--full{% endif %}">
   <div class="cm-gsfan__inner">
+    <div class="cm-gsfan__top">
     {%- if section.settings.eyebrow != blank -%}
       <p class="cm-gsfan__eyebrow">{{ section.settings.eyebrow }}</p>
     {%- endif -%}
@@ -32,6 +33,7 @@
       {{ section.settings.heading }}
       {%- if section.settings.heading_gold != blank %} <span class="cm-gsfan__foil">{{ section.settings.heading_gold }}</span>{% endif -%}
     </h2>
+    </div>
 
     <div class="cm-gsfan__fan">
       <span class="cm-gsfan__glow" aria-hidden="true"></span>
@@ -46,6 +48,7 @@
       </a>
     </div>
 
+    <div class="cm-gsfan__bottom">
     {%- if section.settings.between_text != blank -%}
       <p class="cm-gsfan__between">{{ section.settings.between_text }}</p>
     {%- endif -%}
@@ -67,6 +70,7 @@
         <svg class="cm-gsfan__arr" viewBox="0 0 26 8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4"></line><path d="M20.5 1.2 L24 4 L20.5 6.8"></path></svg>
       </a>
     {%- endif -%}
+    </div>
   </div>
 </section>
 
@@ -83,6 +87,10 @@
     background:linear-gradient(180deg,#fbf9f3,#f6f3ea);color:#0c1320;
   }
   .cm-gsfan--{{ section.id }} .cm-gsfan__inner{max-width:760px;margin:0 auto}
+  .cm-gsfan--{{ section.id }}.cm-gsfan--full{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+  .cm-gsfan--{{ section.id }}.cm-gsfan--full .cm-gsfan__inner{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+  .cm-gsfan--{{ section.id }}.cm-gsfan--full .cm-gsfan__fan{margin-top:0;margin-bottom:0}
+  .cm-gsfan--{{ section.id }} .cm-gsfan__top{width:100%}
   .cm-gsfan--{{ section.id }} .cm-gsfan__eyebrow{
     margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
     font-size:12px;letter-spacing:.28em;text-transform:uppercase;
@@ -97,7 +105,7 @@
     background:var(--gsf-foil);-webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .cm-gsfan--{{ section.id }} .cm-gsfan__fan{
-    position:relative;max-width:600px;height:270px;margin:26px auto 4px;
+    position:relative;width:100%;max-width:600px;height:270px;margin:26px auto 4px;
   }
   .cm-gsfan--{{ section.id }} .cm-gsfan__card{
     position:absolute;top:50%;width:52%;border-radius:14px;overflow:hidden;display:block;
@@ -143,8 +151,12 @@
   .cm-gsfan--{{ section.id }} .cm-gsfan__arr{width:26px;height:8px;display:block;flex:0 0 auto}
   .cm-gsfan--{{ section.id }} .cm-gsfan__arr line,.cm-gsfan--{{ section.id }} .cm-gsfan__arr path{stroke:#e6c972;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
+  .cm-gsfan--{{ section.id }}.cm-gsfan--full .cm-gsfan__fan{height:360px}
+
   @media (max-width:749px){
     .cm-gsfan--{{ section.id }}{padding-top:26px;padding-bottom:30px}
+    .cm-gsfan--{{ section.id }}.cm-gsfan--full{padding-top:34px;padding-bottom:34px}
+    .cm-gsfan--{{ section.id }}.cm-gsfan--full .cm-gsfan__fan{height:210px}
     .cm-gsfan--{{ section.id }} .cm-gsfan__title{margin-top:8px}
     .cm-gsfan--{{ section.id }} .cm-gsfan__fan{height:205px;margin:14px auto 0}
     .cm-gsfan--{{ section.id }} .cm-gsfan__between{margin-top:12px}
@@ -175,6 +187,7 @@
     { "type": "text", "id": "between_text", "label": "Grauer Text zwischen Fächer und Boxen", "default": "Wähle deinen Wunschbetrag" },
     { "type": "text", "id": "text", "label": "Text unter dem Fächer", "default": "Für kleine und große Schmuckwünsche. Digital, sofort per Mail." },
     { "type": "checkbox", "id": "dark", "label": "Dunkler Hintergrund", "default": true },
+    { "type": "checkbox", "id": "full_height", "label": "Volle Bildschirmhöhe (als Banner)", "default": true },
     { "type": "header", "content": "Links" },
     { "type": "url", "id": "product_url", "label": "Gutschein-Produkt (Basis-Link)" },
     { "type": "url", "id": "link_50", "label": "Link Karte 50 € (optional)" },
