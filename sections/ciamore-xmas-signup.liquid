@@ -4,43 +4,49 @@
 {%- endcomment -%}
 
 {%- liquid
-  assign start_date = section.settings.start_date | default: '2026-12-10T00:01:00'
+  assign start_date = section.settings.start_date | default: '2026-12-10T10:00:00'
   assign klaviyo_list = section.settings.klaviyo_list_id
   assign company_id = 'R99EUf'
 -%}
 
 <section class="cmxs cmxs--{{ section.id }}">
   <div class="cmxs__snow" aria-hidden="true"></div>
-  <div class="cmxs__inner">
-    {%- if section.settings.eyebrow != blank -%}
-      <p class="cmxs__eyebrow">{{ section.settings.eyebrow }}</p>
-    {%- endif -%}
+  <div class="cmxs__grid">
+    <div class="cmxs__left">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="cmxs__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
 
-    <h2 class="cmxs__title cmxs__foil">{{ section.settings.heading }}</h2>
+      <h2 class="cmxs__title cmxs__foil">{{ section.settings.heading }}</h2>
 
-    {%- if section.settings.subtext != blank -%}
-      <p class="cmxs__sub">{{ section.settings.subtext }}</p>
-    {%- endif -%}
+      {%- if section.settings.subtext != blank -%}
+        <p class="cmxs__sub">{{ section.settings.subtext }}</p>
+      {%- endif -%}
 
-    <div class="cmxs__countdown" data-target="{{ start_date }}">
-      <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="d">--</div><div class="cmxs__cd-label">Tage</div></div>
-      <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="h">--</div><div class="cmxs__cd-label">Std</div></div>
-      <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="m">--</div><div class="cmxs__cd-label">Min</div></div>
-      <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="s">--</div><div class="cmxs__cd-label">Sek</div></div>
+      <div class="cmxs__countdown" data-target="{{ start_date }}">
+        <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="d">--</div><div class="cmxs__cd-label">Tage</div></div>
+        <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="h">--</div><div class="cmxs__cd-label">Std</div></div>
+        <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="m">--</div><div class="cmxs__cd-label">Min</div></div>
+        <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="s">--</div><div class="cmxs__cd-label">Sek</div></div>
+      </div>
+
+      <form class="cmxs__form" data-klaviyo-list="{{ klaviyo_list }}" data-company="{{ company_id }}">
+        <input class="cmxs__input" type="email" name="email" placeholder="Deine E-Mail-Adresse" autocomplete="email">
+        <button class="cmxs__submit" type="submit">
+          <span class="cmxs__submit-text">{{ section.settings.button_label | default: 'Anmelden' }}</span>
+          <span class="cmxs__submit-done" style="display:none">✓ Angemeldet!</span>
+        </button>
+      </form>
+
+      {%- if section.settings.hint_text != blank -%}
+        <p class="cmxs__hint">{{ section.settings.hint_text }}</p>
+      {%- endif -%}
+      <p class="cmxs__legal">Abmeldung jederzeit möglich. <a href="/policies/privacy-policy">Datenschutz</a></p>
     </div>
-
-    <form class="cmxs__form" data-klaviyo-list="{{ klaviyo_list }}" data-company="{{ company_id }}">
-      <input class="cmxs__input" type="email" name="email" placeholder="Deine E-Mail-Adresse" autocomplete="email">
-      <button class="cmxs__submit" type="submit">
-        <span class="cmxs__submit-text">{{ section.settings.button_label | default: 'Anmelden' }}</span>
-        <span class="cmxs__submit-done" style="display:none">✓ Angemeldet!</span>
-      </button>
-    </form>
-
-    {%- if section.settings.hint_text != blank -%}
-      <p class="cmxs__hint">{{ section.settings.hint_text }}</p>
-    {%- endif -%}
-    <p class="cmxs__legal">Abmeldung jederzeit möglich. <a href="/policies/privacy-policy">Datenschutz</a></p>
+    <div class="cmxs__right">
+      <img class="cmxs__piece-img" src="{{ 'cm-gratis-piece.png' | asset_url }}" alt="Gratis Miroa Zirconia Armreif" loading="lazy" width="660" height="724">
+      <span class="cmxs__piece-label">Gratis zu deiner Bestellung</span>
+    </div>
   </div>
 </section>
 
@@ -50,12 +56,19 @@
   .cmxs--{{ section.id }}{
     background:radial-gradient(120% 100% at 50% 0%,#101b31 0%,#0b1220 55%,#070b13 100%);
     color:#efe8d6;padding:{{ section.settings.pt_mobile }}px 16px {{ section.settings.pb_mobile }}px;
-    text-align:center;position:relative;overflow:hidden;
+    text-align:left;position:relative;overflow:hidden;
   }
   .cmxs--{{ section.id }} .cmxs__snow{position:absolute;inset:0;pointer-events:none;z-index:0}
   .cmxs--{{ section.id }} .cmxs__snow i{position:absolute;top:-8px;border-radius:50%;background:#e6c972;animation:cmxs-fall linear infinite}
   .cmxs--{{ section.id }} .cmxs__snow i.cmxs--glow{background:radial-gradient(circle,#f9efc2 0%,#e6c972 60%,transparent 100%);animation:cmxs-fall linear infinite,cmxs-glow ease-in-out infinite}
-  .cmxs--{{ section.id }} .cmxs__inner{max-width:600px;margin:0 auto;position:relative;z-index:1;padding:0 4px}
+  .cmxs--{{ section.id }} .cmxs__grid{max-width:900px;margin:0 auto;position:relative;z-index:1;display:flex;align-items:center;gap:32px}
+  .cmxs--{{ section.id }} .cmxs__left{flex:1;min-width:0;padding:0 4px}
+  .cmxs--{{ section.id }} .cmxs__right{flex:0 0 220px;text-align:center;display:none}
+  .cmxs--{{ section.id }} .cmxs__piece-img{width:100%;height:auto;filter:drop-shadow(0 8px 24px rgba(230,201,114,.25))}
+  .cmxs--{{ section.id }} .cmxs__piece-label{display:block;margin-top:8px;font-family:var(--cm-body,sans-serif);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#e6c972;font-weight:600}
+  @media(min-width:600px){
+    .cmxs--{{ section.id }} .cmxs__right{display:block}
+  }
 
   .cmxs--{{ section.id }} .cmxs__eyebrow{
     margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
@@ -70,11 +83,11 @@
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .cmxs--{{ section.id }} .cmxs__sub{
-    margin:8px auto 0;max-width:44ch;font-family:var(--cm-body,sans-serif);
+    margin:8px 0 0;max-width:44ch;font-family:var(--cm-body,sans-serif);
     font-size:13px;line-height:1.5;color:#9aa6ba;
   }
 
-  .cmxs--{{ section.id }} .cmxs__countdown{display:flex;justify-content:center;gap:14px;margin:18px 0 0}
+  .cmxs--{{ section.id }} .cmxs__countdown{display:flex;justify-content:flex-start;gap:14px;margin:18px 0 0}
   .cmxs--{{ section.id }} .cmxs__cd-box{text-align:center;min-width:36px}
   .cmxs--{{ section.id }} .cmxs__cd-num{
     font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;font-size:28px;line-height:1;color:#e6c972;
@@ -215,10 +228,10 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Kleine Überzeile", "default": "X-Mas Sale · Jetzt anmelden" },
     { "type": "text", "id": "heading", "label": "Überschrift", "default": "Gratis-Piece sichern" },
-    { "type": "textarea", "id": "subtext", "label": "Kurztext (optional)", "default": "Melde dich an — am 10.12. bekommst du ein kostenloses Piece zu deiner Bestellung." },
+    { "type": "textarea", "id": "subtext", "label": "Kurztext (optional)", "default": "Melde dich an - am 10.12. um 10 Uhr bekommst du ein kostenloses Piece zu deiner Bestellung." },
     { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Anmelden" },
     { "type": "text", "id": "hint_text", "label": "Hinweis unter dem Formular", "default": "Schon im Newsletter? Dann bekommst du alles automatisch." },
-    { "type": "text", "id": "start_date", "label": "Countdown-Ziel (ISO-Datum)", "default": "2026-12-10T00:01:00", "info": "Format: JJJJ-MM-TTTHH:MM:SS" },
+    { "type": "text", "id": "start_date", "label": "Countdown-Ziel (ISO-Datum)", "default": "2026-12-10T10:00:00", "info": "Format: JJJJ-MM-TTTHH:MM:SS" },
     { "type": "header", "content": "Klaviyo" },
     { "type": "text", "id": "klaviyo_list_id", "label": "Klaviyo List-ID", "default": "Y5yRHm", "info": "Leer lassen → Shopify-Newsletter als Fallback" },
     { "type": "header", "content": "Größe & Abstände" },
