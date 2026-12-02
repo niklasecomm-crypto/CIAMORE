@@ -20,7 +20,8 @@
     <h2 class="cmxs__title cmxs__foil">{{ section.settings.heading }}</h2>
 
     <div class="cmxs__product-slot">
-      <!-- Hier kommt das Armreif-Bild + GRATIS-Schrift per Customizer oder Asset -->
+      <img class="cmxs__piece-img" src="{{ 'Miroa_Zirconia_Armreif_X-Mas_banner.png' | asset_url }}" alt="Miroa Zirconia Armreif" loading="eager" width="400" height="400">
+      <p class="cmxs__piece-badge">Dein Gratis-Piece</p>
     </div>
 
     {%- if section.settings.subtext != blank -%}
@@ -112,8 +113,19 @@
 
   /* ---- Countdown ---- */
   .cmxs--{{ section.id }} .cmxs__product-slot{
-    min-height:180px;margin:20px auto 0;max-width:200px;
-    /* Platzhalter — wird mit Bild + Text gefüllt */
+    margin:20px auto 0;max-width:180px;
+  }
+  .cmxs--{{ section.id }} .cmxs__piece-img{
+    width:100%;height:auto;
+    filter:drop-shadow(0 4px 20px rgba(230,201,114,.35));
+  }
+  .cmxs--{{ section.id }} .cmxs__piece-badge{
+    margin:10px 0 0;
+    font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    background:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 16px rgba(230,201,114,.4);
   }
   .cmxs--{{ section.id }} .cmxs__countdown{display:flex;justify-content:center;gap:14px;margin:12px 0 0}
   .cmxs--{{ section.id }} .cmxs__cd-box{text-align:center;min-width:36px}
