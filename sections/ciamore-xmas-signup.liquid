@@ -165,6 +165,24 @@
     tick(); setInterval(tick, 1000);
   }
 
+  /* Overshoot-Korrektur: Neuere iPhones scrollen beim Focus
+     manchmal zu weit, sodass die Sektion oben aus dem Bild
+     verschwindet. Nur dann korrigieren — auf Geräten wo es
+     schon passt (z.B. iPhone XS), passiert nichts. */
+  var emailInput = document.querySelector('.cmxs--{{ section.id }} .cmxs__input');
+  var sektion = document.querySelector('.cmxs--{{ section.id }}');
+  if (emailInput && sektion) {
+    emailInput.addEventListener('focus', function() {
+      setTimeout(function() {
+        var r = sektion.getBoundingClientRect();
+        if (r.top < -10) {
+          var scrollY = window.pageYOffset || 0;
+          window.scrollTo({ top: Math.max(0, scrollY + r.top - 8), behavior: 'smooth' });
+        }
+      }, 350);
+    });
+  }
+
   /* Klaviyo Subscribe */
   var form = document.querySelector('.cmxs--{{ section.id }} .cmxs__form');
   if (form) {
