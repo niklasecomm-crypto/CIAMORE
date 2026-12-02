@@ -166,20 +166,29 @@
   }
 
   /* Overshoot-Korrektur: Neuere iPhones scrollen beim Focus
-     manchmal zu weit, sodass die Sektion oben aus dem Bild
-     verschwindet. Nur dann korrigieren — auf Geräten wo es
-     schon passt (z.B. iPhone XS), passiert nichts. */
+     manchmal zu weit. rAF-Loop hält die Position frame-für-frame,
+     sodass der Overshoot gar nicht sichtbar wird. Auf Geräten
+     wo es passt (iPhone XS), greift die Bedingung nie. */
   var emailInput = document.querySelector('.cmxs--{{ section.id }} .cmxs__input');
   var sektion = document.querySelector('.cmxs--{{ section.id }}');
   if (emailInput && sektion) {
+    var korrekturAktiv = false;
     emailInput.addEventListener('focus', function() {
-      setTimeout(function() {
+      if (korrekturAktiv) return;
+      korrekturAktiv = true;
+      var start = Date.now();
+      function korrigiere() {
         var r = sektion.getBoundingClientRect();
         if (r.top < -10) {
-          var scrollY = window.pageYOffset || 0;
-          window.scrollTo({ top: Math.max(0, scrollY + r.top - 8), behavior: 'smooth' });
+          window.scrollTo(0, (window.pageYOffset || 0) + r.top - 8);
         }
-      }, 350);
+        if (Date.now() - start < 600) {
+          requestAnimationFrame(korrigiere);
+        } else {
+          korrekturAktiv = false;
+        }
+      }
+      requestAnimationFrame(korrigiere);
     });
   }
 
