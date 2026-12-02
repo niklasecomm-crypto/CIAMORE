@@ -43,12 +43,10 @@
       {%- endif -%}
       <p class="cmxs__legal">Abmeldung jederzeit möglich. <a href="/policies/privacy-policy">Datenschutz</a></p>
     </div>
-    {%- if section.settings.piece_image != blank -%}
     <div class="cmxs__right">
-      <img class="cmxs__piece-img" src="{{ section.settings.piece_image | image_url: width: 600 }}" alt="{{ section.settings.piece_name | default: 'Gratis-Piece' }}" loading="lazy" width="300" height="300">
-      <span class="cmxs__piece-label">{{ section.settings.piece_label | default: 'Gratis zu deiner Bestellung' }}</span>
+      <img class="cmxs__piece-img" src="{{ 'cm-gratis-piece.png' | asset_url }}" alt="Gratis Miroa Zirconia Armreif" loading="lazy" width="660" height="724">
+      <span class="cmxs__piece-label">Gratis zu deiner Bestellung</span>
     </div>
-    {%- endif -%}
   </div>
 </section>
 
@@ -74,7 +72,7 @@
 
   .cmxs--{{ section.id }} .cmxs__eyebrow{
     margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
-    font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#e6c972;
+    font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e6c972;
   }
   .cmxs--{{ section.id }} .cmxs__title{
     margin:10px 0 0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;
@@ -92,14 +90,14 @@
   .cmxs--{{ section.id }} .cmxs__countdown{display:flex;justify-content:flex-start;gap:14px;margin:18px 0 0}
   .cmxs--{{ section.id }} .cmxs__cd-box{text-align:center;min-width:36px}
   .cmxs--{{ section.id }} .cmxs__cd-num{
-    font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;font-size:28px;line-height:1;color:#e6c972;
+    font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;font-size:24px;line-height:1;color:#e6c972;
     display:inline-block;min-width:1.4em;
   }
   .cmxs--{{ section.id }} .cmxs__cd-label{font-family:var(--cm-body,sans-serif);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#8a94a8;margin-top:4px}
 
   .cmxs--{{ section.id }} .cmxs__form{
     display:grid;grid-template-columns:63% 37%;
-    width:300px;height:40px;margin:20px auto 0;
+    width:100%;max-width:340px;height:40px;margin:18px 0 0;
     border-radius:7px;overflow:hidden;
     background:rgba(255,255,255,.05);
     border:1px solid rgba(230,201,114,.3);
@@ -234,10 +232,6 @@
     { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Anmelden" },
     { "type": "text", "id": "hint_text", "label": "Hinweis unter dem Formular", "default": "Schon im Newsletter? Dann bekommst du alles automatisch." },
     { "type": "text", "id": "start_date", "label": "Countdown-Ziel (ISO-Datum)", "default": "2026-12-10T10:00:00", "info": "Format: JJJJ-MM-TTTHH:MM:SS" },
-    { "type": "header", "content": "Gratis-Piece Bild" },
-    { "type": "image_picker", "id": "piece_image", "label": "Produktbild (freigestellt)", "info": "Wird rechts neben dem Formular angezeigt. Leer = kein Bild." },
-    { "type": "text", "id": "piece_name", "label": "Produktname (für Alt-Text)", "default": "Miroa Zirconia Armreif" },
-    { "type": "text", "id": "piece_label", "label": "Text unter dem Bild", "default": "Gratis zu deiner Bestellung" },
     { "type": "header", "content": "Klaviyo" },
     { "type": "text", "id": "klaviyo_list_id", "label": "Klaviyo List-ID", "default": "Y5yRHm", "info": "Leer lassen → Shopify-Newsletter als Fallback" },
     { "type": "header", "content": "Größe & Abstände" },
