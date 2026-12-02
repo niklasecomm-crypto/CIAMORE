@@ -31,7 +31,7 @@
       </div>
 
       <form class="cmxs__form" data-klaviyo-list="{{ klaviyo_list }}" data-company="{{ company_id }}">
-        <input class="cmxs__input" type="email" name="email" placeholder="Deine E-Mail-Adresse" autocomplete="email">
+        <input class="cmxs__input" type="email" name="email" placeholder="E-Mail-Adresse" autocomplete="email">
         <button class="cmxs__submit" type="submit">
           <span class="cmxs__submit-text">{{ section.settings.button_label | default: 'Anmelden' }}</span>
           <span class="cmxs__submit-done" style="display:none">✓ Angemeldet!</span>
@@ -87,7 +87,7 @@
 
   .cmxs--{{ section.id }} .cmxs__form{
     display:grid;grid-template-columns:63% 37%;
-    width:100%;max-width:280px;height:40px;margin:18px 0 0;
+    width:100%;max-width:260px;height:38px;margin:18px 0 0;
     border-radius:7px;overflow:hidden;
     background:rgba(255,255,255,.05);
     border:1px solid rgba(230,201,114,.3);
@@ -98,6 +98,7 @@
     border:0;border-radius:0;
     background:transparent;color:#efe8d6;
     font-family:var(--cm-body,sans-serif);font-size:16px;outline:none;
+    -webkit-text-size-adjust:100%;touch-action:manipulation;
   }
   .cmxs--{{ section.id }} .cmxs__input::placeholder{color:#6b7280}
   .cmxs--{{ section.id }} .cmxs__form.cmxs--error{border-color:#e05252;animation:cmxs-shake .4s ease}
