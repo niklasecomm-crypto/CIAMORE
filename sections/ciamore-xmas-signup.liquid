@@ -165,23 +165,54 @@
     tick(); setInterval(tick, 1000);
   }
 
-  /* iOS Scroll-Sprung beim Fokus verhindern */
+  /* iOS Scroll-Sprung beim Fokus verhindern.
+     Drei Ebenen:
+     1. touchstart (vor Focus): Scroll-Ziel merken
+     2. focus: sofort und per rAF-Loop die Position halten
+     3. visualViewport resize (Tastatur auf): letzte Korrektur */
   var emailInput = document.querySelector('.cmxs--{{ section.id }} .cmxs__input');
   if (emailInput) {
+    var sektion = document.querySelector('.cmxs--{{ section.id }}');
+    var zielScroll = null;
+    var korrigiere = false;
+
+    /* Vor dem Focus: Position merken, an der die Sektion gerade steht */
+    emailInput.addEventListener('touchstart', function() {
+      var r = sektion.getBoundingClientRect();
+      zielScroll = (window.pageYOffset || 0) + r.top - 20;
+      if (zielScroll < 0) zielScroll = 0;
+    }, { passive: true });
+
     emailInput.addEventListener('focus', function() {
-      var rect = this.getBoundingClientRect();
-      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      /* Zielposition: Input soll im oberen Drittel des sichtbaren Bereichs landen */
-      var ziel = scrollY + rect.top - (window.innerHeight * 0.3);
-      /* Kurzer Delay, damit iOS seinen eigenen Scroll-Versuch abfeuert,
-         dann überschreiben wir ihn sanft */
-      var self = this;
-      setTimeout(function() {
-        window.scrollTo({ top: Math.max(0, ziel), behavior: 'smooth' });
-      }, 120);
-      setTimeout(function() {
-        window.scrollTo({ top: Math.max(0, ziel), behavior: 'smooth' });
-      }, 350);
+      if (zielScroll === null) return;
+      korrigiere = true;
+      var n = 0;
+      /* rAF-Loop: überschreibt iOS' Scroll-Korrektur frame für frame */
+      function fix() {
+        if (!korrigiere || n > 40) return;
+        n++;
+        window.scrollTo(0, zielScroll);
+        requestAnimationFrame(fix);
+      }
+      requestAnimationFrame(fix);
+      /* Nach 600ms aufhören — Tastatur ist dann offen und stabil */
+      setTimeout(function() { korrigiere = false; }, 600);
+    });
+
+    /* Wenn die Tastatur aufgeht, ändert sich die visualViewport-Höhe.
+       Letzte Korrektur, falls der rAF-Loop schon durch war. */
+    if (window.visualViewport) {
+      var vpHandler = function() {
+        if (document.activeElement === emailInput && zielScroll !== null) {
+          window.scrollTo(0, zielScroll);
+        }
+      };
+      window.visualViewport.addEventListener('resize', vpHandler);
+    }
+
+    emailInput.addEventListener('blur', function() {
+      korrigiere = false;
+      zielScroll = null;
     });
   }
 
