@@ -11,13 +11,15 @@
   assign bg_image = 'https://cdn.shopify.com/s/files/1/0877/8157/2952/files/xmas-signup-bg.png_9faeb9c0-d061-4003-b4e6-277dd151f848.png'
 -%}
 
+{%- if section.settings.eyebrow != blank -%}
+  <div class="cmxs__eyebrow-bar cmxs--{{ section.id }}__ebar">
+    <p class="cmxs__eyebrow-text cmxs__foil">{{ section.settings.eyebrow }}</p>
+  </div>
+{%- endif -%}
+
 <section class="cmxs cmxs--{{ section.id }}" id="cmxs-{{ section.id }}" style="background-image:url('{{ bg_image }}')">
   <div class="cmxs__snow" aria-hidden="true"></div>
   <div class="cmxs__inner">
-    {%- if section.settings.eyebrow != blank -%}
-      <p class="cmxs__eyebrow">{{ section.settings.eyebrow }}</p>
-    {%- endif -%}
-
     <h2 class="cmxs__title cmxs__foil">{{ section.settings.heading }}</h2>
 
     {%- comment -%} Platz für den Armreif im Hintergrundbild {%- endcomment -%}
@@ -95,14 +97,21 @@
     z-index:1;
   }
 
-  /* ---- Typo ---- */
-  .cmxs--{{ section.id }} .cmxs__eyebrow{
-    margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
-    font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e6c972;
+  /* ---- Eyebrow-Bar (freistehend über der Sektion) ---- */
+  .cmxs--{{ section.id }}__ebar{
+    background:#0b1220;
+    text-align:center;
+    padding:10px 16px;
   }
+  .cmxs--{{ section.id }}__ebar .cmxs__eyebrow-text{
+    margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
+    font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  }
+
+  /* ---- Typo ---- */
   .cmxs--{{ section.id }} .cmxs__title{
-    margin:6px 0 0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;
-    font-size:{{ section.settings.size_mobile }}px;line-height:1.1;letter-spacing:-0.01em;
+    margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;
+    font-size:{{ section.settings.size_mobile | plus: 3 }}px;line-height:1.1;letter-spacing:-0.01em;
   }
   .cmxs--{{ section.id }} .cmxs__foil{
     background:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
@@ -111,7 +120,7 @@
 
   /* ---- Platz für Armreif im Hintergrundbild ---- */
   .cmxs--{{ section.id }} .cmxs__spacer{
-    height:170px;
+    height:160px;
   }
 
   /* ---- Gratis-Piece Badge ---- */
@@ -179,7 +188,7 @@
   }
   @media(min-width:750px){
     .cmxs--{{ section.id }}{padding:{{ section.settings.pt }}px var(--outer,24px) {{ section.settings.pb }}px}
-    .cmxs--{{ section.id }} .cmxs__title{font-size:{{ section.settings.size }}px}
+    .cmxs--{{ section.id }} .cmxs__title{font-size:{{ section.settings.size | plus: 3 }}px}
     .cmxs--{{ section.id }} .cmxs__spacer{height:220px}
   }
 </style>
