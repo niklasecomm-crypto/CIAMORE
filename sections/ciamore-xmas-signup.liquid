@@ -165,42 +165,22 @@
     tick(); setInterval(tick, 1000);
   }
 
-  /* iOS Scroll-Sprung beim Fokus verhindern.
-     Quelle: github.com/searls + kiding Gists, codegenes.net,
-     Apple Developer Forums, WebKit Bug 271829.
-
-     iOS Safari versucht, ein fokussiertes Input in die Mitte des
-     sichtbaren Bereichs zu scrollen. Der Trick: beim touchstart
-     das Input per translateY aus dem sichtbaren Bereich schieben.
-     iOS kann nichts scrollen, weil das Ziel „oben" liegt. Dann
-     sofort zurücksetzen. Zusätzlich: Scroll-Position fixieren. */
+  /* iOS: Scroll-Position beim Fokus halten (kein Sprung).
+     Einfachster zuverlässiger Ansatz: Position merken, nach
+     Focus zurücksetzen. Kein transform, kein opacity — das
+     bricht das Input auf iOS. */
   var emailInput = document.querySelector('.cmxs--{{ section.id }} .cmxs__input');
-  if (emailInput && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
-    var gespeicherterScroll = 0;
-
+  if (emailInput) {
+    var scrollVorFocus = 0;
     emailInput.addEventListener('touchstart', function() {
-      /* Aktuelle Scroll-Position merken */
-      gespeicherterScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
-      /* Input aus dem Viewport schieben — iOS sieht kein Scroll-Ziel */
-      this.style.transform = 'translateY(-9999px)';
-      this.style.opacity = '0';
+      scrollVorFocus = window.pageYOffset || 0;
     }, { passive: true });
-
     emailInput.addEventListener('focus', function() {
-      var self = this;
-      /* Sofort Scroll zurücksetzen (iOS hat evtl. schon gescrollt) */
-      window.scrollTo(0, gespeicherterScroll);
-      /* Input zurückholen */
-      requestAnimationFrame(function() {
-        self.style.transform = '';
-        self.style.opacity = '';
-        /* Nochmal Scroll-Position sichern, falls iOS nachjustiert */
-        window.scrollTo(0, gespeicherterScroll);
-      });
-      /* Sicherheitsnetz: nach Tastatur-Animation nochmal korrigieren */
-      setTimeout(function() {
-        window.scrollTo(0, gespeicherterScroll);
-      }, 300);
+      /* iOS scrollt zwischen touchstart und focus — sofort zurück */
+      window.scrollTo(0, scrollVorFocus);
+      setTimeout(function() { window.scrollTo(0, scrollVorFocus); }, 50);
+      setTimeout(function() { window.scrollTo(0, scrollVorFocus); }, 150);
+      setTimeout(function() { window.scrollTo(0, scrollVorFocus); }, 350);
     });
   }
 
