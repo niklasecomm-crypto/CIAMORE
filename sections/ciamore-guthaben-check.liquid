@@ -1,7 +1,7 @@
 {%- comment -%}
   CIAMORE | Gutschein-Guthaben prüfen
-  Kunde gibt seinen Gutscheincode ein und wird zur Kasse weitergeleitet,
-  wo das Restguthaben automatisch angezeigt wird.
+  Kunde gibt seinen Gutscheincode ein — Warenkorb öffnet sich
+  und zeigt das Restguthaben automatisch an.
 {%- endcomment -%}
 
 <section class="cmgc cmgc--{{ section.id }}">
@@ -129,7 +129,7 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Überschrift", "default": "Gutschein-Guthaben prüfen" },
     { "type": "textarea", "id": "subtext", "label": "Kurztext", "default": "Gib deinen persönlichen Gutscheincode ein, um dein aktuelles Guthaben zu sehen." },
-    { "type": "text", "id": "hint_text", "label": "Hinweistext", "default": "Dein Code wird kopiert und du wirst zur Kasse weitergeleitet — dort siehst du sofort dein Restguthaben." }
+    { "type": "text", "id": "hint_text", "label": "Hinweistext", "default": "Wir öffnen den Warenkorb mit deinem Code — dein Restguthaben wird dir dort direkt angezeigt." }
   ],
   "presets": [{ "name": "Guthaben prüfen" }]
 }
