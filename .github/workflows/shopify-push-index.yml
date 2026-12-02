@@ -24,4 +24,5 @@ jobs:
           SHOPIFY_FLAG_STORE: c1yu1t-gq.myshopify.com
         run: |
           shopify theme push --theme 200235417944 --path . --allow-live \
-            --only "templates/index.json"
+            --only "templates/index.json" \
+            --only "templates/page.guthaben.json"
