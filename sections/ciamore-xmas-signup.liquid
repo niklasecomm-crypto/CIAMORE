@@ -160,14 +160,6 @@
     .cmxs--{{ section.id }} .cmxs__title{font-size:{{ section.settings.size }}px}
   }
 
-  /* ---- iOS Scroll-Lock: Scrollen verhindern während Tastatur offen ---- */
-  html.cmxs-locked{
-    overflow:hidden!important;
-  }
-  html.cmxs-locked body{
-    overflow:hidden!important;
-    touch-action:none!important;
-  }
 </style>
 
 <script>
@@ -218,35 +210,32 @@
      keine virtuelle Tastatur gibt die den Viewport verschiebt. */
   var inp = sektion.querySelector('.cmxs__input');
   if (inp) {
-    var gespeichert = 0;
-    var gesperrt = false;
-
-    /* touchmove auf document blockieren (nicht im Input selbst) */
-    function blockTouch(e) {
-      if (!e.target.closest('.cmxs__form')) e.preventDefault();
-    }
-
-    function sperren() {
-      if (gesperrt) return;
-      document.documentElement.classList.add('cmxs-locked');
-      document.addEventListener('touchmove', blockTouch, { passive: false });
-      gesperrt = true;
-    }
-
-    function entsperren() {
-      if (!gesperrt) return;
-      document.documentElement.classList.remove('cmxs-locked');
-      document.removeEventListener('touchmove', blockTouch);
-      gesperrt = false;
-    }
-
-    inp.addEventListener('focus', sperren);
-    inp.addEventListener('blur', function(){
-      /* Kleiner Delay: iOS feuert blur+focus wenn man zwischen
-         Input und Submit wechselt, das soll nicht flackern */
-      setTimeout(function(){
-        if (document.activeElement !== inp) entsperren();
-      }, 100);
+    /* iOS scrollt beim Tastatur-Öffnen oft zu weit. Sobald die
+       Tastatur da ist (visualViewport wird kleiner), snappen wir
+       die Sektion an den oberen Rand — instant, kein smooth. */
+    inp.addEventListener('focus', function() {
+      if (window.visualViewport) {
+        var gefixt = false;
+        function aufTastatur() {
+          if (gefixt) return;
+          gefixt = true;
+          window.visualViewport.removeEventListener('resize', aufTastatur);
+          /* Sektion soll oben am Viewport starten */
+          sektion.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+        window.visualViewport.addEventListener('resize', aufTastatur);
+        /* Fallback falls resize nicht feuert */
+        setTimeout(function() {
+          if (!gefixt) {
+            gefixt = true;
+            window.visualViewport.removeEventListener('resize', aufTastatur);
+            var r = sektion.getBoundingClientRect();
+            if (r.top < -10) {
+              sektion.scrollIntoView({ block: 'start', behavior: 'instant' });
+            }
+          }
+        }, 500);
+      }
     });
   }
 
@@ -283,8 +272,6 @@
       inp.disabled = true;
       form.querySelector('.cmxs__submit').disabled = true;
       form.querySelector('.cmxs__submit').style.cursor = 'default';
-      /* Body entsperren nach erfolgreichem Submit */
-      setTimeout(entsperren, 200);
     }
   }
 })();
