@@ -166,53 +166,41 @@
   }
 
   /* iOS Scroll-Sprung beim Fokus verhindern.
-     Drei Ebenen:
-     1. touchstart (vor Focus): Scroll-Ziel merken
-     2. focus: sofort und per rAF-Loop die Position halten
-     3. visualViewport resize (Tastatur auf): letzte Korrektur */
-  var emailInput = document.querySelector('.cmxs--{{ section.id }} .cmxs__input');
-  if (emailInput) {
-    var sektion = document.querySelector('.cmxs--{{ section.id }}');
-    var zielScroll = null;
-    var korrigiere = false;
+     Quelle: github.com/searls + kiding Gists, codegenes.net,
+     Apple Developer Forums, WebKit Bug 271829.
 
-    /* Vor dem Focus: Position merken, an der die Sektion gerade steht */
+     iOS Safari versucht, ein fokussiertes Input in die Mitte des
+     sichtbaren Bereichs zu scrollen. Der Trick: beim touchstart
+     das Input per translateY aus dem sichtbaren Bereich schieben.
+     iOS kann nichts scrollen, weil das Ziel „oben" liegt. Dann
+     sofort zurücksetzen. Zusätzlich: Scroll-Position fixieren. */
+  var emailInput = document.querySelector('.cmxs--{{ section.id }} .cmxs__input');
+  if (emailInput && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    var gespeicherterScroll = 0;
+
     emailInput.addEventListener('touchstart', function() {
-      var r = sektion.getBoundingClientRect();
-      zielScroll = (window.pageYOffset || 0) + r.top - 20;
-      if (zielScroll < 0) zielScroll = 0;
+      /* Aktuelle Scroll-Position merken */
+      gespeicherterScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+      /* Input aus dem Viewport schieben — iOS sieht kein Scroll-Ziel */
+      this.style.transform = 'translateY(-9999px)';
+      this.style.opacity = '0';
     }, { passive: true });
 
     emailInput.addEventListener('focus', function() {
-      if (zielScroll === null) return;
-      korrigiere = true;
-      var n = 0;
-      /* rAF-Loop: überschreibt iOS' Scroll-Korrektur frame für frame */
-      function fix() {
-        if (!korrigiere || n > 40) return;
-        n++;
-        window.scrollTo(0, zielScroll);
-        requestAnimationFrame(fix);
-      }
-      requestAnimationFrame(fix);
-      /* Nach 600ms aufhören — Tastatur ist dann offen und stabil */
-      setTimeout(function() { korrigiere = false; }, 600);
-    });
-
-    /* Wenn die Tastatur aufgeht, ändert sich die visualViewport-Höhe.
-       Letzte Korrektur, falls der rAF-Loop schon durch war. */
-    if (window.visualViewport) {
-      var vpHandler = function() {
-        if (document.activeElement === emailInput && zielScroll !== null) {
-          window.scrollTo(0, zielScroll);
-        }
-      };
-      window.visualViewport.addEventListener('resize', vpHandler);
-    }
-
-    emailInput.addEventListener('blur', function() {
-      korrigiere = false;
-      zielScroll = null;
+      var self = this;
+      /* Sofort Scroll zurücksetzen (iOS hat evtl. schon gescrollt) */
+      window.scrollTo(0, gespeicherterScroll);
+      /* Input zurückholen */
+      requestAnimationFrame(function() {
+        self.style.transform = '';
+        self.style.opacity = '';
+        /* Nochmal Scroll-Position sichern, falls iOS nachjustiert */
+        window.scrollTo(0, gespeicherterScroll);
+      });
+      /* Sicherheitsnetz: nach Tastatur-Animation nochmal korrigieren */
+      setTimeout(function() {
+        window.scrollTo(0, gespeicherterScroll);
+      }, 300);
     });
   }
 
