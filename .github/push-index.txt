@@ -1,0 +1,2 @@
+Auslöser für den index.json-Push.
+Letzter Push: 2026-12-02 rotierendes Banner (Xmas + Gutschein-Slide)

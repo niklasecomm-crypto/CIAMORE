@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "17596791132a7e12b4": {
@@ -37,7 +28,8 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "show_placeholder": true
-      }
+      },
+      "disabled": true
     },
     "hero": {
       "type": "section-hero",
@@ -58,41 +50,54 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "show_placeholder": true
-      }
+      },
+      "disabled": true
     },
     "rotating_banner_YjiPmL": {
       "type": "rotating-banner",
       "blocks": {
         "slide_9GrUGg": {
           "type": "slide",
-          "name": "Banner Slide 1",
+          "name": "Xmas Banner",
           "settings": {
-            "image": "shopify://shop_images/72_c48dac60-b21c-4475-a99e-e1f1573a95da.png",
-            "image_mobile": "shopify://shop_images/72_c48dac60-b21c-4475-a99e-e1f1573a95da.png",
+            "image": "shopify://shop_images/Ciamore_Banner_ALLE_20.png",
+            "image_mobile": "shopify://shop_images/Ciamore_Banner_ALLE_20.png",
             "link": "",
-            "alt": "Fall Sale bei Ciamore: ab 69 € 20 % extra mit dem Code FALL20"
+            "alt": "CIAMORE Weihnachtsaktion"
           }
         },
-        "slide_ka4XBF": {
-          "type": "slide",
-          "name": "Banner Slide 2",
+        "gutschein_slide": {
+          "type": "gutschein",
+          "name": "Gutschein-Angebot",
           "settings": {
-            "image": "shopify://shop_images/73_ae9919bd-f251-4ac3-af32-613d4a51ce44.png",
-            "image_mobile": "shopify://shop_images/73_ae9919bd-f251-4ac3-af32-613d4a51ce44.png",
-            "link": "https://www.ciamore.de/apps/secomapp_freegifts_get_order/bundle/28201",
-            "alt": "5 für 79 €: Wähle deine 5 Pieces und zahle nur 79 €"
+            "eyebrow": "Du weißt nicht, was?",
+            "heading": "Schenk, was immer",
+            "heading_gold": "passt",
+            "content_style": "amounts",
+            "amt_label": "Guthaben",
+            "between_text": "Wähle deinen Wunschbetrag",
+            "text": "Für kleine und große Schmuckwünsche. Digital, sofort per Mail.",
+            "dark": true,
+            "product_url": "",
+            "link_50": "",
+            "link_80": "",
+            "link_100": "",
+            "button_label": "Zum Gutschein",
+            "button_link": "",
+            "size": 40,
+            "size_mobile": 28
           }
         }
       },
       "block_order": [
         "slide_9GrUGg",
-        "slide_ka4XBF"
+        "gutschein_slide"
       ],
-      "disabled": true,
       "name": "Rotierendes Banner",
       "settings": {
         "interval": 6,
-        "show_dots": true
+        "show_dots": true,
+        "height_mode": "viewport"
       }
     },
     "ciamore_gutschein_HVBUfD": {
@@ -120,7 +125,8 @@
         "pb": 64,
         "pt_mobile": 40,
         "pb_mobile": 40
-      }
+      },
+      "disabled": true
     },
     "cm_bundles": {
       "type": "ciamore-bundles",
@@ -377,9 +383,9 @@
     "section_collection_C3EL8x": {
       "type": "section-collection",
       "custom_css": [
-        "/* Produkttitel & Preis in der Kollektionsansicht links ausrichten */.product-item__info.body-medium {display: flex !important; flex-direction: column !important; align-items: flex-start !important;}",
-        " /* Produkttitel links ausrichten */.product-item__title {text-align: left !important; width: 100%;}",
-        " /* Produktpreis links ausrichten */.product-item__price {text-align: left !important; width: 100%;}",
+        ".product-item__info.body-medium {display: flex !important; flex-direction: column !important; align-items: flex-start !important;}",
+        " .product-item__title {text-align: left !important; width: 100%;}",
+        " .product-item__price {text-align: left !important; width: 100%;}",
         ".product-item_swatches_holder {align-self: center !important; display: flex !important; justify-content: center !important; gap: 5px;}"
       ],
       "settings": {
@@ -645,10 +651,10 @@
     }
   },
   "order": [
+    "rotating_banner_YjiPmL",
     "17596791132a7e12b4",
     "section_hero_8c6PqN",
     "hero",
-    "rotating_banner_YjiPmL",
     "ciamore_gutschein_HVBUfD",
     "cm_bundles",
     "cm_heading_clover",

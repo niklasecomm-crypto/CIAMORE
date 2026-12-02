@@ -1,0 +1,27 @@
+name: index.json ins Live-Theme pushen
+
+# Pusht NUR templates/index.json ins Live-Theme. Der normale Deploy
+# ignoriert diese Datei absichtlich (Customizer-Hoheit). Dieser Workflow
+# ist der gezielte Weg, die Startseiten-Struktur per Git/API zu setzen.
+# Ausgelöst nur, wenn .github/push-index.txt geändert wird.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/push-index.txt'
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Shopify CLI
+        run: npm install -g @shopify/cli @shopify/theme
+      - name: Push index.json
+        env:
+          SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_THEME_TOKEN }}
+          SHOPIFY_FLAG_STORE: c1yu1t-gq.myshopify.com
+        run: |
+          shopify theme push --theme 200235417944 --path . --allow-live \
+            --only "templates/index.json"
