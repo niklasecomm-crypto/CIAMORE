@@ -109,6 +109,9 @@
           {%- else -%}
             {{ 'lifestyle-1' | placeholder_svg_tag: 'rb__img rb__placeholder' }}
           {%- endif -%}
+          {%- if block.settings.show_particles -%}
+            <div class="rb__particles" aria-hidden="true"></div>
+          {%- endif -%}
 
           {%- if block.settings.link != blank -%}
             </a>
@@ -194,9 +197,15 @@
     transition: width .3s ease, background .3s ease;
   }
   .rb--{{ section.id }} .rb__dot.is-active { width: 44px; background: #fff; }
+  @keyframes rb-fall{0%{transform:translateY(-10px) translateX(0) rotate(0);opacity:0}8%{opacity:1}25%{transform:translateY(220px) translateX(10px) rotate(90deg)}50%{transform:translateY(450px) translateX(-6px) rotate(180deg)}75%{transform:translateY(680px) translateX(12px) rotate(270deg)}100%{transform:translateY(920px) translateX(0) rotate(360deg);opacity:0}}
+  @keyframes rb-glow{0%,100%{box-shadow:0 0 3px rgba(230,201,114,.25)}50%{box-shadow:0 0 7px rgba(230,201,114,.5)}}
+  .rb--{{ section.id }} .rb__particles{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .rb--{{ section.id }} .rb__particles i{position:absolute;top:-8px;border-radius:50%;background:#e6c972;animation:rb-fall linear infinite}
+  .rb--{{ section.id }} .rb__particles i.rb--glow{background:radial-gradient(circle,#f9efc2 0%,#e6c972 60%,transparent 100%);animation:rb-fall linear infinite,rb-glow ease-in-out infinite}
   @media (prefers-reduced-motion: reduce) {
     .rb--{{ section.id }} .rb__slide,
     .rb--{{ section.id }} .rb__slide.is-active { transition: none; }
+    .rb--{{ section.id }} .rb__particles i { animation: none; }
   }
 </style>
 
@@ -208,6 +217,25 @@
         this.dots = Array.from(this.querySelectorAll('.rb__dot'));
         this.interval = parseInt(this.dataset.interval, 10) || 6000;
         this.current = 0;
+
+        // Goldpartikel in .rb__particles erzeugen
+        this.querySelectorAll('.rb__particles').forEach((container) => {
+          var count = 36, step = 100 / count;
+          for (var i = 0; i < count; i++) {
+            var p = document.createElement('i');
+            var sz = 1.5 + Math.random() * 3;
+            var isGlow = i % 5 === 0;
+            if (isGlow) { p.className = 'rb--glow'; sz = 2.5 + Math.random() * 3; }
+            var fallDur = 12 + Math.random() * 14;
+            var glowDur = 3 + Math.random() * 4;
+            var delay = Math.random() * 16;
+            var leftPos = (i * step) + (Math.random() * step * 0.7);
+            var op = isGlow ? (0.1 + Math.random() * 0.14) : (0.04 + Math.random() * 0.1);
+            p.style.cssText = 'left:' + leftPos + '%;width:' + sz + 'px;height:' + sz + 'px;opacity:' + op + ';animation-duration:' + fallDur + 's' + (isGlow ? ',' + glowDur + 's' : '') + ';animation-delay:' + delay + 's' + (isGlow ? ',' + delay + 's' : '');
+            container.appendChild(p);
+          }
+        });
+
         if (this.slides.length < 2) return;
 
         this.dots.forEach((dot) => {
@@ -312,7 +340,8 @@
         { "type": "image_picker", "id": "image", "label": "Bild Desktop" },
         { "type": "image_picker", "id": "image_mobile", "label": "Bild Handy (optional)", "info": "Leer lassen, dann wird das Desktop Bild genommen" },
         { "type": "url", "id": "link", "label": "Link" },
-        { "type": "text", "id": "alt", "label": "Bildbeschreibung (Alt Text)" }
+        { "type": "text", "id": "alt", "label": "Bildbeschreibung (Alt Text)" },
+        { "type": "checkbox", "id": "show_particles", "label": "Goldpartikel-Animation", "default": false }
       ]
     },
     {
