@@ -98,7 +98,7 @@
   .cm-gsfan--{{ uid }}{
     --gsf-foil:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
     flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
-    padding:20px 16px;text-align:center;position:relative;overflow:hidden;
+    padding:20px 16px 48px;text-align:center;position:relative;overflow:hidden;
   }
   .cm-gsfan--{{ uid }}.cm-gsfan--dark{
     background:radial-gradient(120% 120% at 50% 0%,#101b31 0%,#0b1220 50%,#070b13 100%);color:#efe8d6;
@@ -108,6 +108,7 @@
   }
   .cm-gsfan--{{ uid }} .cm-gsfan__inner{max-width:760px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
   .cm-gsfan--{{ uid }} .cm-gsfan__top{width:100%}
+  .cm-gsfan--{{ uid }} .cm-gsfan__bottom{flex:1;display:flex;flex-direction:column;align-items:center;width:100%}
   .cm-gsfan--{{ uid }} .cm-gsfan__eyebrow{
     margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
     font-size:12px;letter-spacing:.28em;text-transform:uppercase;
@@ -159,7 +160,7 @@
   .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__between{color:#6b7280}
   .cm-gsfan--{{ uid }} .cm-gsfan__bottom .cm-gsfan__between{margin-bottom:16px}
   .cm-gsfan--{{ uid }} .cm-gsfan__btn{
-    display:inline-flex;align-items:center;gap:12px;margin-top:12px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:12px;margin-top:auto;border-radius:999px;
     font-family:var(--cm-display,'Jost',sans-serif);font-weight:500;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
     padding:12px 26px;text-decoration:none;background:transparent;color:#e6c972;min-height:44px;
     border:1px solid rgba(230,201,114,.55);
