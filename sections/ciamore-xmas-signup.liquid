@@ -124,19 +124,22 @@
 
 <script>
 (function(){
-  /* Fallende Goldpartikel mit Shimmer */
+  /* Fallende Goldpartikel — gleichmäßig verteilt, dezent */
   var snow = document.querySelector('.cmxs--{{ section.id }} .cmxs__snow');
   if (snow) {
-    for (var i = 0; i < 22; i++) {
+    var count = 24;
+    var step = 100 / count;
+    for (var i = 0; i < count; i++) {
       var p = document.createElement('i');
-      var sz = 1.5 + Math.random() * 4.5;
-      var isGlow = i < 6;
-      if (isGlow) { p.className = 'cmxs--glow'; sz = 3 + Math.random() * 4; }
-      var fallDur = 6 + Math.random() * 10;
-      var glowDur = 2 + Math.random() * 3;
-      var delay = Math.random() * 12;
-      var op = isGlow ? (0.35 + Math.random() * 0.4) : (0.15 + Math.random() * 0.35);
-      p.style.cssText = 'left:' + (Math.random()*100) + '%;width:' + sz + 'px;height:' + sz + 'px;opacity:' + op + ';animation-duration:' + fallDur + 's' + (isGlow ? ',' + glowDur + 's' : '') + ';animation-delay:' + delay + 's' + (isGlow ? ',' + delay + 's' : '');
+      var sz = 1.5 + Math.random() * 3;
+      var isGlow = i % 5 === 0;
+      if (isGlow) { p.className = 'cmxs--glow'; sz = 2.5 + Math.random() * 3; }
+      var fallDur = 12 + Math.random() * 14;
+      var glowDur = 3 + Math.random() * 4;
+      var delay = Math.random() * 16;
+      var leftPos = (i * step) + (Math.random() * step * 0.7);
+      var op = isGlow ? (0.18 + Math.random() * 0.22) : (0.08 + Math.random() * 0.18);
+      p.style.cssText = 'left:' + leftPos + '%;width:' + sz + 'px;height:' + sz + 'px;opacity:' + op + ';animation-duration:' + fallDur + 's' + (isGlow ? ',' + glowDur + 's' : '') + ';animation-delay:' + delay + 's' + (isGlow ? ',' + delay + 's' : '');
       snow.appendChild(p);
     }
   }
