@@ -45,14 +45,17 @@
 </section>
 
 <style>
-  @keyframes cmxs-fall{0%{transform:translateY(-10px) rotate(0);opacity:0}10%{opacity:1}90%{opacity:.8}100%{transform:translateY(100%) rotate(360deg);opacity:0}}
+  @keyframes cmxs-fall{0%{transform:translateY(-10px) rotate(0deg) scale(.7);opacity:0}8%{opacity:1}50%{transform:translateY(50%) rotate(180deg) scale(1)}100%{transform:translateY(110%) rotate(360deg) scale(.6);opacity:0}}
+  @keyframes cmxs-sway{0%,100%{transform:translateX(0)}50%{transform:translateX(18px)}}
+  @keyframes cmxs-glow{0%,100%{box-shadow:0 0 3px rgba(230,201,114,.3)}50%{box-shadow:0 0 8px rgba(230,201,114,.6)}}
   .cmxs--{{ section.id }}{
     background:radial-gradient(120% 100% at 50% 0%,#101b31 0%,#0b1220 55%,#070b13 100%);
     color:#efe8d6;padding:{{ section.settings.pt_mobile }}px 16px {{ section.settings.pb_mobile }}px;
     text-align:center;position:relative;overflow:hidden;
   }
   .cmxs--{{ section.id }} .cmxs__snow{position:absolute;inset:0;pointer-events:none;z-index:0}
-  .cmxs--{{ section.id }} .cmxs__snow i{position:absolute;top:-8px;border-radius:50%;background:#e6c972;animation:cmxs-fall linear infinite}
+  .cmxs--{{ section.id }} .cmxs__snow i{position:absolute;top:-8px;border-radius:50%;background:#e6c972;animation:cmxs-fall linear infinite,cmxs-sway ease-in-out infinite}
+  .cmxs--{{ section.id }} .cmxs__snow i.cmxs--glow{background:radial-gradient(circle,#f9efc2 0%,#e6c972 60%,transparent 100%);animation:cmxs-fall linear infinite,cmxs-sway ease-in-out infinite,cmxs-glow ease-in-out infinite}
   .cmxs--{{ section.id }} .cmxs__inner{max-width:600px;margin:0 auto;position:relative;z-index:1;padding:0 4px}
 
   .cmxs--{{ section.id }} .cmxs__eyebrow{
@@ -122,13 +125,20 @@
 
 <script>
 (function(){
-  /* Fallende Goldpartikel */
+  /* Fallende Goldpartikel — shimmer & sway */
   var snow = document.querySelector('.cmxs--{{ section.id }} .cmxs__snow');
   if (snow) {
-    for (var i = 0; i < 12; i++) {
+    for (var i = 0; i < 22; i++) {
       var p = document.createElement('i');
-      var sz = 2 + Math.random() * 3.5;
-      p.style.cssText = 'left:' + (Math.random()*100) + '%;width:' + sz + 'px;height:' + sz + 'px;animation-duration:' + (5+Math.random()*8) + 's;animation-delay:' + (Math.random()*10) + 's;opacity:' + (0.12+Math.random()*0.3);
+      var sz = 1.5 + Math.random() * 4.5;
+      var isGlow = i < 6;
+      if (isGlow) { p.className = 'cmxs--glow'; sz = 3 + Math.random() * 4; }
+      var fallDur = 6 + Math.random() * 10;
+      var swayDur = 3 + Math.random() * 4;
+      var glowDur = 2 + Math.random() * 3;
+      var delay = Math.random() * 12;
+      var op = isGlow ? (0.35 + Math.random() * 0.4) : (0.15 + Math.random() * 0.35);
+      p.style.cssText = 'left:' + (Math.random()*100) + '%;width:' + sz + 'px;height:' + sz + 'px;opacity:' + op + ';animation-duration:' + fallDur + 's,' + swayDur + 's' + (isGlow ? ',' + glowDur + 's' : '') + ';animation-delay:' + delay + 's,' + (delay + Math.random()*2) + 's' + (isGlow ? ',' + delay + 's' : '');
       snow.appendChild(p);
     }
   }
