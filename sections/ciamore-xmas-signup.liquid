@@ -30,7 +30,7 @@
     </div>
 
     <form class="cmxs__form" data-klaviyo-list="{{ klaviyo_list }}" data-company="{{ company_id }}">
-      <input class="cmxs__input" type="email" name="email" placeholder="Deine E-Mail-Adresse" required autocomplete="email">
+      <input class="cmxs__input" type="email" name="email" placeholder="Deine E-Mail-Adresse" autocomplete="email">
       <button class="cmxs__submit" type="submit">
         <span class="cmxs__submit-text">{{ section.settings.button_label | default: 'Anmelden' }}</span>
         <span class="cmxs__submit-done" style="display:none">✓ Angemeldet!</span>
@@ -92,9 +92,11 @@
     width:100%;height:100%;padding:0 12px;margin:0;
     border:0;border-radius:0;
     background:transparent;color:#efe8d6;
-    font-family:var(--cm-body,sans-serif);font-size:12px;outline:none;
+    font-family:var(--cm-body,sans-serif);font-size:16px;outline:none;
   }
   .cmxs--{{ section.id }} .cmxs__input::placeholder{color:#6b7280}
+  .cmxs--{{ section.id }} .cmxs__form.cmxs--error{border-color:#e05252;animation:cmxs-shake .4s ease}
+  @keyframes cmxs-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
   .cmxs--{{ section.id }} .cmxs__submit{
     -webkit-appearance:none;-moz-appearance:none;appearance:none;
     width:100%;height:100%;padding:0;margin:0;
@@ -153,8 +155,15 @@
   if (form) {
     form.addEventListener('submit', function(e) {
       e.preventDefault();
-      var email = form.querySelector('.cmxs__input').value.trim();
-      if (!email) return;
+      var inp = form.querySelector('.cmxs__input');
+      var email = inp.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        form.classList.remove('cmxs--error');
+        void form.offsetWidth;
+        form.classList.add('cmxs--error');
+        setTimeout(function(){ form.classList.remove('cmxs--error'); }, 1500);
+        return;
+      }
       var listId = form.dataset.klaviyoList;
       var companyId = form.dataset.company;
       if (!listId) {
