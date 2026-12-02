@@ -64,7 +64,7 @@
             "image_mobile": "shopify://shop_images/XMAS_Banner_Final.png",
             "link": "",
             "alt": "CIAMORE Weihnachtsaktion",
-            "show_particles": true
+            "show_particles": false
           }
         },
         "gutschein_slide": {
