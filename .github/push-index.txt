@@ -1,2 +1,2 @@
-trigger
-Letzter Push: 2026-12-02 Xmas-Signup-Section nach Bundles
+trigger retry
+Letzter Push: 2026-12-02 Xmas-Signup retry nach Deploy
