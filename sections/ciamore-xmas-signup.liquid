@@ -1,0 +1,204 @@
+{%- comment -%}
+  CIAMORE | X-Mas Sale Anmeldeformular
+  Countdown zum Startdatum, Gratis-Piece als Anreiz, E-Mail direkt an Klaviyo.
+{%- endcomment -%}
+
+{%- liquid
+  assign start_date = section.settings.start_date | default: '2026-12-10T00:01:00'
+  assign klaviyo_list = section.settings.klaviyo_list_id
+  assign company_id = 'R99EUf'
+-%}
+
+<section class="cmxs cmxs--{{ section.id }}">
+  <div class="cmxs__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="cmxs__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    <h2 class="cmxs__title cmxs__foil">{{ section.settings.heading }}</h2>
+
+    {%- if section.settings.subtext != blank -%}
+      <p class="cmxs__sub">{{ section.settings.subtext }}</p>
+    {%- endif -%}
+
+    <div class="cmxs__countdown" data-target="{{ start_date }}">
+      <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="d">--</div><div class="cmxs__cd-label">Tage</div></div>
+      <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="h">--</div><div class="cmxs__cd-label">Std</div></div>
+      <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="m">--</div><div class="cmxs__cd-label">Min</div></div>
+      <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="s">--</div><div class="cmxs__cd-label">Sek</div></div>
+    </div>
+
+    {%- if section.settings.badge_text != blank -%}
+      <div class="cmxs__gift">
+        <span class="cmxs__gift-icon">🎁</span>
+        <span>{{ section.settings.badge_text }}</span>
+      </div>
+    {%- endif -%}
+
+    <form class="cmxs__form" data-klaviyo-list="{{ klaviyo_list }}" data-company="{{ company_id }}">
+      <input class="cmxs__input" type="email" name="email" placeholder="Deine E-Mail-Adresse" required autocomplete="email">
+      <button class="cmxs__submit" type="submit">
+        <span class="cmxs__submit-text">{{ section.settings.button_label | default: 'Jetzt anmelden' }}</span>
+        <span class="cmxs__submit-done" style="display:none">✓ Angemeldet!</span>
+      </button>
+    </form>
+
+    <p class="cmxs__legal">Abmeldung jederzeit möglich. <a href="/policies/privacy-policy">Datenschutz</a></p>
+  </div>
+</section>
+
+<style>
+  .cmxs--{{ section.id }}{
+    background:radial-gradient(120% 100% at 50% 0%,#101b31 0%,#0b1220 55%,#070b13 100%);
+    color:#efe8d6;padding:{{ section.settings.pt_mobile }}px 16px {{ section.settings.pb_mobile }}px;
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .cmxs--{{ section.id }}::before{content:'';position:absolute;inset:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='25' cy='40' r='1' fill='%23e6c972' opacity='.4'/%3E%3Ccircle cx='140' cy='25' r='.7' fill='%23f3e4a4' opacity='.35'/%3E%3Ccircle cx='80' cy='120' r='.8' fill='%23e6c972' opacity='.3'/%3E%3Ccircle cx='170' cy='160' r='1' fill='%23cfa64a' opacity='.25'/%3E%3Ccircle cx='50' cy='180' r='.6' fill='%23f3e4a4' opacity='.3'/%3E%3C/svg%3E") repeat;
+    pointer-events:none;opacity:.7}
+  .cmxs--{{ section.id }} .cmxs__inner{max-width:820px;margin:0 auto;position:relative;z-index:1}
+  .cmxs--{{ section.id }} .cmxs__eyebrow{
+    margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
+    font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#e6c972;
+  }
+  .cmxs--{{ section.id }} .cmxs__title{
+    margin:10px 0 0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;
+    font-size:{{ section.settings.size_mobile }}px;line-height:1.1;letter-spacing:-0.01em;
+  }
+  .cmxs--{{ section.id }} .cmxs__foil{
+    background:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cmxs--{{ section.id }} .cmxs__sub{
+    margin:12px auto 0;max-width:52ch;font-family:var(--cm-body,sans-serif);
+    font-size:14px;line-height:1.55;color:#b0b8ca;
+  }
+  .cmxs--{{ section.id }} .cmxs__countdown{display:flex;justify-content:center;gap:8px;margin:22px 0 0}
+  .cmxs--{{ section.id }} .cmxs__cd-box{min-width:52px;padding:8px 6px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(230,201,114,.18)}
+  .cmxs--{{ section.id }} .cmxs__cd-num{font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;font-size:24px;line-height:1;color:#fff}
+  .cmxs--{{ section.id }} .cmxs__cd-label{font-family:var(--cm-body,sans-serif);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#8a94a8;margin-top:3px}
+  .cmxs--{{ section.id }} .cmxs__gift{
+    display:inline-flex;align-items:center;gap:8px;margin:20px auto 0;padding:8px 18px;
+    border-radius:999px;background:rgba(230,201,114,.1);border:1px solid rgba(230,201,114,.3);
+    font-family:var(--cm-body,sans-serif);font-size:12.5px;color:#e6c972;letter-spacing:.02em;
+  }
+  .cmxs--{{ section.id }} .cmxs__gift-icon{font-size:16px}
+  .cmxs--{{ section.id }} .cmxs__form{display:flex;justify-content:center;gap:0;margin:22px auto 0;max-width:480px}
+  .cmxs--{{ section.id }} .cmxs__input{
+    flex:1;min-width:0;padding:14px 18px;
+    border:1px solid rgba(230,201,114,.35);border-right:0;border-radius:8px 0 0 8px;
+    background:rgba(255,255,255,.04);color:#efe8d6;
+    font-family:var(--cm-body,sans-serif);font-size:14px;outline:none;transition:border-color .2s;
+  }
+  .cmxs--{{ section.id }} .cmxs__input::placeholder{color:#6b7280}
+  .cmxs--{{ section.id }} .cmxs__input:focus{border-color:#e6c972}
+  .cmxs--{{ section.id }} .cmxs__submit{
+    padding:14px 24px;border:1px solid rgba(230,201,114,.55);border-radius:0 8px 8px 0;
+    background:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
+    color:#1a1200;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+    white-space:nowrap;transition:box-shadow .2s;
+  }
+  .cmxs--{{ section.id }} .cmxs__submit:hover{box-shadow:0 0 20px -6px rgba(230,201,114,.5)}
+  .cmxs--{{ section.id }} .cmxs__legal{margin:12px auto 0;font-family:var(--cm-body,sans-serif);font-size:11px;color:#6b7280;max-width:400px}
+  .cmxs--{{ section.id }} .cmxs__legal a{color:#8a94a8;text-decoration:underline}
+
+  @media(max-width:749px){
+    .cmxs--{{ section.id }} .cmxs__form{flex-direction:column;gap:10px}
+    .cmxs--{{ section.id }} .cmxs__input{border-right:1px solid rgba(230,201,114,.35);border-radius:8px}
+    .cmxs--{{ section.id }} .cmxs__submit{border-radius:8px}
+    .cmxs--{{ section.id }} .cmxs__cd-box{min-width:44px;padding:6px 4px}
+    .cmxs--{{ section.id }} .cmxs__cd-num{font-size:20px}
+  }
+  @media(min-width:750px){
+    .cmxs--{{ section.id }}{padding:{{ section.settings.pt }}px var(--outer,24px) {{ section.settings.pb }}px}
+    .cmxs--{{ section.id }} .cmxs__title{font-size:{{ section.settings.size }}px}
+  }
+</style>
+
+<script>
+(function(){
+  /* Countdown */
+  var cd = document.querySelector('.cmxs--{{ section.id }} .cmxs__countdown');
+  if (cd) {
+    var target = new Date(cd.dataset.target).getTime();
+    function tick() {
+      var now = Date.now(), diff = Math.max(0, target - now);
+      var d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000),
+          m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+      var pad = function(n) { return n < 10 ? '0' + n : '' + n; };
+      cd.querySelector('[data-cd="d"]').textContent = pad(d);
+      cd.querySelector('[data-cd="h"]').textContent = pad(h);
+      cd.querySelector('[data-cd="m"]').textContent = pad(m);
+      cd.querySelector('[data-cd="s"]').textContent = pad(s);
+    }
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* Klaviyo Subscribe */
+  var form = document.querySelector('.cmxs--{{ section.id }} .cmxs__form');
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = form.querySelector('.cmxs__input').value.trim();
+      if (!email) return;
+      var listId = form.dataset.klaviyoList;
+      var companyId = form.dataset.company;
+      if (!listId) { /* Fallback: Shopify customer newsletter */
+        fetch('/contact', {method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+          body:'form_type=customer&utf8=%E2%9C%93&contact%5Bemail%5D=' + encodeURIComponent(email) + '&contact%5Btags%5D=xmas-sale-2026'
+        }).then(function(){ showDone(); }).catch(function(){ showDone(); });
+        return;
+      }
+      /* Klaviyo Subscribe API v3 */
+      fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + companyId, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json','revision':'2024-02-15'},
+        body: JSON.stringify({
+          data: {
+            type: 'subscription',
+            attributes: {
+              profile: { data: { type: 'profile', attributes: { email: email } } },
+              custom_source: 'Xmas Sale 2026 Signup'
+            },
+            relationships: {
+              list: { data: { type: 'list', id: listId } }
+            }
+          }
+        })
+      }).then(function(){ showDone(); }).catch(function(){ showDone(); });
+    });
+    function showDone() {
+      form.querySelector('.cmxs__submit-text').style.display = 'none';
+      form.querySelector('.cmxs__submit-done').style.display = '';
+      form.querySelector('.cmxs__input').disabled = true;
+      form.querySelector('.cmxs__submit').disabled = true;
+      form.querySelector('.cmxs__submit').style.cursor = 'default';
+    }
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "X-Mas Sale Anmeldung",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kleine Überzeile", "default": "X-Mas Sale · 10. – 24. Dezember" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Sichere dir dein Gratis-Piece" },
+    { "type": "textarea", "id": "subtext", "label": "Beschreibungstext", "default": "Melde dich jetzt an und erhalte am Starttag ein kostenloses Schmuckstück zu deiner Bestellung. Nur für Angemeldete." },
+    { "type": "text", "id": "badge_text", "label": "Badge-Text (Gratis-Piece)", "default": "Gratis-Piece zu jeder Bestellung im Sale" },
+    { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Jetzt anmelden" },
+    { "type": "text", "id": "start_date", "label": "Countdown-Ziel (ISO-Datum)", "default": "2026-12-10T00:01:00", "info": "Format: JJJJ-MM-TTTHH:MM:SS" },
+    { "type": "header", "content": "Klaviyo" },
+    { "type": "text", "id": "klaviyo_list_id", "label": "Klaviyo List-ID", "info": "Leer lassen → Shopify-Newsletter als Fallback" },
+    { "type": "header", "content": "Größe & Abstände" },
+    { "type": "range", "id": "size", "label": "Schriftgröße Desktop", "min": 24, "max": 56, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "size_mobile", "label": "Schriftgröße Handy", "min": 20, "max": 40, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "pt", "label": "Abstand oben (Desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "pb", "label": "Abstand unten (Desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "pt_mobile", "label": "Abstand oben (Handy)", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "pb_mobile", "label": "Abstand unten (Handy)", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 36 }
+  ],
+  "presets": [{ "name": "X-Mas Sale Anmeldung" }]
+}
+{% endschema %}

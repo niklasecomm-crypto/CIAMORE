@@ -648,6 +648,10 @@
       "settings": {
         "include_margins": false
       }
+    },
+    "ciamore_xmas_signup": {
+      "type": "ciamore-xmas-signup",
+      "settings": {}
     }
   },
   "order": [
@@ -657,6 +661,7 @@
     "hero",
     "ciamore_gutschein_HVBUfD",
     "cm_bundles",
+    "ciamore_xmas_signup",
     "cm_heading_clover",
     "section_collection_VHpQr8",
     "section_divider_ejGUpr",

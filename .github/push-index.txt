@@ -1,2 +1,2 @@
 trigger
-Letzter Push: 2026-12-02 fix Bildname XMAS_Banner_Final
+Letzter Push: 2026-12-02 Xmas-Signup-Section nach Bundles
