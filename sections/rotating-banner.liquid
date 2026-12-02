@@ -1,27 +1,35 @@
 {%- comment -%}
   Rotierendes Banner (Ciamore)
-  Bilder behalten ihr eigenes Format: Die Höhe richtet sich nach dem Seitenverhältnis
-  des ersten Bildes (Desktop) bzw. des ersten Handybildes (Mobil).
-  Alle Banner bitte im selben Format hochladen.
+  Slides wechseln automatisch, per Wischen und über Punkte.
+  Zwei Slide-Typen:
+    - "Banner" (Bild, optional verlinkt)
+    - "Gutschein-Angebot" (klickbarer Gutschein-Fächer, wie die eigenständige Section)
+  Höhe: entweder nach Bildformat (erstes Bild) oder volle Bildschirmhöhe.
 {%- endcomment -%}
 
 {%- liquid
-  assign slides = section.blocks | where: 'type', 'slide'
+  assign blocks = section.blocks
   assign interval = section.settings.interval | times: 1000
+  assign vh_mode = false
+  if section.settings.height_mode == 'viewport'
+    assign vh_mode = true
+  endif
 
   assign ratio_desktop = 2.0
   assign ratio_mobile = 0.8
   assign found_desktop = false
   assign found_mobile = false
 
-  for block in slides
-    if block.settings.image != blank and found_desktop == false
-      assign ratio_desktop = block.settings.image.aspect_ratio
-      assign found_desktop = true
-    endif
-    if block.settings.image_mobile != blank and found_mobile == false
-      assign ratio_mobile = block.settings.image_mobile.aspect_ratio
-      assign found_mobile = true
+  for block in blocks
+    if block.type == 'slide'
+      if block.settings.image != blank and found_desktop == false
+        assign ratio_desktop = block.settings.image.aspect_ratio
+        assign found_desktop = true
+      endif
+      if block.settings.image_mobile != blank and found_mobile == false
+        assign ratio_mobile = block.settings.image_mobile.aspect_ratio
+        assign found_mobile = true
+      endif
     endif
   endfor
 
@@ -31,62 +39,88 @@
 -%}
 
 <rotating-banner
-  class="rb rb--{{ section.id }}"
+  class="rb rb--{{ section.id }}{% if vh_mode %} rb--vh{% endif %}"
   data-interval="{{ interval }}"
   style="--rb-ratio-desktop: {{ ratio_desktop }}; --rb-ratio-mobile: {{ ratio_mobile }};"
 >
   <div class="rb__track">
-    {%- for block in slides -%}
-      {%- liquid
-        assign img = block.settings.image
-        assign img_mobile = block.settings.image_mobile | default: img
-        assign alt = block.settings.alt | default: img.alt | escape
-        if forloop.first
-          assign loading = 'eager'
-          assign priority = 'high'
-        else
-          assign loading = 'lazy'
-          assign priority = 'auto'
-        endif
-      -%}
+    {%- for block in blocks -%}
+      {%- if block.type == 'gutschein' -%}
+        <div class="rb__slide rb__slide--rich{% if forloop.first %} is-active{% endif %}"
+          data-index="{{ forloop.index0 }}"
+          {% unless forloop.first %}aria-hidden="true"{% endunless %}
+          {{ block.shopify_attributes }}>
+          {%- render 'cm-gutschein-fan',
+            uid: block.id,
+            eyebrow: block.settings.eyebrow,
+            heading: block.settings.heading,
+            heading_gold: block.settings.heading_gold,
+            content_style: block.settings.content_style,
+            amt_label: block.settings.amt_label,
+            between_text: block.settings.between_text,
+            text: block.settings.text,
+            dark: block.settings.dark,
+            product_url: block.settings.product_url,
+            link_50: block.settings.link_50,
+            link_80: block.settings.link_80,
+            link_100: block.settings.link_100,
+            button_label: block.settings.button_label,
+            button_link: block.settings.button_link,
+            size: block.settings.size,
+            size_mobile: block.settings.size_mobile
+          -%}
+        </div>
+      {%- else -%}
+        {%- liquid
+          assign img = block.settings.image
+          assign img_mobile = block.settings.image_mobile | default: img
+          assign alt = block.settings.alt | default: img.alt | escape
+          if forloop.first
+            assign loading = 'eager'
+            assign priority = 'high'
+          else
+            assign loading = 'lazy'
+            assign priority = 'auto'
+          endif
+        -%}
+        <div class="rb__slide{% if forloop.first %} is-active{% endif %}"
+          data-index="{{ forloop.index0 }}"
+          {% unless forloop.first %}aria-hidden="true"{% endunless %}
+          {{ block.shopify_attributes }}>
 
-      <div class="rb__slide{% if forloop.first %} is-active{% endif %}"
-        data-index="{{ forloop.index0 }}"
-        {% unless forloop.first %}aria-hidden="true"{% endunless %}
-        {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a class="rb__link" href="{{ block.settings.link }}" aria-label="{{ alt }}" {% unless forloop.first %}tabindex="-1"{% endunless %}>
+          {%- endif -%}
 
-        {%- if block.settings.link != blank -%}
-          <a class="rb__link" href="{{ block.settings.link }}" aria-label="{{ alt }}" {% unless forloop.first %}tabindex="-1"{% endunless %}>
-        {%- endif -%}
+          {%- if img != blank -%}
+            <picture>
+              <source media="(max-width: 749px)"
+                srcset="{{ img_mobile | image_url: width: 750 }} 750w, {{ img_mobile | image_url: width: 1100 }} 1100w, {{ img_mobile | image_url: width: 1500 }} 1500w"
+                sizes="100vw">
+              {{ img | image_url: width: 2400 | image_tag:
+                widths: '1000, 1400, 1800, 2400',
+                sizes: '100vw',
+                loading: loading,
+                fetchpriority: priority,
+                alt: alt,
+                class: 'rb__img'
+              }}
+            </picture>
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'rb__img rb__placeholder' }}
+          {%- endif -%}
 
-        {%- if img != blank -%}
-          <picture>
-            <source media="(max-width: 749px)"
-              srcset="{{ img_mobile | image_url: width: 750 }} 750w, {{ img_mobile | image_url: width: 1100 }} 1100w, {{ img_mobile | image_url: width: 1500 }} 1500w"
-              sizes="100vw">
-            {{ img | image_url: width: 2400 | image_tag:
-              widths: '1000, 1400, 1800, 2400',
-              sizes: '100vw',
-              loading: loading,
-              fetchpriority: priority,
-              alt: alt,
-              class: 'rb__img'
-            }}
-          </picture>
-        {%- else -%}
-          {{ 'lifestyle-1' | placeholder_svg_tag: 'rb__img rb__placeholder' }}
-        {%- endif -%}
-
-        {%- if block.settings.link != blank -%}
-          </a>
-        {%- endif -%}
-      </div>
+          {%- if block.settings.link != blank -%}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
     {%- endfor -%}
   </div>
 
-  {%- if slides.size > 1 and section.settings.show_dots -%}
+  {%- if blocks.size > 1 and section.settings.show_dots -%}
     <div class="rb__dots" role="tablist" aria-label="Banner auswählen">
-      {%- for block in slides -%}
+      {%- for block in blocks -%}
         <button type="button"
           class="rb__dot{% if forloop.first %} is-active{% endif %}"
           data-go="{{ forloop.index0 }}"
@@ -103,10 +137,15 @@
     width: 100%;
     overflow: hidden;
     aspect-ratio: var(--rb-ratio-desktop);
-    background: #f3f3f5;
+    background: #0b1220;
   }
   @media (max-width: 749px) {
     .rb--{{ section.id }} { aspect-ratio: var(--rb-ratio-mobile); }
+  }
+  .rb--{{ section.id }}.rb--vh {
+    aspect-ratio: auto;
+    height: 100vh;
+    height: 100svh;
   }
   .rb--{{ section.id }} .rb__track { position: absolute; inset: 0; }
   .rb--{{ section.id }} .rb__slide {
@@ -122,6 +161,7 @@
     transition: opacity 2s ease, visibility 0s;
     z-index: 2;
   }
+  .rb--{{ section.id }} .rb__slide--rich { display: flex; flex-direction: column; }
   .rb--{{ section.id }} .rb__link,
   .rb--{{ section.id }} picture { display: block; width: 100%; height: 100%; }
   .rb--{{ section.id }} .rb__img {
@@ -138,7 +178,7 @@
     transform: translateX(-50%);
     display: flex;
     gap: 7px;
-    z-index: 2;
+    z-index: 3;
   }
   .rb--{{ section.id }} .rb__dot {
     width: 6px;
@@ -172,14 +212,15 @@
           dot.addEventListener('click', () => { this.go(parseInt(dot.dataset.go, 10)); this.restart(); });
         });
 
-        // Wischen auf dem Handy
-        let startX = null;
-        this.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+        // Wischen auf dem Handy (kleine Bewegungen = Tippen, Links bleiben klickbar)
+        let startX = null, startY = null;
+        this.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
         this.addEventListener('touchend', (e) => {
           if (startX === null) return;
           const dx = e.changedTouches[0].clientX - startX;
-          if (Math.abs(dx) > 40) { this.go(this.current + (dx < 0 ? 1 : -1)); this.restart(); }
-          startX = null;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { this.go(this.current + (dx < 0 ? 1 : -1)); this.restart(); }
+          startX = null; startY = null;
         });
 
         // Pausieren, wenn der Tab im Hintergrund ist
@@ -240,6 +281,16 @@
       "default": 6
     },
     {
+      "type": "select",
+      "id": "height_mode",
+      "label": "Höhe",
+      "options": [
+        { "value": "ratio", "label": "Nach Bildformat (erstes Bild)" },
+        { "value": "viewport", "label": "Volle Bildschirmhöhe" }
+      ],
+      "default": "ratio"
+    },
+    {
       "type": "checkbox",
       "id": "show_dots",
       "label": "Punkte anzeigen",
@@ -247,36 +298,44 @@
     },
     {
       "type": "paragraph",
-      "content": "Die Höhe richtet sich nach dem Format des ersten Bildes. Alle Banner im gleichen Format hochladen (Desktop untereinander gleich, Handy untereinander gleich)."
+      "content": "Bei 'Nach Bildformat': alle Banner im gleichen Format hochladen (Desktop untereinander gleich, Handy untereinander gleich). Der Gutschein-Slide passt sich der Höhe an."
     }
   ],
   "blocks": [
     {
       "type": "slide",
-      "name": "Banner",
+      "name": "Banner (Bild)",
       "limit": 5,
       "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Bild Desktop"
-        },
-        {
-          "type": "image_picker",
-          "id": "image_mobile",
-          "label": "Bild Handy (optional)",
-          "info": "Leer lassen, dann wird das Desktop Bild genommen"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Link"
-        },
-        {
-          "type": "text",
-          "id": "alt",
-          "label": "Bildbeschreibung (Alt Text)"
-        }
+        { "type": "image_picker", "id": "image", "label": "Bild Desktop" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Bild Handy (optional)", "info": "Leer lassen, dann wird das Desktop Bild genommen" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "alt", "label": "Bildbeschreibung (Alt Text)" }
+      ]
+    },
+    {
+      "type": "gutschein",
+      "name": "Gutschein-Angebot",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Kleine Überzeile", "default": "Du weißt nicht, was?" },
+        { "type": "text", "id": "heading", "label": "Überschrift", "default": "Schenk, was immer" },
+        { "type": "text", "id": "heading_gold", "label": "Überschrift (Goldwort, optional)", "default": "passt" },
+        { "type": "select", "id": "content_style", "label": "Unter dem Fächer anzeigen", "options": [ { "value": "amounts", "label": "Betrags-Boxen (50/80/100)" }, { "value": "text", "label": "Textzeile" } ], "default": "amounts" },
+        { "type": "text", "id": "amt_label", "label": "Beschriftung der Boxen", "default": "Guthaben" },
+        { "type": "text", "id": "between_text", "label": "Grauer Text zwischen Fächer und Boxen", "default": "Wähle deinen Wunschbetrag" },
+        { "type": "text", "id": "text", "label": "Text unter dem Fächer", "default": "Für kleine und große Schmuckwünsche. Digital, sofort per Mail." },
+        { "type": "checkbox", "id": "dark", "label": "Dunkler Hintergrund", "default": true },
+        { "type": "header", "content": "Links" },
+        { "type": "url", "id": "product_url", "label": "Gutschein-Produkt (Basis-Link)" },
+        { "type": "url", "id": "link_50", "label": "Link Karte 50 € (optional)" },
+        { "type": "url", "id": "link_80", "label": "Link Karte 80 € (optional)" },
+        { "type": "url", "id": "link_100", "label": "Link Karte 100 € (optional)" },
+        { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Zum Gutschein" },
+        { "type": "url", "id": "button_link", "label": "Button-Link" },
+        { "type": "header", "content": "Schriftgröße" },
+        { "type": "range", "id": "size", "label": "Schriftgröße Desktop", "min": 24, "max": 56, "step": 2, "unit": "px", "default": 40 },
+        { "type": "range", "id": "size_mobile", "label": "Schriftgröße Handy", "min": 20, "max": 40, "step": 1, "unit": "px", "default": 28 }
       ]
     }
   ],

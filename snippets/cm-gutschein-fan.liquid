@@ -1,0 +1,181 @@
+{%- comment -%}
+  CIAMORE | Gutschein-Fächer (wiederverwendbarer Inhalt)
+  Wird genutzt von: sections/ciamore-gutschein.liquid (eigenständige Section)
+  und sections/rotating-banner.liquid (als klickbarer Slide im rotierenden Banner).
+
+  Erwartete Variablen (vom Aufrufer via render übergeben):
+    uid            (Pflicht) eindeutiger Scope, z.B. section.id oder block.id
+    eyebrow, heading, heading_gold, content_style, amt_label, between_text,
+    text, dark, product_url, link_50, link_80, link_100, button_label,
+    button_link, size, size_mobile
+  Die Höhe steuert der Aufrufer: .cm-gsfan ist height:100% und füllt seinen Container.
+{%- endcomment -%}
+
+{%- liquid
+  assign gc_url = product_url
+  if gc_url == blank
+    assign gc_url = '/products/ciamore-guthaben'
+  endif
+  assign gcp = all_products['ciamore-guthaben']
+  assign u50 = gc_url
+  assign u80 = gc_url
+  assign u100 = gc_url
+  if gcp != blank and gcp.variants.size > 0
+    for v in gcp.variants
+      assign o = v.option1 | default: v.title
+      if o contains '100'
+        assign u100 = gcp.url | append: '?variant=' | append: v.id
+      elsif o contains '80'
+        assign u80 = gcp.url | append: '?variant=' | append: v.id
+      elsif o contains '50'
+        assign u50 = gcp.url | append: '?variant=' | append: v.id
+      endif
+    endfor
+  endif
+  assign l50 = link_50 | default: u50
+  assign l80 = link_80 | default: u80
+  assign l100 = link_100 | default: u100
+  assign amt_label = amt_label | default: 'Guthaben'
+  if dark == nil
+    assign dark = true
+  endif
+  assign size = size | default: 40
+  assign size_mobile = size_mobile | default: 28
+-%}
+
+<div class="cm-gsfan cm-gsfan--{{ uid }} {% if dark %}cm-gsfan--dark{% else %}cm-gsfan--light{% endif %}">
+  <div class="cm-gsfan__inner">
+    <div class="cm-gsfan__top">
+    {%- if eyebrow != blank -%}
+      <p class="cm-gsfan__eyebrow">{{ eyebrow }}</p>
+    {%- endif -%}
+    <h2 class="cm-gsfan__title">
+      {{ heading }}
+      {%- if heading_gold != blank %} <span class="cm-gsfan__foil">{{ heading_gold }}</span>{% endif -%}
+    </h2>
+    </div>
+
+    <div class="cm-gsfan__fan">
+      <span class="cm-gsfan__glow" aria-hidden="true"></span>
+      <a class="cm-gsfan__card c1" href="{{ l50 }}" aria-label="Gutschein 50 €">
+        <img src="{{ 'cm-gc-karte-50.jpg' | asset_url }}" alt="CIAMORE Geschenkgutschein 50 €" loading="lazy" width="1800" height="1100">
+      </a>
+      <a class="cm-gsfan__card c3" href="{{ l100 }}" aria-label="Gutschein 100 €">
+        <img src="{{ 'cm-gc-karte-100.jpg' | asset_url }}" alt="CIAMORE Geschenkgutschein 100 €" loading="lazy" width="1800" height="1100">
+      </a>
+      <a class="cm-gsfan__card c2" href="{{ l80 }}" aria-label="Gutschein 80 €">
+        <img src="{{ 'cm-gc-karte-80.jpg' | asset_url }}" alt="CIAMORE Geschenkgutschein 80 €" loading="lazy" width="1800" height="1100">
+      </a>
+    </div>
+
+    <div class="cm-gsfan__bottom">
+    {%- if between_text != blank -%}
+      <p class="cm-gsfan__between">{{ between_text }}</p>
+    {%- endif -%}
+
+    {%- if content_style == 'text' -%}
+      {%- if text != blank -%}
+        <p class="cm-gsfan__sub">{{ text }}</p>
+      {%- endif -%}
+    {%- else -%}
+      <div class="cm-gsfan__amts">
+        <a class="cm-gsfan__amt" href="{{ l50 }}"><b>50&nbsp;€</b><span>{{ amt_label }}</span></a>
+        <a class="cm-gsfan__amt" href="{{ l80 }}"><b>80&nbsp;€</b><span>{{ amt_label }}</span></a>
+        <a class="cm-gsfan__amt" href="{{ l100 }}"><b>100&nbsp;€</b><span>{{ amt_label }}</span></a>
+      </div>
+    {%- endif -%}
+    {%- if button_label != blank -%}
+      <a class="cm-gsfan__btn" href="{{ button_link | default: gc_url }}">
+        <span>{{ button_label }}</span>
+        <svg class="cm-gsfan__arr" viewBox="0 0 26 8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4"></line><path d="M20.5 1.2 L24 4 L20.5 6.8"></path></svg>
+      </a>
+    {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .cm-gsfan--{{ uid }}{
+    --gsf-foil:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
+    flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+    padding:40px 16px;text-align:center;position:relative;overflow:hidden;
+  }
+  .cm-gsfan--{{ uid }}.cm-gsfan--dark{
+    background:radial-gradient(120% 120% at 50% 0%,#101b31 0%,#0b1220 50%,#070b13 100%);color:#efe8d6;
+  }
+  .cm-gsfan--{{ uid }}.cm-gsfan--light{
+    background:linear-gradient(180deg,#fbf9f3,#f6f3ea);color:#0c1320;
+  }
+  .cm-gsfan--{{ uid }} .cm-gsfan__inner{max-width:760px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+  .cm-gsfan--{{ uid }} .cm-gsfan__top{width:100%}
+  .cm-gsfan--{{ uid }} .cm-gsfan__eyebrow{
+    margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  }
+  .cm-gsfan--{{ uid }}.cm-gsfan--dark .cm-gsfan__eyebrow{color:#e6c972}
+  .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__eyebrow{color:#a9802c}
+  .cm-gsfan--{{ uid }} .cm-gsfan__title{
+    margin:12px 0 0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;
+    line-height:1.08;letter-spacing:-0.01em;font-size:{{ size_mobile }}px;
+  }
+  .cm-gsfan--{{ uid }} .cm-gsfan__foil{
+    background:var(--gsf-foil);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cm-gsfan--{{ uid }} .cm-gsfan__fan{
+    position:relative;width:100%;max-width:600px;height:210px;margin:0 auto;
+  }
+  .cm-gsfan--{{ uid }} .cm-gsfan__card{
+    position:absolute;top:50%;width:52%;border-radius:14px;overflow:hidden;display:block;
+    border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 44px -18px rgba(0,0,0,.72);
+    transition:transform .22s ease,box-shadow .22s ease;
+  }
+  .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__card{border-color:rgba(12,19,32,.12)}
+  .cm-gsfan--{{ uid }} .cm-gsfan__card img{width:100%;height:auto;display:block}
+  .cm-gsfan--{{ uid }} .cm-gsfan__card.c1{left:-2%;transform:translateY(-53%) rotate(-8deg);z-index:1}
+  .cm-gsfan--{{ uid }} .cm-gsfan__card.c2{left:24%;transform:translateY(-50%) rotate(0);z-index:3}
+  .cm-gsfan--{{ uid }} .cm-gsfan__card.c3{left:50%;transform:translateY(-53%) rotate(8deg);z-index:2}
+  .cm-gsfan--{{ uid }} .cm-gsfan__card:hover{transform:translateY(-58%) rotate(0) scale(1.03);z-index:5;box-shadow:0 28px 50px -18px rgba(0,0,0,.8)}
+  .cm-gsfan--{{ uid }} .cm-gsfan__glow{
+    position:absolute;left:50%;top:48%;width:80%;height:72%;transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side,rgba(230,201,114,.22),transparent 72%);filter:blur(6px);pointer-events:none;
+  }
+  .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__glow{background:radial-gradient(closest-side,rgba(169,128,44,.14),transparent 72%)}
+  .cm-gsfan--{{ uid }} .cm-gsfan__sub{
+    margin:18px auto 0;max-width:42ch;line-height:1.5;font-size:14.5px;font-family:var(--cm-body,sans-serif);
+  }
+  .cm-gsfan--{{ uid }}.cm-gsfan--dark .cm-gsfan__sub{color:#c3cad9}
+  .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__sub{color:#5a6475}
+  .cm-gsfan--{{ uid }} .cm-gsfan__amts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px auto 0}
+  .cm-gsfan--{{ uid }} .cm-gsfan__amt{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:96px;padding:12px 18px;border-radius:12px;text-decoration:none;border:1px solid rgba(230,201,114,.5);transition:border-color .2s ease,background .2s ease}
+  .cm-gsfan--{{ uid }}.cm-gsfan--dark .cm-gsfan__amt{background:rgba(255,255,255,.03)}
+  .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__amt{background:rgba(169,128,44,.06);border-color:rgba(169,128,44,.45)}
+  .cm-gsfan--{{ uid }} .cm-gsfan__amt:hover{border-color:#e6c972;background:rgba(230,201,114,.12)}
+  .cm-gsfan--{{ uid }} .cm-gsfan__amt b{font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;font-size:20px;line-height:1;background:var(--gsf-foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cm-gsfan--{{ uid }} .cm-gsfan__amt span{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase}
+  .cm-gsfan--{{ uid }}.cm-gsfan--dark .cm-gsfan__amt span{color:#9aa6ba}
+  .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__amt span{color:#8b7a52}
+  .cm-gsfan--{{ uid }} .cm-gsfan__between{margin:0 auto;max-width:38ch;font-size:13.5px;line-height:1.5;font-family:var(--cm-body,sans-serif);letter-spacing:.012em}
+  .cm-gsfan--{{ uid }}.cm-gsfan--dark .cm-gsfan__between{color:#aab3c2}
+  .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__between{color:#6b7280}
+  .cm-gsfan--{{ uid }} .cm-gsfan__bottom .cm-gsfan__between{margin-bottom:16px}
+  .cm-gsfan--{{ uid }} .cm-gsfan__btn{
+    display:inline-flex;align-items:center;gap:12px;margin-top:22px;border-radius:999px;
+    font-family:var(--cm-display,'Jost',sans-serif);font-weight:500;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
+    padding:15px 30px;text-decoration:none;background:transparent;color:#e6c972;min-height:44px;
+    border:1px solid rgba(230,201,114,.55);
+    transition:gap .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .cm-gsfan--{{ uid }} .cm-gsfan__btn:hover{gap:18px;border-color:#e6c972;box-shadow:0 0 22px -8px rgba(230,201,114,.35)}
+  .cm-gsfan--{{ uid }} .cm-gsfan__arr{width:26px;height:8px;display:block;flex:0 0 auto}
+  .cm-gsfan--{{ uid }} .cm-gsfan__arr line,.cm-gsfan--{{ uid }} .cm-gsfan__arr path{stroke:#e6c972;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  @media (min-width:750px){
+    .cm-gsfan--{{ uid }}{padding:48px var(--outer,24px)}
+    .cm-gsfan--{{ uid }} .cm-gsfan__title{font-size:{{ size }}px}
+    .cm-gsfan--{{ uid }} .cm-gsfan__fan{height:330px;max-width:600px}
+    .cm-gsfan--{{ uid }} .cm-gsfan__card{width:43%}
+    .cm-gsfan--{{ uid }} .cm-gsfan__card.c1{left:1%}
+    .cm-gsfan--{{ uid }} .cm-gsfan__card.c2{left:28.5%}
+    .cm-gsfan--{{ uid }} .cm-gsfan__card.c3{left:56%}
+  }
+</style>
