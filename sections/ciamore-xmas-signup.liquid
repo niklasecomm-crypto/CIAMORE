@@ -160,16 +160,13 @@
     .cmxs--{{ section.id }} .cmxs__title{font-size:{{ section.settings.size }}px}
   }
 
-  /* ---- iOS Scroll-Lock: Body einfrieren während Tastatur offen ---- */
-  html.cmxs-locked,
-  html.cmxs-locked body{
+  /* ---- iOS Scroll-Lock: Scrollen verhindern während Tastatur offen ---- */
+  html.cmxs-locked{
     overflow:hidden!important;
-    height:100%!important;
   }
   html.cmxs-locked body{
-    position:fixed!important;
-    width:100%!important;
-    /* top wird per JS gesetzt */
+    overflow:hidden!important;
+    touch-action:none!important;
   }
 </style>
 
@@ -224,19 +221,22 @@
     var gespeichert = 0;
     var gesperrt = false;
 
+    /* touchmove auf document blockieren (nicht im Input selbst) */
+    function blockTouch(e) {
+      if (!e.target.closest('.cmxs__form')) e.preventDefault();
+    }
+
     function sperren() {
       if (gesperrt) return;
-      gespeichert = window.pageYOffset || document.documentElement.scrollTop || 0;
-      document.body.style.top = '-' + gespeichert + 'px';
       document.documentElement.classList.add('cmxs-locked');
+      document.addEventListener('touchmove', blockTouch, { passive: false });
       gesperrt = true;
     }
 
     function entsperren() {
       if (!gesperrt) return;
       document.documentElement.classList.remove('cmxs-locked');
-      document.body.style.top = '';
-      window.scrollTo(0, gespeichert);
+      document.removeEventListener('touchmove', blockTouch);
       gesperrt = false;
     }
 
