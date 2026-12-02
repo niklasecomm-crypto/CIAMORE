@@ -52,7 +52,7 @@
   }
   .cmxs--{{ section.id }} .cmxs__snow{position:absolute;inset:0;pointer-events:none;z-index:0}
   .cmxs--{{ section.id }} .cmxs__snow i{position:absolute;top:-8px;border-radius:50%;background:#e6c972;animation:cmxs-fall linear infinite}
-  .cmxs--{{ section.id }} .cmxs__inner{max-width:600px;margin:0 auto;position:relative;z-index:1}
+  .cmxs--{{ section.id }} .cmxs__inner{max-width:600px;margin:0 auto;position:relative;z-index:1;padding:0 4px}
 
   .cmxs--{{ section.id }} .cmxs__eyebrow{
     margin:0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
@@ -81,22 +81,27 @@
   .cmxs--{{ section.id }} .cmxs__form{
     display:grid;grid-template-columns:60% 40%;
     width:260px;height:40px;margin:20px auto 0;
-    border-radius:7px;overflow:hidden;border:1px solid rgba(230,201,114,.35);
+    border-radius:7px;overflow:hidden;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(230,201,114,.3);
   }
   .cmxs--{{ section.id }} .cmxs__input{
-    width:100%;height:100%;padding:0 12px;border:0;
-    background:rgba(255,255,255,.04);color:#efe8d6;
+    -webkit-appearance:none;-moz-appearance:none;appearance:none;
+    width:100%;height:100%;padding:0 12px;margin:0;
+    border:0;border-radius:0;
+    background:transparent;color:#efe8d6;
     font-family:var(--cm-body,sans-serif);font-size:12px;outline:none;
   }
   .cmxs--{{ section.id }} .cmxs__input::placeholder{color:#6b7280}
   .cmxs--{{ section.id }} .cmxs__submit{
-    width:100%;height:100%;padding:0;border:0;
+    -webkit-appearance:none;-moz-appearance:none;appearance:none;
+    width:100%;height:100%;padding:0;margin:0;
+    border:0;border-radius:0;
     background:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
     color:#1a1200;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;
     font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
-    white-space:nowrap;transition:box-shadow .2s;
+    white-space:nowrap;
   }
-  .cmxs--{{ section.id }} .cmxs__submit:hover{box-shadow:0 0 20px -6px rgba(230,201,114,.5)}
 
   .cmxs--{{ section.id }} .cmxs__hint{margin:10px auto 0;font-family:var(--cm-body,sans-serif);font-size:11px;color:#6b7280;max-width:400px}
 
