@@ -5,13 +5,12 @@
 {%- endcomment -%}
 
 <section class="cmgc cmgc--{{ section.id }}">
+  <div class="cmgc__fade"></div>
   <div class="cmgc__inner">
     <h1 class="cmgc__title">{{ section.settings.heading }}</h1>
     <p class="cmgc__sub">{{ section.settings.subtext }}</p>
 
     <div class="cmgc__card">
-      <div class="cmgc__icon">🎁</div>
-
       <form class="cmgc__form" id="cmgc-form-{{ section.id }}">
         <label class="cmgc__label" for="cmgc-code-{{ section.id }}">Dein Gutscheincode</label>
         <div class="cmgc__input-wrap">
@@ -35,10 +34,15 @@
 
 <style>
   .cmgc--{{ section.id }}{
-    padding:48px 16px 60px;
+    position:relative;
+    padding:0 16px 60px;
     background:var(--cm-sand,#f5f2ec);
     color:var(--cm-ink,#1e1e1e);
     text-align:center;
+  }
+  .cmgc--{{ section.id }} .cmgc__fade{
+    height:80px;
+    background:linear-gradient(180deg,#ffffff 0%,var(--cm-sand,#f5f2ec) 100%);
   }
   .cmgc--{{ section.id }} .cmgc__inner{max-width:480px;margin:0 auto}
   .cmgc--{{ section.id }} .cmgc__title{
@@ -51,10 +55,9 @@
     font-size:14px;line-height:1.5;color:var(--cm-muted,#6b655d);margin:10px 0 0;
   }
   .cmgc--{{ section.id }} .cmgc__card{
-    margin:28px auto 0;padding:28px 24px;border-radius:12px;
+    margin:20px auto 0;padding:24px 24px 20px;border-radius:12px;
     background:#fff;border:1px solid var(--cm-line,#ece7df);
   }
-  .cmgc--{{ section.id }} .cmgc__icon{font-size:32px;margin-bottom:16px}
 
   .cmgc--{{ section.id }} .cmgc__form{text-align:left}
   .cmgc--{{ section.id }} .cmgc__label{
@@ -93,7 +96,8 @@
     text-align:center;
   }
   @media(min-width:750px){
-    .cmgc--{{ section.id }}{padding:60px 24px 80px}
+    .cmgc--{{ section.id }}{padding-bottom:80px;padding-left:24px;padding-right:24px}
+    .cmgc--{{ section.id }} .cmgc__fade{height:100px}
     .cmgc--{{ section.id }} .cmgc__title{font-size:32px}
   }
 </style>
