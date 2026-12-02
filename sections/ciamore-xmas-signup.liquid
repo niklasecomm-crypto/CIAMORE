@@ -40,6 +40,7 @@
     {%- if section.settings.hint_text != blank -%}
       <p class="cmxs__hint">{{ section.settings.hint_text }}</p>
     {%- endif -%}
+    <p class="cmxs__legal">Abmeldung jederzeit möglich. <a href="/policies/privacy-policy">Datenschutz</a></p>
   </div>
 </section>
 
@@ -104,6 +105,8 @@
   }
 
   .cmxs--{{ section.id }} .cmxs__hint{margin:10px auto 0;font-family:var(--cm-body,sans-serif);font-size:11px;color:#6b7280;max-width:400px}
+  .cmxs--{{ section.id }} .cmxs__legal{margin:6px auto 0;font-family:var(--cm-body,sans-serif);font-size:10px;color:#555d6b;max-width:400px}
+  .cmxs--{{ section.id }} .cmxs__legal a{color:#777f8e;text-decoration:none}
 
   @media(max-width:749px){
     .cmxs--{{ section.id }} .cmxs__cd-num{font-size:22px}
@@ -119,7 +122,7 @@
   /* Fallende Goldpartikel */
   var snow = document.querySelector('.cmxs--{{ section.id }} .cmxs__snow');
   if (snow) {
-    for (var i = 0; i < 25; i++) {
+    for (var i = 0; i < 12; i++) {
       var p = document.createElement('i');
       var sz = 2 + Math.random() * 3.5;
       p.style.cssText = 'left:' + (Math.random()*100) + '%;width:' + sz + 'px;height:' + sz + 'px;animation-duration:' + (5+Math.random()*8) + 's;animation-delay:' + (Math.random()*10) + 's;opacity:' + (0.12+Math.random()*0.3);
