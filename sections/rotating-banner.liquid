@@ -176,24 +176,24 @@
   .rb--{{ section.id }} .rb__dots {
     position: absolute;
     left: 50%;
-    bottom: 14px;
+    bottom: 18px;
     transform: translateX(-50%);
     display: flex;
-    gap: 7px;
+    align-items: center;
+    gap: 10px;
     z-index: 3;
   }
   .rb--{{ section.id }} .rb__dot {
-    width: 6px;
-    height: 6px;
+    width: 28px;
+    height: 3.5px;
     padding: 0;
     border: 0;
-    border-radius: 50%;
-    background: rgba(255,255,255,.55);
-    box-shadow: 0 0 2px rgba(0,0,0,.35);
+    border-radius: 2px;
+    background: rgba(255,255,255,.28);
     cursor: pointer;
-    transition: background .2s, transform .2s;
+    transition: width .3s ease, background .3s ease;
   }
-  .rb--{{ section.id }} .rb__dot.is-active { background: #fff; transform: scale(1.25); }
+  .rb--{{ section.id }} .rb__dot.is-active { width: 44px; background: #fff; }
   @media (prefers-reduced-motion: reduce) {
     .rb--{{ section.id }} .rb__slide,
     .rb--{{ section.id }} .rb__slide.is-active { transition: none; }
