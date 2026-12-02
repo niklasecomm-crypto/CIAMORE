@@ -1,2 +1,1 @@
-trigger retry
-Letzter Push: 2026-12-02 Xmas-Signup retry nach Deploy
+trigger 1796214917
