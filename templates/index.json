@@ -60,11 +60,11 @@
           "type": "slide",
           "name": "Xmas Banner",
           "settings": {
-            "image": "shopify://shop_images/XMAS_Banner_Final_ce6f0aa4-31ca-4ea9-a2d2-2d7150a51f84.png",
-            "image_mobile": "shopify://shop_images/XMAS_Banner_Final_ce6f0aa4-31ca-4ea9-a2d2-2d7150a51f84.png",
+            "image": "shopify://shop_images/XMAS_Banner_Final_02cb7c1d-8ba3-49ba-af92-526fee729bd0.png",
+            "image_mobile": "shopify://shop_images/XMAS_Banner_Final_02cb7c1d-8ba3-49ba-af92-526fee729bd0.png",
             "link": "",
             "alt": "CIAMORE Weihnachtsaktion",
-            "show_particles": true
+            "show_particles": false
           }
         },
         "gutschein_slide": {
