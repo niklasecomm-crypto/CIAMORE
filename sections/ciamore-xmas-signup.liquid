@@ -165,25 +165,6 @@
     tick(); setInterval(tick, 1000);
   }
 
-  /* iOS: Scroll-Position beim Fokus halten (kein Sprung).
-     Einfachster zuverlässiger Ansatz: Position merken, nach
-     Focus zurücksetzen. Kein transform, kein opacity — das
-     bricht das Input auf iOS. */
-  var emailInput = document.querySelector('.cmxs--{{ section.id }} .cmxs__input');
-  if (emailInput) {
-    var scrollVorFocus = 0;
-    emailInput.addEventListener('touchstart', function() {
-      scrollVorFocus = window.pageYOffset || 0;
-    }, { passive: true });
-    emailInput.addEventListener('focus', function() {
-      /* iOS scrollt zwischen touchstart und focus — sofort zurück */
-      window.scrollTo(0, scrollVorFocus);
-      setTimeout(function() { window.scrollTo(0, scrollVorFocus); }, 50);
-      setTimeout(function() { window.scrollTo(0, scrollVorFocus); }, 150);
-      setTimeout(function() { window.scrollTo(0, scrollVorFocus); }, 350);
-    });
-  }
-
   /* Klaviyo Subscribe */
   var form = document.querySelector('.cmxs--{{ section.id }} .cmxs__form');
   if (form) {
