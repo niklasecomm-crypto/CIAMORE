@@ -1,2 +1,2 @@
 trigger
-Letzter Push: 2026-12-02 neues Xmas-Bild + Ratio-Höhe
+Letzter Push: 2026-12-02 fix Bildname XMAS_Banner_Final
