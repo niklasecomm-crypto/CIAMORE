@@ -42,4 +42,3 @@ jobs:
             --ignore "templates/metaobject/*.json" \
             --ignore "sections/*.json" \
             --ignore "config/settings_data.json"
-small change to force deploy
