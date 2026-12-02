@@ -49,9 +49,9 @@
     {%- if eyebrow != blank -%}
       <p class="cm-gsfan__eyebrow">{{ eyebrow }}</p>
     {%- endif -%}
-    <h2 class="cm-gsfan__title">
+    <h2 class="cm-gsfan__title cm-gsfan__foil">
       {{ heading }}
-      {%- if heading_gold != blank %} <span class="cm-gsfan__foil">{{ heading_gold }}</span>{% endif -%}
+      {%- if heading_gold != blank %} {{ heading_gold }}{%- endif -%}
     </h2>
     </div>
 
