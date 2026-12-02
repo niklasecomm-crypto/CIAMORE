@@ -220,11 +220,8 @@
           if (gefixt) return;
           gefixt = true;
           window.visualViewport.removeEventListener('resize', aufTastatur);
-          /* Sektion soll oben am Viewport starten, mit etwas Luft
-             damit die Eyebrow (X-MAS SALE · JETZT ANMELDEN) sichtbar ist */
-          var r = sektion.getBoundingClientRect();
-          var scrollY = window.pageYOffset || 0;
-          window.scrollTo(0, Math.max(0, scrollY + r.top - 20));
+          /* Sektion soll oben am Viewport starten */
+          sektion.scrollIntoView({ block: 'start', behavior: 'instant' });
         }
         window.visualViewport.addEventListener('resize', aufTastatur);
         /* Fallback falls resize nicht feuert */
@@ -234,9 +231,7 @@
             window.visualViewport.removeEventListener('resize', aufTastatur);
             var r = sektion.getBoundingClientRect();
             if (r.top < -10) {
-              var r2 = sektion.getBoundingClientRect();
-              var sy = window.pageYOffset || 0;
-              window.scrollTo(0, Math.max(0, sy + r2.top - 20));
+              sektion.scrollIntoView({ block: 'start', behavior: 'instant' });
             }
           }
         }, 500);
