@@ -98,7 +98,7 @@
   .cm-gsfan--{{ uid }}{
     --gsf-foil:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
     flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
-    padding:40px 16px;text-align:center;position:relative;overflow:hidden;
+    padding:20px 16px;text-align:center;position:relative;overflow:hidden;
   }
   .cm-gsfan--{{ uid }}.cm-gsfan--dark{
     background:radial-gradient(120% 120% at 50% 0%,#101b31 0%,#0b1220 50%,#070b13 100%);color:#efe8d6;
@@ -115,14 +115,14 @@
   .cm-gsfan--{{ uid }}.cm-gsfan--dark .cm-gsfan__eyebrow{color:#e6c972}
   .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__eyebrow{color:#a9802c}
   .cm-gsfan--{{ uid }} .cm-gsfan__title{
-    margin:12px 0 0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;
+    margin:6px 0 0;font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;
     line-height:1.08;letter-spacing:-0.01em;font-size:{{ size_mobile }}px;
   }
   .cm-gsfan--{{ uid }} .cm-gsfan__foil{
     background:var(--gsf-foil);-webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .cm-gsfan--{{ uid }} .cm-gsfan__fan{
-    position:relative;width:100%;max-width:600px;height:210px;margin:0 auto;
+    position:relative;width:100%;max-width:600px;height:175px;margin:0 auto;
   }
   .cm-gsfan--{{ uid }} .cm-gsfan__card{
     position:absolute;top:50%;width:52%;border-radius:14px;overflow:hidden;display:block;
@@ -145,8 +145,8 @@
   }
   .cm-gsfan--{{ uid }}.cm-gsfan--dark .cm-gsfan__sub{color:#c3cad9}
   .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__sub{color:#5a6475}
-  .cm-gsfan--{{ uid }} .cm-gsfan__amts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px auto 0}
-  .cm-gsfan--{{ uid }} .cm-gsfan__amt{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:96px;padding:12px 18px;border-radius:12px;text-decoration:none;border:1px solid rgba(230,201,114,.5);transition:border-color .2s ease,background .2s ease}
+  .cm-gsfan--{{ uid }} .cm-gsfan__amts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px auto 0}
+  .cm-gsfan--{{ uid }} .cm-gsfan__amt{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:88px;padding:10px 14px;border-radius:10px;text-decoration:none;border:1px solid rgba(230,201,114,.5);transition:border-color .2s ease,background .2s ease}
   .cm-gsfan--{{ uid }}.cm-gsfan--dark .cm-gsfan__amt{background:rgba(255,255,255,.03)}
   .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__amt{background:rgba(169,128,44,.06);border-color:rgba(169,128,44,.45)}
   .cm-gsfan--{{ uid }} .cm-gsfan__amt:hover{border-color:#e6c972;background:rgba(230,201,114,.12)}
@@ -159,9 +159,9 @@
   .cm-gsfan--{{ uid }}.cm-gsfan--light .cm-gsfan__between{color:#6b7280}
   .cm-gsfan--{{ uid }} .cm-gsfan__bottom .cm-gsfan__between{margin-bottom:16px}
   .cm-gsfan--{{ uid }} .cm-gsfan__btn{
-    display:inline-flex;align-items:center;gap:12px;margin-top:22px;border-radius:999px;
-    font-family:var(--cm-display,'Jost',sans-serif);font-weight:500;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
-    padding:15px 30px;text-decoration:none;background:transparent;color:#e6c972;min-height:44px;
+    display:inline-flex;align-items:center;gap:12px;margin-top:12px;border-radius:999px;
+    font-family:var(--cm-display,'Jost',sans-serif);font-weight:500;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    padding:12px 26px;text-decoration:none;background:transparent;color:#e6c972;min-height:44px;
     border:1px solid rgba(230,201,114,.55);
     transition:gap .25s ease,border-color .25s ease,box-shadow .25s ease;
   }
@@ -171,11 +171,14 @@
 
   @media (min-width:750px){
     .cm-gsfan--{{ uid }}{padding:48px var(--outer,24px)}
-    .cm-gsfan--{{ uid }} .cm-gsfan__title{font-size:{{ size }}px}
+    .cm-gsfan--{{ uid }} .cm-gsfan__title{font-size:{{ size }}px;margin-top:12px}
     .cm-gsfan--{{ uid }} .cm-gsfan__fan{height:330px;max-width:600px}
     .cm-gsfan--{{ uid }} .cm-gsfan__card{width:43%}
     .cm-gsfan--{{ uid }} .cm-gsfan__card.c1{left:1%}
     .cm-gsfan--{{ uid }} .cm-gsfan__card.c2{left:28.5%}
     .cm-gsfan--{{ uid }} .cm-gsfan__card.c3{left:56%}
+    .cm-gsfan--{{ uid }} .cm-gsfan__amts{margin-top:18px}
+    .cm-gsfan--{{ uid }} .cm-gsfan__amt{min-width:96px;padding:12px 18px;border-radius:12px}
+    .cm-gsfan--{{ uid }} .cm-gsfan__btn{margin-top:22px;padding:15px 30px;font-size:12.5px}
   }
 </style>
