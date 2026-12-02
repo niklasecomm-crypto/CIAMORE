@@ -1,16 +1,17 @@
 {%- comment -%}
-  CIAMORE | X-Mas Sale Anmeldeformular (Neubau v7)
-  Countdown, Goldpartikel, Klaviyo. iOS-sicher: Body-Scroll
-  wird beim Input-Fokus gesperrt, kein Zucken auf keinem Gerät.
+  CIAMORE | X-Mas Sale Anmeldeformular (v8)
+  Hintergrundbild aus Shopify-Dateien, Text + Countdown + Formular drüber.
+  Goldpartikel-Animation, Klaviyo, iOS-Scroll-Fix.
 {%- endcomment -%}
 
 {%- liquid
   assign start_date = section.settings.start_date | default: '2026-12-10T10:00:00'
   assign klaviyo_list = section.settings.klaviyo_list_id
   assign company_id = 'R99EUf'
+  assign bg_image = 'Ciamore_Banner_ALLE_18_2da1b0c4-5cdf-45ff-99d5-b5d018a2296a' | file_url
 -%}
 
-<section class="cmxs cmxs--{{ section.id }}" id="cmxs-{{ section.id }}">
+<section class="cmxs cmxs--{{ section.id }}" id="cmxs-{{ section.id }}" style="background-image:url('{{ bg_image }}')">
   <div class="cmxs__snow" aria-hidden="true"></div>
   <div class="cmxs__inner">
     {%- if section.settings.eyebrow != blank -%}
@@ -19,10 +20,10 @@
 
     <h2 class="cmxs__title cmxs__foil">{{ section.settings.heading }}</h2>
 
-    <div class="cmxs__product-slot">
-      <img class="cmxs__piece-img" src="{{ 'Miroa_Zirconia_Armreif_X-Mas_banner.jpg' | file_url }}" alt="Miroa Zirconia Armreif" loading="eager" width="400" height="400">
-      <p class="cmxs__piece-badge">Dein Gratis-Piece</p>
-    </div>
+    {%- comment -%} Platz für den Armreif im Hintergrundbild {%- endcomment -%}
+    <div class="cmxs__spacer"></div>
+
+    <p class="cmxs__piece-badge">Dein Gratis-Piece</p>
 
     {%- if section.settings.subtext != blank -%}
       <p class="cmxs__sub">{{ section.settings.subtext }}</p>
@@ -70,9 +71,12 @@
     40%,80%{transform:translateX(4px)}
   }
 
-  /* ---- Sektion ---- */
+  /* ---- Sektion mit Hintergrundbild ---- */
   .cmxs--{{ section.id }}{
-    background:radial-gradient(120% 100% at 50% 0%,#101b31 0%,#0b1220 55%,#070b13 100%);
+    background-color:#070b13;
+    background-size:cover;
+    background-position:center top;
+    background-repeat:no-repeat;
     color:#efe8d6;
     padding:{{ section.settings.pt_mobile }}px 16px {{ section.settings.pb_mobile }}px;
     text-align:center;
@@ -80,7 +84,7 @@
     overflow:hidden;
   }
 
-  /* ---- Schnee ---- */
+  /* ---- Schnee (hinterste Ebene) ---- */
   .cmxs--{{ section.id }} .cmxs__snow{position:absolute;inset:0;pointer-events:none;z-index:0}
   .cmxs--{{ section.id }} .cmxs__snow i{position:absolute;top:-8px;border-radius:50%;background:#e6c972;animation:cmxs-fall linear infinite}
   .cmxs--{{ section.id }} .cmxs__snow i.cmxs--glow{background:radial-gradient(circle,#f9efc2 0%,#e6c972 60%,transparent 100%);animation:cmxs-fall linear infinite,cmxs-glow ease-in-out infinite}
@@ -106,27 +110,27 @@
     background:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .cmxs--{{ section.id }} .cmxs__sub{
-    margin:5px auto 0;max-width:44ch;font-family:var(--cm-body,sans-serif);
-    font-size:12px;line-height:1.4;color:#9aa6ba;
+
+  /* ---- Platz für Armreif im Hintergrundbild ---- */
+  .cmxs--{{ section.id }} .cmxs__spacer{
+    height:180px;
   }
 
-  /* ---- Countdown ---- */
-  .cmxs--{{ section.id }} .cmxs__product-slot{
-    margin:20px auto 0;max-width:180px;
-  }
-  .cmxs--{{ section.id }} .cmxs__piece-img{
-    width:100%;height:auto;
-    filter:drop-shadow(0 4px 20px rgba(230,201,114,.35));
-  }
+  /* ---- Gratis-Piece Badge ---- */
   .cmxs--{{ section.id }} .cmxs__piece-badge{
     margin:10px 0 0;
     font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;
     font-size:11px;letter-spacing:.2em;text-transform:uppercase;
     background:linear-gradient(104deg,#f9efc2 0%,#e4c877 24%,#b8882f 48%,#f3e4a4 72%,#cfa64a 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    text-shadow:0 0 16px rgba(230,201,114,.4);
   }
+
+  .cmxs--{{ section.id }} .cmxs__sub{
+    margin:5px auto 0;max-width:44ch;font-family:var(--cm-body,sans-serif);
+    font-size:12px;line-height:1.4;color:#9aa6ba;
+  }
+
+  /* ---- Countdown ---- */
   .cmxs--{{ section.id }} .cmxs__countdown{display:flex;justify-content:center;gap:14px;margin:12px 0 0}
   .cmxs--{{ section.id }} .cmxs__cd-box{text-align:center;min-width:36px}
   .cmxs--{{ section.id }} .cmxs__cd-num{
@@ -178,8 +182,8 @@
   @media(min-width:750px){
     .cmxs--{{ section.id }}{padding:{{ section.settings.pt }}px var(--outer,24px) {{ section.settings.pb }}px}
     .cmxs--{{ section.id }} .cmxs__title{font-size:{{ section.settings.size }}px}
+    .cmxs--{{ section.id }} .cmxs__spacer{height:220px}
   }
-
 </style>
 
 <script>
@@ -221,18 +225,9 @@
     tick(); setInterval(tick, 1000);
   }
 
-  /* ---- iOS Scroll-Lock ----
-     Beim Focus auf das E-Mail-Feld: Body einfrieren.
-     Die Sektion bleibt exakt da, wo sie ist. iOS kann nicht
-     scrollen, weil der Body fixed ist. Beim Blur alles zurück.
-
-     Auf Desktop passiert effektiv nichts Sichtbares, weil es
-     keine virtuelle Tastatur gibt die den Viewport verschiebt. */
+  /* ---- iOS Overshoot-Korrektur ---- */
   var inp = sektion.querySelector('.cmxs__input');
   if (inp) {
-    /* iOS scrollt beim Tastatur-Öffnen oft zu weit. Sobald die
-       Tastatur da ist (visualViewport wird kleiner), snappen wir
-       die Sektion an den oberen Rand — instant, kein smooth. */
     inp.addEventListener('focus', function() {
       if (window.visualViewport) {
         var gefixt = false;
@@ -240,11 +235,9 @@
           if (gefixt) return;
           gefixt = true;
           window.visualViewport.removeEventListener('resize', aufTastatur);
-          /* Sektion soll oben am Viewport starten */
           sektion.scrollIntoView({ block: 'start', behavior: 'instant' });
         }
         window.visualViewport.addEventListener('resize', aufTastatur);
-        /* Fallback falls resize nicht feuert */
         setTimeout(function() {
           if (!gefixt) {
             gefixt = true;
