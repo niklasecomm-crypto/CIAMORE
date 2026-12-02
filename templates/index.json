@@ -60,8 +60,8 @@
           "type": "slide",
           "name": "Xmas Banner",
           "settings": {
-            "image": "shopify://shop_images/XMAS_Banner_Final_02cb7c1d-8ba3-49ba-af92-526fee729bd0.png",
-            "image_mobile": "shopify://shop_images/XMAS_Banner_Final_02cb7c1d-8ba3-49ba-af92-526fee729bd0.png",
+            "image": "shopify://shop_images/XMAS_Banner_Final_2.png",
+            "image_mobile": "shopify://shop_images/XMAS_Banner_Final_2.png",
             "link": "",
             "alt": "CIAMORE Weihnachtsaktion",
             "show_particles": false
