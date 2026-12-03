@@ -28,16 +28,17 @@
   }
   /* Glow-Kachel und Glow-Banner auf der Bundle-Seite: Hintergruende sind
      Niklas' eigene Canva-Grafiken aus Shopify > Inhalt > Dateien
-     (glow-kachel.jpg.jpg, 1200x600 und glow-bundle-banner.jpg.jpg,
-     2400x760). Pur, ohne Schleier. Zum Tauschen einfach eine Datei mit
-     demselben Namen hochladen oder hier den Namen aendern. */
+     (glow-kachel, 1200x600 und glow-bundle-banner, 2400x760). Pur, ohne
+     Schleier. Shopify haengt beim Hochladen eine Kennung an den Namen,
+     deshalb stehen unten die echten Dateinamen. Neues Bild = neuen
+     Dateinamen hier eintragen. */
   section.cm-bp a.cm-bp__card[data-cm-glow-karte] {
-    background: #0b0b0f url('{{ 'glow-kachel.jpg.jpg' | file_url }}') center / cover no-repeat !important;
+    background: #0b0b0f url('{{ 'glow-kachel.jpg_0cea0f13-9d3b-4ab0-a9fc-acb9ec9d78d7.jpg' | file_url }}') center / cover no-repeat !important;
     border-color: rgba(233,207,138,.6) !important;
     color: #fff !important;
   }
   body.bundle-newyearglow .bogos-bundle-page-header {
-    background-image: url('{{ 'glow-bundle-banner.jpg.jpg' | file_url }}') !important;
+    background-image: url('{{ 'glow-bundle-banner.jpg_c0385e38-8c86-4c12-a908-03180ca1fe95.jpg' | file_url }}') !important;
   }
   section.cm-bp a.cm-bp__card[data-cm-glow-karte]::after { display: none !important; }
   section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__label,
