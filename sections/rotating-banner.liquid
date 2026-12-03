@@ -88,8 +88,24 @@
           {% unless forloop.first %}aria-hidden="true"{% endunless %}
           {{ block.shopify_attributes }}>
 
-          {%- if block.settings.link != blank -%}
-            <a class="rb__link" href="{{ block.settings.link }}" aria-label="{{ alt }}" {% unless forloop.first %}tabindex="-1"{% endunless %}>
+          {%- comment -%}
+            Bild-Slide ohne eigenen Link: im X-Mas-Zeitraum (10.12. 10:00 bis
+            24.12. 23:59, wie BOGOS 36355, Laufband und Menüpunkt) verlinkt er
+            automatisch aufs X-Mas Bundle. Davor und danach bleibt er ohne Link.
+          {%- endcomment -%}
+          {%- liquid
+            assign cm_slide_link = block.settings.link
+            if cm_slide_link == blank and block.settings.xmas_link_off != true
+              assign cm_rb_jetzt = 'now' | date: '%s' | times: 1
+              assign cm_rb_von = '2026-12-10T10:00:00+01:00' | date: '%s' | times: 1
+              assign cm_rb_bis = '2026-12-24T23:59:59+01:00' | date: '%s' | times: 1
+              if cm_rb_jetzt >= cm_rb_von and cm_rb_jetzt <= cm_rb_bis
+                assign cm_slide_link = '/apps/secomapp_freegifts_get_order/bundle/36355'
+              endif
+            endif
+          -%}
+          {%- if cm_slide_link != blank -%}
+            <a class="rb__link" href="{{ cm_slide_link }}" aria-label="{{ alt }}" {% unless forloop.first %}tabindex="-1"{% endunless %}>
           {%- endif -%}
 
           {%- if img != blank -%}
@@ -113,7 +129,7 @@
             <div class="rb__particles" aria-hidden="true"></div>
           {%- endif -%}
 
-          {%- if block.settings.link != blank -%}
+          {%- if cm_slide_link != blank -%}
             </a>
           {%- endif -%}
         </div>
@@ -339,7 +355,8 @@
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Bild Desktop" },
         { "type": "image_picker", "id": "image_mobile", "label": "Bild Handy (optional)", "info": "Leer lassen, dann wird das Desktop Bild genommen" },
-        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Leer lassen: vom 10.12. 10:00 bis 24.12. 23:59 verlinkt der Banner automatisch aufs X-Mas Bundle." },
+        { "type": "checkbox", "id": "xmas_link_off", "label": "Kein automatischer X-Mas-Link", "default": false },
         { "type": "text", "id": "alt", "label": "Bildbeschreibung (Alt Text)" },
         { "type": "checkbox", "id": "show_particles", "label": "Goldpartikel-Animation", "default": false }
       ]
