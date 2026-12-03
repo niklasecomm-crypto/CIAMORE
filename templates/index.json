@@ -16,7 +16,7 @@
           "type": "slide",
           "name": "Xmas Banner",
           "settings": {
-            "image": "shopify://shop_images/meine_seite.png",
+            "image": "shopify://shop_images/banner-xmas-pc.jpg",
             "image_mobile": "shopify://shop_images/meine_seite.png",
             "link": "",
             "xmas_link_off": false,
@@ -51,6 +51,8 @@
           "type": "slide",
           "name": "New Year Glow Banner",
           "settings": {
+            "image": "shopify://shop_images/banner-newyear-pc.jpg",
+            "image_mobile": "shopify://shop_images/banner-newyear-handy.jpg",
             "link": "/apps/secomapp_freegifts_get_order/bundle/36180",
             "xmas_link_off": true,
             "show_from": "2026-12-25T00:00:00+01:00",
