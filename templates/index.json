@@ -21,7 +21,8 @@
             "link": "",
             "xmas_link_off": false,
             "alt": "CIAMORE Weihnachtsaktion",
-            "show_particles": false
+            "show_particles": false,
+            "show_until": "2026-12-24T23:59:59+01:00"
           }
         },
         "gutschein_slide": {
@@ -45,10 +46,35 @@
             "size": 40,
             "size_mobile": 28
           }
+        },
+        "slide_glow": {
+          "type": "slide",
+          "name": "New Year Glow Banner",
+          "settings": {
+            "link": "/apps/secomapp_freegifts_get_order/bundle/36180",
+            "xmas_link_off": true,
+            "show_from": "2026-12-25T00:00:00+01:00",
+            "show_until": "2026-12-31T23:59:59+01:00",
+            "alt": "CIAMORE New Year Glow",
+            "show_particles": false
+          }
+        },
+        "slide_neujahr": {
+          "type": "slide",
+          "name": "Banner ab 01.01.",
+          "settings": {
+            "link": "",
+            "xmas_link_off": true,
+            "show_from": "2027-01-01T00:00:00+01:00",
+            "alt": "CIAMORE",
+            "show_particles": false
+          }
         }
       },
       "block_order": [
         "slide_9GrUGg",
+        "slide_glow",
+        "slide_neujahr",
         "gutschein_slide"
       ],
       "name": "Rotierendes Banner",
