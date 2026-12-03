@@ -21,7 +21,7 @@
   assign found_mobile = false
 
   comment
-    Zeitsteuerung pro Bild-Slide: "Zeigen ab" / "Zeigen bis" (ISO-Datum mit
+    Zeitsteuerung pro Slide (Bild und Gutschein): "Zeigen ab" / "Zeigen bis" (ISO-Datum mit
     Zeitzone). Ausserhalb des Fensters steht der Slide gar nicht in der Seite.
     Bild-Slides ohne Bild werden im Shop ebenfalls uebersprungen, so kann ein
     Slide schon vorbereitet sein, bevor die Grafik hochgeladen ist. Im
@@ -32,15 +32,12 @@
   assign rb_count = 0
   for block in blocks
     assign rb_weg = false
-    assign rb_pruefen = false
-    if block.type == 'slide'
-      assign rb_pruefen = true
-    endif
+    assign rb_pruefen = true
     if request.design_mode
       assign rb_pruefen = false
     endif
     if rb_pruefen
-      if block.settings.image == blank
+      if block.type == 'slide' and block.settings.image == blank
         assign rb_weg = true
       endif
       if block.settings.show_from != blank
@@ -85,6 +82,8 @@
   endif
 -%}
 
+{%- comment -%} Kein sichtbarer Slide (z. B. Platz ohne Bild): Banner ganz weglassen statt leere Flaeche. {%- endcomment -%}
+{%- if rb_count > 0 -%}
 <rotating-banner
   class="rb rb--{{ section.id }}{% if vh_mode %} rb--vh{% endif %}"
   data-interval="{{ interval }}"
@@ -199,6 +198,7 @@
     </div>
   {%- endif -%}
 </rotating-banner>
+{%- endif -%}
 
 <style>
   .rb--{{ section.id }} {
@@ -419,6 +419,8 @@
       "name": "Gutschein-Angebot",
       "limit": 1,
       "settings": [
+        { "type": "text", "id": "show_from", "label": "Zeigen ab (optional)", "info": "Format: 2026-12-25T00:00:00+01:00. Leer = sofort." },
+        { "type": "text", "id": "show_until", "label": "Zeigen bis (optional)", "info": "Format: 2026-12-31T23:59:59+01:00. Leer = ohne Ende." },
         { "type": "text", "id": "eyebrow", "label": "Kleine Überzeile", "default": "Du weißt nicht, was?" },
         { "type": "text", "id": "heading", "label": "Überschrift", "default": "Schenk, was immer" },
         { "type": "text", "id": "heading_gold", "label": "Überschrift (Goldwort, optional)", "default": "passt" },
