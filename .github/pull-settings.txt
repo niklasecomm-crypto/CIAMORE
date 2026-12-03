@@ -1,1 +1,6 @@
-trigger 1796291655
+Diese Datei ist nur ein Auslöser.
+Wird sie geändert und gepusht, holt der Workflow
+"Einstellungen aus dem Shop ins Repo holen" den aktuellen
+Customizer-Stand aus dem Live-Theme ins Repo.
+
+Letzter Abgleich: 2026-12-03 (Banner-Zeitfenster X-Mas / New Year Glow)
