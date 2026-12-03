@@ -17,7 +17,7 @@
   </div>
 {%- endif -%}
 
-<section class="cmxs cmxs--{{ section.id }}" id="cmxs-{{ section.id }}" style="background-image:url('{{ bg_image }}')">
+<section class="cmxs cmxs--{{ section.id }}" id="cmxs-{{ section.id }}" style="--cmxs-bg:url('{{ bg_image }}')">
   <div class="cmxs__snow" aria-hidden="true"></div>
   <div class="cmxs__inner">
     <h2 class="cmxs__title cmxs__foil">{{ section.settings.heading }}</h2>
@@ -81,6 +81,7 @@
   /* ---- Sektion mit Hintergrundbild ---- */
   .cmxs--{{ section.id }}{
     background-color:#070b13;
+    background-image:var(--cmxs-bg);
     background-size:cover;
     background-position:center top -28px;
     background-repeat:no-repeat;
@@ -207,6 +208,31 @@
     .cmxs--{{ section.id }}{padding:{{ section.settings.pt }}px var(--outer,24px) {{ section.settings.pb }}px}
     .cmxs--{{ section.id }} .cmxs__title{font-size:{{ section.settings.size | plus: 3 }}px}
     .cmxs--{{ section.id }} .cmxs__spacer{height:220px}
+
+    /* Desktop: Das Bild ist ein Hochformat fuers Handy. Mit "cover" wuerde es
+       auf die volle Breite gezogen, der Armreif wird riesig und rutscht unter
+       das Formular. Deshalb liegt das Bild hier in fester Groesse (760px hoch,
+       Armreif dann ca. 190px) als eigene Ebene und ist so verschoben, dass der
+       Armreif genau im Platzhalter zwischen Ueberschrift und "Dein
+       Gratis-Piece" sitzt. Die Sektion selbst traegt denselben Farbverlauf
+       wie das Bild (#101b31 nach #070b13), und die Bildraender laufen weich
+       aus, damit nirgends eine Kante zu sehen ist. */
+    .cmxs--{{ section.id }}{
+      --cmxs-y:calc({{ section.settings.pt }}px + {{ section.settings.size | plus: 3 }}px * 1.1 + 15px - 173px);
+      background-image:linear-gradient(180deg,#101b31 0%,#070b13 100%);
+      background-size:100% 760px;
+      background-position:center top var(--cmxs-y);
+      background-repeat:no-repeat;
+    }
+    .cmxs--{{ section.id }}::before{
+      content:"";position:absolute;z-index:0;pointer-events:none;
+      top:var(--cmxs-y);left:50%;width:640px;height:760px;transform:translateX(-50%);
+      background:var(--cmxs-bg) center top / 640px 760px no-repeat;
+      -webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 32%,#000 68%,transparent 94%),linear-gradient(180deg,transparent 8%,#000 20%,#000 52%,transparent 66%);
+      -webkit-mask-composite:source-in;
+      mask-image:linear-gradient(90deg,transparent 6%,#000 32%,#000 68%,transparent 94%),linear-gradient(180deg,transparent 8%,#000 20%,#000 52%,transparent 66%);
+      mask-composite:intersect;
+    }
   }
 </style>
 
