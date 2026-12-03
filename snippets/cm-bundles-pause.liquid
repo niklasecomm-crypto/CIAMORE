@@ -26,6 +26,27 @@
   @media (min-width: 750px) {
     section.cm-bp .cm-bp__list[data-cm-glow="1"] { grid-template-columns: repeat(var(--cm-glow-n, 4), minmax(0, 1fr)) !important; }
   }
+  /* Glow-Kachel: derselbe Glitzer-Grund wie das Banner auf der Bundle-Seite
+     (assets/ciamore-newyearglow-bg.jpg). Ein dunkler Schleier liegt drueber,
+     damit Preis und Text lesbar bleiben. Datei tauschen = ueberall neu. */
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] {
+    background:
+      linear-gradient(180deg, rgba(8,8,12,.38) 0%, rgba(8,8,12,.62) 100%),
+      #0b0b0f url('{{ 'ciamore-newyearglow-bg.jpg' | asset_url }}') center / cover no-repeat !important;
+    border-color: rgba(233,207,138,.6) !important;
+    color: #fff !important;
+  }
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte]::after { display: none !important; }
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__label,
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__price { text-shadow: 0 1px 10px rgba(0,0,0,.9); }
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__per { color: #f0d79a !important; text-shadow: 0 1px 8px rgba(0,0,0,.95); }
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__badge {
+    background: rgba(10,10,14,.55) !important; color: #e9cf8a !important; border: 1px solid rgba(233,207,138,.6) !important;
+  }
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__slot {
+    background: rgba(10,10,14,.55) !important; border: 1px solid rgba(233,207,138,.45) !important;
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  }
 </style>
 
 {%- assign cm_ist_bundleseite = false -%}
