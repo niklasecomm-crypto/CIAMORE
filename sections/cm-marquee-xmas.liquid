@@ -10,6 +10,10 @@
   beim Bearbeiten nicht versteckt. Der Zeitraum deckt sich mit dem
   BOGOS-Angebot 36355 und den anderen X-Mas-Bausteinen.
 
+  Zweite Phase direkt im Anschluss: Silvester-Sale "New Year Glow"
+  (BOGOS 36180) vom 25.12. 00:00 bis 31.12. 23:59. Dieselbe Leiste,
+  nur mit schwarzem Grund, eigenem Text und eigenem Countdown-Ende.
+
   Animationslogik: ein Segment wird gemessen,
   so oft geklont, dass es den Bildschirm fuellt, und dann per
   element.animate um genau eine Segmentbreite verschoben. Beim Sprung
@@ -21,9 +25,17 @@
   assign cm_von   = '2026-12-10T10:00:00+01:00' | date: '%s' | times: 1
   assign cm_bis   = '2026-12-24T23:59:59+01:00' | date: '%s' | times: 1
 
+  assign cm_glow_von = '2026-12-25T00:00:00+01:00' | date: '%s' | times: 1
+  assign cm_glow_bis = '2026-12-31T23:59:59+01:00' | date: '%s' | times: 1
+
   assign cm_zeigen = false
+  assign cm_phase = 'xmas'
   if cm_jetzt >= cm_von and cm_jetzt <= cm_bis
     assign cm_zeigen = true
+  endif
+  if cm_jetzt >= cm_glow_von and cm_jetzt <= cm_glow_bis
+    assign cm_zeigen = true
+    assign cm_phase = 'glow'
   endif
   if request.design_mode
     assign cm_zeigen = true
@@ -31,7 +43,7 @@
 -%}
 
 {%- if cm_zeigen -%}
-<div id="cmx-bar" aria-label="Weihnachtsaktion">
+<div id="cmx-bar" class="cmx-{{ cm_phase }}" aria-label="{% if cm_phase == 'glow' %}Silvester-Sale{% else %}Weihnachtsaktion{% endif %}">
   <div class="cmx-track"></div>
 </div>
 
@@ -41,6 +53,7 @@
     background:linear-gradient(180deg,#1c2639 0%,#0b1120 100%);
     box-shadow:inset 0 -1px 0 #b58d2e;
   }
+  #cmx-bar.cmx-glow{ background:linear-gradient(180deg,#1b1b1b 0%,#050505 100%); }
   #cmx-bar .cmx-track{ display:flex; width:max-content; white-space:nowrap; will-change:transform; }
   #cmx-bar .cmx-seg{
     display:inline-block; white-space:nowrap; color:#fff;
@@ -62,7 +75,8 @@
 
 <script>
 (function(){
-  var ENDE  = '2026-12-24T23:59:59+01:00';
+  var GLOW  = {% if cm_phase == 'glow' %}true{% else %}false{% endif %};
+  var ENDE  = GLOW ? '2026-12-31T23:59:59+01:00' : '2026-12-24T23:59:59+01:00';
   var TEMPO = 92; /* Pixel pro Sekunde */
 
   var bar = document.getElementById('cmx-bar');
@@ -88,8 +102,8 @@
 
   function segHtml(){
     return '<span class="cmx-seg">'+
-      '<span class="cmx-gold">✦ Weihnachtsaktion</span>'+
-      '<span class="cmx-sep">•</span>Dein Set ab 55 €'+
+      '<span class="cmx-gold">✦ '+(GLOW ? 'New Year Glow' : 'Weihnachtsaktion')+'</span>'+
+      '<span class="cmx-sep">•</span>'+(GLOW ? '3 Glitzer-Pieces für 39 €' : 'Dein Set ab 55 €')+
       '<span class="cmx-sep">•</span>Endet in <span class="cmx-cd">'+cdHtml()+'</span>'+
       '<span class="cmx-sep">•</span>Kostenloser Versand ab 39€'+
       '<span class="cmx-sep">•</span>100% Wasserfest'+
@@ -176,7 +190,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Durchlaufende Weihnachts-Leiste mit Countdown. Erscheint automatisch nur vom 10.12. bis 24.12. Zum Verschieben des Zeitraums die Datumswerte in sections/cm-marquee-xmas.liquid aendern."
+      "content": "Durchlaufende Aktions-Leiste mit Countdown. Erscheint automatisch vom 10.12. 10:00 bis 24.12. 23:59 (X-Mas) und vom 25.12. 00:00 bis 31.12. 23:59 (New Year Glow). Zum Verschieben des Zeitraums die Datumswerte in sections/cm-marquee-xmas.liquid aendern."
     }
   ],
   "presets": [

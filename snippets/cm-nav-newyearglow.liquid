@@ -3,12 +3,13 @@
    Desktop-Leiste, Header-Menü und Handymenü, direkt nach "Bestseller".
    Prinzip: vorhandenen Bestseller-Eintrag klonen.
 
-   ZEITFENSTER: Nur zwischen NYG_START und NYG_END sichtbar.
+   ZEITFENSTER: Nur zwischen NYG_START und NYG_END sichtbar, also direkt
+   im Anschluss an die Weihnachtsaktion (endet 24.12. 23:59).
    NYG_ENABLED = false schaltet alles komplett ab. */
 (function () {
-  var NYG_ENABLED = false;
-  var NYG_START = '';
-  var NYG_END   = '';
+  var NYG_ENABLED = true;
+  var NYG_START = '2026-12-25T00:00:00+01:00';
+  var NYG_END   = '2026-12-31T23:59:59+01:00';
   if (!NYG_ENABLED) return;
   var now = Date.now();
   if (NYG_START && now < new Date(NYG_START).getTime()) return;

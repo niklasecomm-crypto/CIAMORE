@@ -20,7 +20,54 @@
   assign found_desktop = false
   assign found_mobile = false
 
+  comment
+    Zeitsteuerung pro Bild-Slide: "Zeigen ab" / "Zeigen bis" (ISO-Datum mit
+    Zeitzone). Ausserhalb des Fensters steht der Slide gar nicht in der Seite.
+    Bild-Slides ohne Bild werden im Shop ebenfalls uebersprungen, so kann ein
+    Slide schon vorbereitet sein, bevor die Grafik hochgeladen ist. Im
+    Theme-Editor wird immer alles gezeigt.
+  endcomment
+  assign rb_jetzt = 'now' | date: '%s' | times: 1
+  assign rb_hidden = ','
+  assign rb_count = 0
   for block in blocks
+    assign rb_weg = false
+    assign rb_pruefen = false
+    if block.type == 'slide'
+      assign rb_pruefen = true
+    endif
+    if request.design_mode
+      assign rb_pruefen = false
+    endif
+    if rb_pruefen
+      if block.settings.image == blank
+        assign rb_weg = true
+      endif
+      if block.settings.show_from != blank
+        assign rb_t = block.settings.show_from | date: '%s' | times: 1
+        if rb_t > 1000000000 and rb_jetzt < rb_t
+          assign rb_weg = true
+        endif
+      endif
+      if block.settings.show_until != blank
+        assign rb_t = block.settings.show_until | date: '%s' | times: 1
+        if rb_t > 1000000000 and rb_jetzt > rb_t
+          assign rb_weg = true
+        endif
+      endif
+    endif
+    if rb_weg
+      assign rb_hidden = rb_hidden | append: block.id | append: ','
+    else
+      assign rb_count = rb_count | plus: 1
+    endif
+  endfor
+
+  for block in blocks
+    assign rb_key = ',' | append: block.id | append: ','
+    if rb_hidden contains rb_key
+      continue
+    endif
     if block.type == 'slide'
       if block.settings.image != blank and found_desktop == false
         assign ratio_desktop = block.settings.image.aspect_ratio
@@ -44,11 +91,14 @@
   style="--rb-ratio-desktop: {{ ratio_desktop }}; --rb-ratio-mobile: {{ ratio_mobile }};"
 >
   <div class="rb__track">
+    {%- assign rb_i = 0 -%}
     {%- for block in blocks -%}
+      {%- assign rb_key = ',' | append: block.id | append: ',' -%}
+      {%- if rb_hidden contains rb_key -%}{%- continue -%}{%- endif -%}
       {%- if block.type == 'gutschein' -%}
-        <div class="rb__slide rb__slide--rich{% if forloop.first %} is-active{% endif %}"
-          data-index="{{ forloop.index0 }}"
-          {% unless forloop.first %}aria-hidden="true"{% endunless %}
+        <div class="rb__slide rb__slide--rich{% if rb_i == 0 %} is-active{% endif %}"
+          data-index="{{ rb_i }}"
+          {% unless rb_i == 0 %}aria-hidden="true"{% endunless %}
           {{ block.shopify_attributes }}>
           {%- render 'cm-gutschein-fan',
             uid: block.id,
@@ -75,7 +125,7 @@
           assign img = block.settings.image
           assign img_mobile = block.settings.image_mobile | default: img
           assign alt = block.settings.alt | default: img.alt | escape
-          if forloop.first
+          if rb_i == 0
             assign loading = 'eager'
             assign priority = 'high'
           else
@@ -83,9 +133,9 @@
             assign priority = 'auto'
           endif
         -%}
-        <div class="rb__slide{% if forloop.first %} is-active{% endif %}"
-          data-index="{{ forloop.index0 }}"
-          {% unless forloop.first %}aria-hidden="true"{% endunless %}
+        <div class="rb__slide{% if rb_i == 0 %} is-active{% endif %}"
+          data-index="{{ rb_i }}"
+          {% unless rb_i == 0 %}aria-hidden="true"{% endunless %}
           {{ block.shopify_attributes }}>
 
           {%- comment -%}
@@ -105,7 +155,7 @@
             endif
           -%}
           {%- if cm_slide_link != blank -%}
-            <a class="rb__link" href="{{ cm_slide_link }}" aria-label="{{ alt }}" {% unless forloop.first %}tabindex="-1"{% endunless %}>
+            <a class="rb__link" href="{{ cm_slide_link }}" aria-label="{{ alt }}" {% unless rb_i == 0 %}tabindex="-1"{% endunless %}>
           {%- endif -%}
 
           {%- if img != blank -%}
@@ -134,12 +184,13 @@
           {%- endif -%}
         </div>
       {%- endif -%}
+      {%- assign rb_i = rb_i | plus: 1 -%}
     {%- endfor -%}
   </div>
 
-  {%- if blocks.size > 1 and section.settings.show_dots -%}
+  {%- if rb_count > 1 and section.settings.show_dots -%}
     <div class="rb__dots" role="tablist" aria-label="Banner auswählen">
-      {%- for block in blocks -%}
+      {%- for rb_d in (1..rb_count) -%}
         <button type="button"
           class="rb__dot{% if forloop.first %} is-active{% endif %}"
           data-go="{{ forloop.index0 }}"
@@ -357,6 +408,8 @@
         { "type": "image_picker", "id": "image_mobile", "label": "Bild Handy (optional)", "info": "Leer lassen, dann wird das Desktop Bild genommen" },
         { "type": "url", "id": "link", "label": "Link", "info": "Leer lassen: vom 10.12. 10:00 bis 24.12. 23:59 verlinkt der Banner automatisch aufs X-Mas Bundle." },
         { "type": "checkbox", "id": "xmas_link_off", "label": "Kein automatischer X-Mas-Link", "default": false },
+        { "type": "text", "id": "show_from", "label": "Zeigen ab (optional)", "info": "Format: 2026-12-25T00:00:00+01:00. Leer = sofort." },
+        { "type": "text", "id": "show_until", "label": "Zeigen bis (optional)", "info": "Format: 2026-12-31T23:59:59+01:00. Leer = ohne Ende. Slides ohne Bild werden im Shop nicht angezeigt." },
         { "type": "text", "id": "alt", "label": "Bildbeschreibung (Alt Text)" },
         { "type": "checkbox", "id": "show_particles", "label": "Goldpartikel-Animation", "default": false }
       ]

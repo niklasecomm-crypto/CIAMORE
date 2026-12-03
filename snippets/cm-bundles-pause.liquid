@@ -13,6 +13,21 @@
 {%- assign cm_pause = false -%}
 {%- if cm_jetzt >= cm_von and cm_jetzt <= cm_bis -%}{%- assign cm_pause = true -%}{%- endif -%}
 
+{%- comment -%}
+  Silvester-Sale "New Year Glow" (BOGOS 36180), schliesst direkt an die
+  Weihnachtsaktion an. Hier wird nichts pausiert: die drei Dauer-Bundles
+  sind wieder da, die Glow-Kachel kommt als erste dazu.
+{%- endcomment -%}
+{%- assign cm_glow_von = '2026-12-25T00:00:00+01:00' | date: '%s' | times: 1 -%}
+{%- assign cm_glow_bis = '2026-12-31T23:59:59+01:00' | date: '%s' | times: 1 -%}
+{%- assign cm_glow = false -%}
+{%- if cm_jetzt >= cm_glow_von and cm_jetzt <= cm_glow_bis -%}{%- assign cm_glow = true -%}{%- endif -%}
+<style>
+  @media (min-width: 750px) {
+    section.cm-bp .cm-bp__list[data-cm-glow="1"] { grid-template-columns: repeat(var(--cm-glow-n, 4), minmax(0, 1fr)) !important; }
+  }
+</style>
+
 {%- assign cm_ist_bundleseite = false -%}
 {%- if request.path contains '/bundle/28202'
     or request.path contains '/bundle/28201'
@@ -68,6 +83,11 @@
      Bundle-Seite greift sie nur teilweise, weil die Seite dann ja doch
      ausgeliefert wird. */
   if (window.location.search.indexOf('cm-pause-vorschau=1') !== -1) imFenster = true;
+
+  /* Silvester-Sale. Vorschau mit ?cm-glow-vorschau=1 an der Startseite. */
+  var GLOW_URL = '/apps/secomapp_freegifts_get_order/bundle/36180';
+  var imGlow = {% if cm_glow %}true{% else %}false{% endif %};
+  if (window.location.search.indexOf('cm-glow-vorschau=1') !== -1) { imGlow = true; imFenster = false; }
 
   function istAltesBundle(href) {
     var m = String(href || '').match(/\/bundle\/(\d+)/);
@@ -165,6 +185,61 @@
     alt.style.setProperty('display', 'none', 'important');
   }
 
+  /* ---------- 2b. Glow-Kachel im Silvester-Sale --------------------- */
+  /* Kommt als erste Kachel in die echte Sektion, die drei Dauer-Bundles
+     bleiben daneben stehen. Hervorgehoben ist in der Zeit nur sie. */
+  function glowKachel() {
+    var sek = document.querySelector('section.cm-bp:not([data-cm-xmas-sektion])');
+    if (!sek) return;
+    var liste = sek.querySelector('.cm-bp__list');
+    if (!liste || liste.querySelector('[data-cm-glow-karte]')) return;
+    var vorlage = liste.querySelector('a.cm-bp__card');
+    if (!vorlage) return;
+
+    var k = vorlage.cloneNode(true);
+    k.setAttribute('data-cm-glow-karte', '1');
+    k.removeAttribute('id');
+    k.removeAttribute('data-cm-pause');
+    k.style.removeProperty('display');
+    k.setAttribute('href', GLOW_URL);
+
+    var setze = function (sel, txt) {
+      var e = k.querySelector(sel);
+      if (e) e.textContent = txt;
+    };
+    setze('.cm-bp__label', 'New Year Glow');
+    setze('.cm-bp__price', '39 €');
+    setze('.cm-bp__per',   '3 Glitzer-Pieces · nur 13 € pro Piece');
+    var badge = k.querySelector('.cm-bp__badge');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.className = 'cm-bp__badge';
+      var label = k.querySelector('.cm-bp__label');
+      if (label) label.insertAdjacentElement('afterend', badge);
+    }
+    badge.textContent = '★ Silvester';
+
+    var reihe = k.querySelector('.cm-bp__pieces');
+    if (reihe) {
+      var plus = reihe.querySelector('.cm-bp__piece--plus');
+      if (plus) plus.remove();
+      var slots = reihe.querySelectorAll('.cm-bp__slot');
+      for (var i = 3; i < slots.length; i++) slots[i].remove();
+      for (var j = slots.length; j < 3; j++) {
+        var s = slots[0].cloneNode(true);
+        var sp = s.querySelector('span'); if (sp) sp.textContent = String(j + 1);
+        reihe.appendChild(s);
+      }
+      reihe.style.setProperty('--n', '3');
+    }
+
+    liste.querySelectorAll('a.cm-bp__card.is-featured').forEach(function (c) { c.classList.remove('is-featured'); });
+    k.classList.add('is-featured');
+    liste.insertBefore(k, liste.firstChild);
+    liste.setAttribute('data-cm-glow', '1');
+    liste.style.setProperty('--cm-glow-n', String(liste.querySelectorAll('a.cm-bp__card').length));
+  }
+
   /* ---------- 3. Nachricht statt der Bundle-Seite ------------------- */
   function nachrichtZeigen() {
     /* Nur im Zeitfenster, und das entscheidet Liquid.
@@ -205,6 +280,7 @@
   function lauf() {
     try {
       if (imFenster) { einstiegeWeg(); sektionEinsetzen(); }
+      else if (imGlow) { glowKachel(); }
       nachrichtZeigen();
     } catch (e) {}
   }
