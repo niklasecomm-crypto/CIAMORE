@@ -1,58 +1,14 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "17596791132a7e12b4": {
-      "type": "apps",
-      "disabled": true,
-      "settings": {
-        "include_margins": false
-      }
-    },
-    "section_hero_8c6PqN": {
-      "type": "section-hero",
-      "name": "Image banner",
-      "settings": {
-        "cm_nur_aktion": true,
-        "image_1": "shopify://shop_images/Ciamore_Banner_ALLE_20.png",
-        "link": "",
-        "width": "wrapper--full",
-        "height": "image-height",
-        "flex_align_desktop": "align--middle-center-desktop",
-        "content_width": 50,
-        "mobile_image": "shopify://shop_images/Ciamore_Banner_ALLE_20.png",
-        "mobile_height": "image-height--mobile",
-        "flex_align_mobile": "align--middle-center-mobile",
-        "color_scheme": "",
-        "show_text_background": false,
-        "overlay_opacity": 0,
-        "show_overlay_text": false,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "show_placeholder": true
-      },
-      "disabled": true
-    },
-    "hero": {
-      "type": "section-hero",
-      "settings": {
-        "cm_nur_aktion": false,
-        "image_1": "shopify://shop_images/Ciamore_Banner_ALLE_18.png",
-        "link": "/apps/secomapp_freegifts_get_order/bundle/35605",
-        "width": "wrapper--full",
-        "height": "image-height",
-        "flex_align_desktop": "align--bottom-left-desktop",
-        "content_width": 50,
-        "mobile_height": "image-height--mobile",
-        "flex_align_mobile": "align--middle-center-mobile",
-        "color_scheme": "scheme-2",
-        "show_text_background": false,
-        "overlay_opacity": 0,
-        "show_overlay_text": false,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "show_placeholder": true
-      },
-      "disabled": true
-    },
     "rotating_banner_YjiPmL": {
       "type": "rotating-banner",
       "blocks": {
@@ -60,9 +16,10 @@
           "type": "slide",
           "name": "Xmas Banner",
           "settings": {
-            "image": "shopify://shop_images/XMAS_Banner_Final_2.png",
-            "image_mobile": "shopify://shop_images/XMAS_Banner_Final_2.png",
+            "image": "shopify://shop_images/meine_seite.png",
+            "image_mobile": "shopify://shop_images/meine_seite.png",
             "link": "",
+            "xmas_link_off": false,
             "alt": "CIAMORE Weihnachtsaktion",
             "show_particles": false
           }
@@ -97,12 +54,42 @@
       "name": "Rotierendes Banner",
       "settings": {
         "interval": 6,
-        "show_dots": true,
-        "height_mode": "ratio"
+        "height_mode": "ratio",
+        "show_dots": true
+      }
+    },
+    "17596791132a7e12b4": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "include_margins": false
+      }
+    },
+    "hero": {
+      "type": "section-hero",
+      "disabled": true,
+      "settings": {
+        "cm_nur_aktion": false,
+        "image_1": "shopify://shop_images/Ciamore_Banner_ALLE_18.png",
+        "link": "/apps/secomapp_freegifts_get_order/bundle/35605",
+        "width": "wrapper--full",
+        "height": "image-height",
+        "flex_align_desktop": "align--bottom-left-desktop",
+        "content_width": 50,
+        "mobile_height": "image-height--mobile",
+        "flex_align_mobile": "align--middle-center-mobile",
+        "color_scheme": "scheme-2",
+        "show_text_background": false,
+        "overlay_opacity": 0,
+        "show_overlay_text": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_placeholder": true
       }
     },
     "ciamore_gutschein_HVBUfD": {
       "type": "ciamore-gutschein",
+      "disabled": true,
       "name": "Ciamore Gutschein-Fächer",
       "settings": {
         "eyebrow": "Du weißt nicht, was?",
@@ -121,13 +108,8 @@
         "button_label": "Zum Gutschein",
         "button_link": "",
         "size": 40,
-        "size_mobile": 28,
-        "pt": 64,
-        "pb": 64,
-        "pt_mobile": 40,
-        "pb_mobile": 40
-      },
-      "disabled": true
+        "size_mobile": 28
+      }
     },
     "cm_bundles": {
       "type": "ciamore-bundles",
@@ -193,6 +175,24 @@
         "button_link": "https://www.ciamore.de/apps/secomapp_freegifts_get_order/bundle/28202",
         "mt": 24,
         "mt_mobile": 14
+      }
+    },
+    "ciamore_xmas_signup": {
+      "type": "ciamore-xmas-signup",
+      "settings": {
+        "eyebrow": "X-Mas Sale · Jetzt anmelden",
+        "heading": "Gratis-Piece sichern",
+        "subtext": "Melde dich an - am 10.12. um 10 Uhr bekommst du ein kostenloses Piece zu deiner Bestellung.",
+        "button_label": "Anmelden",
+        "hint_text": "Schon im Newsletter? Dann bekommst du alles automatisch.",
+        "start_date": "2026-12-10T10:00:00",
+        "klaviyo_list_id": "Y5yRHm",
+        "size": 26,
+        "size_mobile": 22,
+        "pt": 40,
+        "pb": 40,
+        "pt_mobile": 30,
+        "pb_mobile": 30
       }
     },
     "cm_heading_clover": {
@@ -385,8 +385,8 @@
       "type": "section-collection",
       "custom_css": [
         ".product-item__info.body-medium {display: flex !important; flex-direction: column !important; align-items: flex-start !important;}",
-        " .product-item__title {text-align: left !important; width: 100%;}",
-        " .product-item__price {text-align: left !important; width: 100%;}",
+        ".product-item__title {text-align: left !important; width: 100%;}",
+        ".product-item__price {text-align: left !important; width: 100%;}",
         ".product-item_swatches_holder {align-self: center !important; display: flex !important; justify-content: center !important; gap: 5px;}"
       ],
       "settings": {
@@ -649,16 +649,11 @@
       "settings": {
         "include_margins": false
       }
-    },
-    "ciamore_xmas_signup": {
-      "type": "ciamore-xmas-signup",
-      "settings": {}
     }
   },
   "order": [
     "rotating_banner_YjiPmL",
     "17596791132a7e12b4",
-    "section_hero_8c6PqN",
     "hero",
     "ciamore_gutschein_HVBUfD",
     "cm_bundles",
