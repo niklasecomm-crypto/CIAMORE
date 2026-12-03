@@ -26,15 +26,18 @@
   @media (min-width: 750px) {
     section.cm-bp .cm-bp__list[data-cm-glow="1"] { grid-template-columns: repeat(var(--cm-glow-n, 4), minmax(0, 1fr)) !important; }
   }
-  /* Glow-Kachel: derselbe Glitzer-Grund wie das Banner auf der Bundle-Seite
-     (assets/ciamore-newyearglow-bg.jpg). Ein dunkler Schleier liegt drueber,
-     damit Preis und Text lesbar bleiben. Datei tauschen = ueberall neu. */
+  /* Glow-Kachel und Glow-Banner auf der Bundle-Seite: Hintergruende sind
+     Niklas' eigene Canva-Grafiken aus Shopify > Inhalt > Dateien
+     (glow-kachel.jpg.jpg, 1200x600 und glow-bundle-banner.jpg.jpg,
+     2400x760). Pur, ohne Schleier. Zum Tauschen einfach eine Datei mit
+     demselben Namen hochladen oder hier den Namen aendern. */
   section.cm-bp a.cm-bp__card[data-cm-glow-karte] {
-    background:
-      linear-gradient(180deg, rgba(8,8,12,.38) 0%, rgba(8,8,12,.62) 100%),
-      #0b0b0f url('{{ 'ciamore-newyearglow-bg.jpg' | asset_url }}') center / cover no-repeat !important;
+    background: #0b0b0f url('{{ 'glow-kachel.jpg.jpg' | file_url }}') center / cover no-repeat !important;
     border-color: rgba(233,207,138,.6) !important;
     color: #fff !important;
+  }
+  body.bundle-newyearglow .bogos-bundle-page-header {
+    background-image: url('{{ 'glow-bundle-banner.jpg.jpg' | file_url }}') !important;
   }
   section.cm-bp a.cm-bp__card[data-cm-glow-karte]::after { display: none !important; }
   section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__label,
