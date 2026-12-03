@@ -48,9 +48,10 @@
     background: rgba(10,10,14,.55) !important; color: #e9cf8a !important; border: 1px solid rgba(233,207,138,.6) !important;
   }
   section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__slot {
-    background: rgba(10,10,14,.55) !important; border: 1px solid rgba(233,207,138,.45) !important;
-    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    background: #000 !important; border: 1px solid rgba(233,207,138,.45) !important;
+    box-shadow: none !important;
   }
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__slot::before { display: none !important; }
 </style>
 
 {%- assign cm_ist_bundleseite = false -%}
