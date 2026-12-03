@@ -9,9 +9,9 @@
 {%- endcomment -%}
 {%- assign cm_jetzt = 'now'                       | date: '%s' | times: 1 -%}
 {%- assign cm_von   = '2026-12-10T10:00:00+01:00' | date: '%s' | times: 1 -%}
-{%- assign cm_bis   = '2026-12-25T00:01:00+01:00' | date: '%s' | times: 1 -%}
+{%- assign cm_bis   = '2026-12-24T23:59:59+01:00' | date: '%s' | times: 1 -%}
 {%- assign cm_pause = false -%}
-{%- if cm_jetzt >= cm_von and cm_jetzt < cm_bis -%}{%- assign cm_pause = true -%}{%- endif -%}
+{%- if cm_jetzt >= cm_von and cm_jetzt <= cm_bis -%}{%- assign cm_pause = true -%}{%- endif -%}
 
 {%- assign cm_ist_bundleseite = false -%}
 {%- if request.path contains '/bundle/28202'
