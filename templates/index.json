@@ -29,6 +29,7 @@
           "type": "gutschein",
           "name": "Gutschein-Angebot",
           "settings": {
+            "show_until": "2026-12-31T23:59:59+01:00",
             "eyebrow": "Du weißt nicht, was?",
             "heading": "Schenk, was immer",
             "heading_gold": "passt",
