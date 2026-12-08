@@ -1074,14 +1074,16 @@ document.addEventListener('DOMContentLoaded', function () {
         titelText = 'Dein Geschenk';
       }
 
-      /* Die Anzahl stimmt immer; das Zahlwort passt sich an: bei einem
-         Geschenk "es", bei zweien "beide", ab dreien "alle 3". */
+      /* Der Satz fordert zuerst zur Auswahl auf, dann folgt, wie viele
+         gratis dazukommen. Das Zahlwort passt sich an: zwei -> "beide",
+         drei -> "alle drei", mehr -> "alle N". */
       var subText;
-      if (anzahl > 1) {
-        var zahlwort = anzahl === 2 ? 'beide' : 'alle ' + anzahl;
-        subText = 'Du hast ' + anzahl + ' Geschenke frei. Wähle je eine Variante, wir legen ' + zahlwort + ' kostenlos dazu.';
+      if (anzahl === 1) {
+        subText = 'Wähle deine Variante, wir legen sie gratis dazu.';
       } else {
-        subText = 'Wähle deine Variante, wir legen es kostenlos dazu.';
+        var zahl = { 2: 'beide', 3: 'alle drei', 4: 'alle vier', 5: 'alle fünf', 6: 'alle sechs' };
+        var wort = zahl[anzahl] || 'alle ' + anzahl;
+        subText = 'Wähle je eine Variante, ' + wort + ' legen wir gratis dazu.';
       }
 
       var title = pop.querySelector('#bogos-gift-popup-title');
