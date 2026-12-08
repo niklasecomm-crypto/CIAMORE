@@ -1052,21 +1052,37 @@ document.addEventListener('DOMContentLoaded', function () {
       var kaesten = [].slice.call(pop.querySelectorAll('.cm-gift'));
       var anzahl = kaesten.length;
 
-      /* Die Überschrift benennt das Geschenk so, wie es auch in der
-         Fortschrittsleiste im Warenkorb steht: Free Gift oder VIP Gift.
-         Stehen beide gleichzeitig im Fenster, gibt es eine gemeinsame
-         Überschrift. Lässt sich die Stufe nicht bestimmen, bleibt es
-         beim neutralen "Dein Geschenk". */
+      /* Die Überschrift benennt jedes Geschenk so, wie es auch in der
+         Fortschrittsleiste im Warenkorb steht (X-Mas Gift, Free Gift,
+         VIP Gift), in der Reihenfolge der Kästen. Enden alle Namen auf
+         " Gift", wird das Wort nur einmal am Ende gezeigt, z. B.
+         "Dein X-Mas, Free & VIP Gift". Sonst werden die Namen voll
+         aufgezählt. Lässt sich keine Stufe bestimmen, bleibt es beim
+         neutralen "Dein Geschenk". */
+      var namen = kaesten.map(function (k) {
+        return stufenName(k.getAttribute('data-cm-produkt') || '');
+      }).filter(Boolean);
       var titelText;
-      if (anzahl > 1) {
-        titelText = 'Dein Free & VIP Gift';
+      if (namen.length) {
+        var alleGift = namen.every(function (n) { return /\sGift$/i.test(n); });
+        var teile = alleGift ? namen.map(function (n) { return n.replace(/\s*Gift$/i, ''); }) : namen;
+        var reihe = teile.length === 1
+          ? teile[0]
+          : teile.slice(0, -1).join(', ') + ' & ' + teile[teile.length - 1];
+        titelText = 'Dein ' + reihe + (alleGift ? ' Gift' : '');
       } else {
-        var stufe = anzahl === 1 ? stufenName(kaesten[0].getAttribute('data-cm-produkt') || '') : '';
-        titelText = stufe ? 'Dein ' + stufe : 'Dein Geschenk';
+        titelText = 'Dein Geschenk';
       }
-      var subText = anzahl > 1
-        ? 'Du hast ' + anzahl + ' Geschenke frei. Wähle je eine Variante, wir legen beide kostenlos dazu.'
-        : 'Wähle deine Variante, wir legen es kostenlos dazu.';
+
+      /* Die Anzahl stimmt immer; das Zahlwort passt sich an: bei einem
+         Geschenk "es", bei zweien "beide", ab dreien "alle 3". */
+      var subText;
+      if (anzahl > 1) {
+        var zahlwort = anzahl === 2 ? 'beide' : 'alle ' + anzahl;
+        subText = 'Du hast ' + anzahl + ' Geschenke frei. Wähle je eine Variante, wir legen ' + zahlwort + ' kostenlos dazu.';
+      } else {
+        subText = 'Wähle deine Variante, wir legen es kostenlos dazu.';
+      }
 
       var title = pop.querySelector('#bogos-gift-popup-title');
       if (title && title.textContent.trim() !== titelText) title.textContent = titelText;
