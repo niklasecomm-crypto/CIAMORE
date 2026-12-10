@@ -6,6 +6,7 @@
 
 {%- liquid
   assign start_date = section.settings.start_date | default: '2026-12-10T10:00:00'
+  assign end_date = section.settings.end_date | default: '2026-12-24T23:59:00'
   assign klaviyo_list = section.settings.klaviyo_list_id
   assign company_id = 'R99EUf'
   assign bg_image = 'https://cdn.shopify.com/s/files/1/0877/8157/2952/files/xmas-signup-bg.png_9faeb9c0-d061-4003-b4e6-277dd151f848.png'
@@ -27,9 +28,9 @@
 
     <p class="cmxs__piece-badge">Dein Gratis-Piece</p>
 
-    <p class="cmxs__sub">Melde dich an - sobald der Sale am 10.12. startet, bekommst du den Armreif kostenlos dazu.</p>
+    <p class="cmxs__sub">Melde dich an und sichere dir den Armreif kostenlos zu deiner Bestellung.</p>
 
-    <div class="cmxs__countdown" data-target="{{ start_date }}">
+    <div class="cmxs__countdown" data-target="{{ end_date }}">
       <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="d">--</div><div class="cmxs__cd-label">Tage</div></div>
       <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="h">--</div><div class="cmxs__cd-label">Std</div></div>
       <div class="cmxs__cd-box"><div class="cmxs__cd-num" data-cd="m">--</div><div class="cmxs__cd-label">Min</div></div>
@@ -361,10 +362,11 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Kleine Überzeile", "default": "X-Mas Sale · Jetzt anmelden" },
     { "type": "text", "id": "heading", "label": "Überschrift", "default": "Gratis-Piece sichern" },
-    { "type": "textarea", "id": "subtext", "label": "Kurztext (optional)", "default": "Melde dich an - sobald der Sale am 10.12. startet, bekommst du einen kostenlosen Armreif zu deiner Bestellung." },
+    { "type": "textarea", "id": "subtext", "label": "Kurztext (optional)", "default": "Melde dich an und sichere dir den Armreif kostenlos zu deiner Bestellung." },
     { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Anmelden" },
     { "type": "text", "id": "hint_text", "label": "Hinweis unter dem Formular", "default": "Schon im Newsletter? Dann bekommst du alles automatisch." },
-    { "type": "text", "id": "start_date", "label": "Countdown-Ziel (ISO-Datum)", "default": "2026-12-10T10:00:00", "info": "Format: JJJJ-MM-TTTHH:MM:SS" },
+    { "type": "text", "id": "start_date", "label": "Sale-Start (ISO-Datum)", "default": "2026-12-10T10:00:00", "info": "Format: JJJJ-MM-TTTHH:MM:SS" },
+    { "type": "text", "id": "end_date", "label": "Countdown-Ziel / Sale-Ende (ISO-Datum)", "default": "2026-12-24T23:59:00", "info": "Countdown zählt auf dieses Datum runter" },
     { "type": "header", "content": "Klaviyo" },
     { "type": "text", "id": "klaviyo_list_id", "label": "Klaviyo List-ID", "default": "Y5yRHm", "info": "Leer lassen → Shopify-Newsletter als Fallback" },
     { "type": "header", "content": "Größe & Abstände" },
