@@ -194,13 +194,40 @@ mobile-menu .mobile-menu__block--menu { padding: 4px 16px 0 !important; }
 mobile-menu .drawer__main-menu { display: flex; flex-direction: column; }
 mobile-menu .drawer__main-menu .sliderow { min-height: 0 !important; opacity: 1 !important; }
 
-/* Flackern beim Öffnen weg: gestaffelte Item-Einblendung (drawer-items-fade)
-   abschalten. Die Items starten sonst auf opacity:0 und faden gestaffelt rein,
-   was auf dem Handy wie ein kurzer Reload aussieht. */
+/* Broadcast drawer-items-fade deaktiviert; eigene Stagger-Animation via
+   .cm-menu-reveal (JS setzt die Klasse beim Drawer-Öffnen). */
 mobile-menu [data-animation="drawer-items-fade"] {
   opacity: 1 !important;
   animation: none !important;
   transform: none !important;
+}
+
+/* ---- Stagger-Reveal: Menüpunkte ploppen beim Öffnen nacheinander auf ---- */
+/* Ausgangszustand: unsichtbar, leicht nach oben verschoben */
+mobile-menu .drawer__main-menu > .sliderule__wrapper,
+mobile-menu .cm-menu-foot,
+mobile-menu .cm-menu-search {
+  opacity: 0;
+  transform: translateY(10px);
+}
+/* Sobald der Drawer offen ist, animiert jedes Item gestaffelt rein */
+mobile-menu.cm-menu-reveal .drawer__main-menu > .sliderule__wrapper,
+mobile-menu.cm-menu-reveal .cm-menu-foot,
+mobile-menu.cm-menu-reveal .cm-menu-search {
+  animation: cmMenuPop .3s cubic-bezier(.22,1,.36,1) both;
+}
+/* Suchfeld zuerst */
+mobile-menu.cm-menu-reveal .cm-menu-search { animation-delay: .05s; }
+/* Menüpunkte gestaffelt (--cm-i wird per JS gesetzt) */
+mobile-menu.cm-menu-reveal .drawer__main-menu > .sliderule__wrapper {
+  animation-delay: calc(.08s + var(--cm-i, 0) * .045s);
+}
+/* Service-Footer nach den Menüpunkten */
+mobile-menu.cm-menu-reveal .cm-menu-foot { animation-delay: calc(.08s + var(--cm-foot-delay, 15) * .045s); }
+
+@keyframes cmMenuPop {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 mobile-menu .drawer__main-menu .sliderow__title { text-transform: none !important; color: var(--cm-ink);
 }

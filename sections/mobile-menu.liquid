@@ -421,7 +421,7 @@
   </header-drawer>
 </mobile-menu>
 
-{%- comment -%} CIAMORE: Produkte als echtes Akkordeon (auf/zu). Blockt das native Slide-in. {%- endcomment -%}
+{%- comment -%} CIAMORE: Produkte-Akkordeon + Stagger-Reveal beim Drawer-Öffnen {%- endcomment -%}
 <script>
 (function(){
   if (window.__cmMenuAcc) return; window.__cmMenuAcc = true;
@@ -438,33 +438,54 @@
     sr.classList.toggle('cm-acc-open');
   }, true);
 
-  /* Beim OEffnen des Handymenues klappt Produkte automatisch mit der
-     Staffel-Animation auf; beim Schliessen kollabiert alles. Laeuft bei
-     jedem Oeffnen neu, ohne Reload. Signal: aria-expanded am Hamburger. */
+  /* ---- Stagger-Reveal: CSS-Variablen für die gestaffelte Animation setzen ---- */
+  function setupStagger(){
+    var mm = document.querySelector('mobile-menu');
+    if(!mm) return;
+    var items = mm.querySelectorAll('.drawer__main-menu > .sliderule__wrapper');
+    for(var i=0; i<items.length; i++) items[i].style.setProperty('--cm-i', i);
+    /* Footer-Delay: nach dem letzten Menüpunkt */
+    var foot = mm.querySelector('.cm-menu-foot');
+    if(foot) foot.style.setProperty('--cm-foot-delay', items.length);
+  }
+  setupStagger();
+
+  /* ---- Drawer öffnen/schließen: Akkordeon + Stagger-Reveal ---- */
   function autoOpen(){
     var sr = document.querySelector(SR);
-    if(!sr) return;
-    sr.classList.remove('cm-acc-open');   /* zuruecksetzen, damit die Animation neu startet */
-    void sr.offsetWidth;                  /* Reflow erzwingen */
-    sr.classList.add('cm-acc-open');
+    if(sr){
+      sr.classList.remove('cm-acc-open');
+      void sr.offsetWidth;
+      sr.classList.add('cm-acc-open');
+    }
+  }
+  function reveal(){
+    var mm = document.querySelector('mobile-menu');
+    if(!mm) return;
+    mm.classList.remove('cm-menu-reveal');
+    void mm.offsetWidth;
+    mm.classList.add('cm-menu-reveal');
   }
   function collapseAll(){
     var list = document.querySelectorAll(SR + '.cm-acc-open');
     for(var i=0;i<list.length;i++) list[i].classList.remove('cm-acc-open');
+    var mm = document.querySelector('mobile-menu');
+    if(mm) mm.classList.remove('cm-menu-reveal');
   }
+
   var hb = document.querySelector('.header__mobile__hamburger');
   if(hb && 'MutationObserver' in window){
     var t;
     var obs = new MutationObserver(function(){
       clearTimeout(t);
       if(hb.getAttribute('aria-expanded') === 'true'){
-        t = setTimeout(autoOpen, 180);   /* kurz warten, bis der Drawer offen ist */
+        t = setTimeout(function(){ reveal(); autoOpen(); }, 180);
       } else {
         collapseAll();
       }
     });
     obs.observe(hb, { attributes: true, attributeFilter: ['aria-expanded'] });
-    if(hb.getAttribute('aria-expanded') === 'true') t = setTimeout(autoOpen, 180);
+    if(hb.getAttribute('aria-expanded') === 'true') t = setTimeout(function(){ reveal(); autoOpen(); }, 180);
   }
 })();
 </script>
