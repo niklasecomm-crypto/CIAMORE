@@ -10,6 +10,8 @@ name: Komplettes Live-Theme ins Repo ziehen
 
 on:
   push:
+    branches-ignore:
+      - main
     paths:
       - 'ops/pull-trigger'
 
