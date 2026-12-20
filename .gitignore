@@ -1,0 +1,23 @@
+# Arbeits- und Scratch-Dateien — gehoeren NICHT ins Theme-Repo und
+# werden nicht ins Shopify-Theme deployt. Echte Theme-Ordner
+# (assets, config, layout, locales, sections, snippets, templates)
+# bleiben versioniert.
+
+# Zwischenstaende, Backups, API-Dumps, Build-Skripte
+stand/
+
+# GiveLove-Recherche / Bausteine
+givelove_bausteine/
+givelove_inspo/
+GiveLove_Bausteine.zip
+givelove_bausteine_board.html
+givelove_inspo_board.html
+
+# New-Year-Glow Design-/Mail-Arbeitsdateien
+newyearglow-designs.html
+newyearglow-mail.html
+
+# Betriebssystem-/Editor-Kram
+.DS_Store
+Thumbs.db
+*.swp
