@@ -1,0 +1,41 @@
+name: Komplettes Live-Theme ins Repo ziehen
+
+# Holt das GESAMTE Live-Theme (203463295320) herunter und committet es
+# zurueck in den Branch, auf dem der Lauf startet. Dient dazu, Repo und
+# Shop einmal exakt gleichzuziehen (Drift beseitigen).
+#
+# Ausloesung bewusst ueber eine Trigger-Datei (ops/pull-trigger), nicht
+# bei jedem Push: so laeuft der Pull nur, wenn man ihn wirklich will.
+# Der Auto-Commit traegt [skip ci], damit er keinen neuen Lauf ausloest.
+
+on:
+  push:
+    paths:
+      - 'ops/pull-trigger'
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Shopify CLI
+        run: npm install -g @shopify/cli @shopify/theme
+
+      - name: Pull live theme
+        env:
+          SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_THEME_TOKEN }}
+          SHOPIFY_FLAG_STORE: c1yu1t-gq.myshopify.com
+        run: shopify theme pull --theme 203463295320 --path .
+
+      - name: Commit & push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Live-Theme 203463295320 komplett ins Repo gezogen [skip ci]" || echo "nichts zu committen"
+          git push origin HEAD:${{ github.ref_name }}
