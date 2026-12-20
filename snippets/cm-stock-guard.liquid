@@ -1,0 +1,43 @@
+{%- comment -%}
+  Ciamore Stock-Guard: Das Theme zeigt im Warenkorb bei knappem Bestand nur die
+  begrenzte Menge an, laesst aber die zu hohe Menge im echten Warenkorb stehen.
+  Dadurch korrigiert Shopify die Menge erst im Checkout nochmal (stoerende
+  "Mengenaktualisierung"). Dieses Skript korrigiert den echten Warenkorb sofort
+  auf die verfuegbare Menge, sodass im Checkout nichts mehr zu melden ist.
+
+  cart-line-items.liquid markiert betroffene Mengenfelder mit data-cm-overstock.
+{%- endcomment -%}
+<script>
+(function () {
+  if (window.__cmStockGuard) return; window.__cmStockGuard = true;
+  var busy = false;
+  function fix() {
+    if (busy) return;
+    var els = [].slice.call(document.querySelectorAll('.cart__quantity-field[data-cm-overstock][data-id]'));
+    if (!els.length) return;
+    var jobs = [];
+    els.forEach(function (el) {
+      var key = el.getAttribute('data-id');
+      var max = parseInt(el.getAttribute('data-cm-overstock'), 10);
+      el.removeAttribute('data-cm-overstock'); /* nicht doppelt aufgreifen */
+      if (key && !isNaN(max) && max >= 0) jobs.push({ key: key, max: max });
+    });
+    if (!jobs.length) return;
+    busy = true;
+    (function next(i) {
+      if (i >= jobs.length) {
+        busy = false;
+        document.dispatchEvent(new CustomEvent('theme:cart:refresh', { bubbles: true }));
+        return;
+      }
+      fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: jobs[i].key, quantity: jobs[i].max })
+      }).then(function () { next(i + 1); }).catch(function () { busy = false; });
+    })(0);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+  new MutationObserver(function () { fix(); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>

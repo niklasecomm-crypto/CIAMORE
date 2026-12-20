@@ -216,9 +216,11 @@
 
         {%- liquid
           assign quantity = line_item.quantity
+          assign cm_overstock = false
 
           if line_item.variant.inventory_policy == 'deny' and line_item.variant.inventory_management != nil and line_item.variant.inventory_quantity < quantity
             assign quantity = line_item.variant.inventory_quantity
+            assign cm_overstock = true
           endif
         -%}
 
@@ -241,6 +243,7 @@
                 name="updates[]"
                 data-id="{{ line_item.key }}"
                 value="{{ quantity }}"
+                {%- if cm_overstock %} data-cm-overstock="{{ quantity }}"{% endif %}
                 title="{{ 'cart.general.quantity_field_label' | t }} - {{ line_item.product.title | strip_html }}"
                 pattern="[0-9]*"
                 data-popout-input>
