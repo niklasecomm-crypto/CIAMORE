@@ -202,33 +202,7 @@ mobile-menu [data-animation="drawer-items-fade"] {
   transform: none !important;
 }
 
-/* ---- Stagger-Reveal: Menüpunkte ploppen beim Öffnen nacheinander auf ---- */
-/* Ausgangszustand: unsichtbar, leicht nach oben verschoben */
-mobile-menu .drawer__main-menu > .sliderule__wrapper,
-mobile-menu .cm-menu-foot,
-mobile-menu .cm-menu-search {
-  opacity: 0;
-  transform: translateY(10px);
-}
-/* Sobald der Drawer offen ist, animiert jedes Item gestaffelt rein */
-mobile-menu.cm-menu-reveal .drawer__main-menu > .sliderule__wrapper,
-mobile-menu.cm-menu-reveal .cm-menu-foot,
-mobile-menu.cm-menu-reveal .cm-menu-search {
-  animation: cmMenuPop .3s cubic-bezier(.22,1,.36,1) both;
-}
-/* Suchfeld zuerst */
-mobile-menu.cm-menu-reveal .cm-menu-search { animation-delay: .05s; }
-/* Menüpunkte gestaffelt (--cm-i wird per JS gesetzt) */
-mobile-menu.cm-menu-reveal .drawer__main-menu > .sliderule__wrapper {
-  animation-delay: calc(.08s + var(--cm-i, 0) * .045s);
-}
-/* Service-Footer nach den Menüpunkten */
-mobile-menu.cm-menu-reveal .cm-menu-foot { animation-delay: calc(.08s + var(--cm-foot-delay, 15) * .045s); }
-
-@keyframes cmMenuPop {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+/* ---- Stagger entfernt: alles sofort sichtbar, keine Animation auf Hauptpunkten ---- */
 mobile-menu .drawer__main-menu .sliderow__title { text-transform: none !important; color: var(--cm-ink);
 }
 mobile-menu .drawer__main-menu .sliderow__title--highlight { color: #d82323; }
@@ -1965,7 +1939,10 @@ html body.cm-multi-pdp .product__selectors .radio__button label {
 .product-item[data-grid-item] { cursor: pointer; }
 .product-item[data-grid-item] .product-item__bg__inner { pointer-events: none; }
 
-/* ===== BOGOS Geschenk-Fenster im Shop-Stil =====
+/* ===== BOGOS Pop-up komplett weg — Bilder kommen aus fgData (Shopify CDN) ===== */
+#freegifts-main-popup-container { display: none !important; }
+
+/* ===== BOGOS Geschenk-Fenster im Shop-Stil (Pop-up ist jetzt aus, Regeln bleiben als Fallback) =====
    BOGOS zeigt jede Variante als eigene Karte in einem Karussell. Das Skript in theme.liquid
    baut daraus eine Auswahl (Farbe, Größe, ein Button) und klickt beim Bestätigen den
    passenden BOGOS-Button. Das Original-Karussell bleibt im DOM, ist aber ausgeblendet. */
@@ -2298,3 +2275,27 @@ a[href*="/collections/sale?"],
 a[href*="/collections/sale#"] {
   display: none !important;
 }
+
+/* =====================================================================
+   WARENKORB-DRAWER: Geschenk-Auswahl (cm-giftcart)
+   Ersetzt das BOGOS-Pop-up. Gifts werden direkt im Drawer angezeigt.
+   ===================================================================== */
+#cm-giftcart:empty { display: none !important; }
+#cm-giftcart { padding: 2px 16px 6px; }
+#cm-giftcart .cm-giftcart__head { margin: 2px 0 10px; font-family: var(--cm-display); font-weight: 800; font-size: 15px; letter-spacing: -.01em; color: var(--cm-ink); }
+#cm-giftcart .cm-gift { background: #ffffff; border: 1px solid #c6ccd6; border-radius: 13px; padding: 13px 15px 14px; margin: 0 0 10px; }
+#cm-giftcart .cm-gift:last-child { margin-bottom: 2px; }
+#cm-giftcart .cm-gift__img { flex: 0 0 48px; width: 48px; height: 48px; background: #fafafa; border: 1px solid #ededf0; border-radius: 10px; }
+#cm-giftcart .cm-gift__tier { margin: 0 0 10px; font-family: var(--cm-display); font-weight: 800; font-size: 12.5px; letter-spacing: .02em; text-transform: uppercase; color: var(--cm-ink); text-align: left; }
+#cm-giftcart .cm-gift__top { margin-bottom: 13px; gap: 12px; }
+#cm-giftcart .cm-gift__name { font-size: 14.5px; }
+#cm-giftcart .cm-gift__sub { margin-bottom: 12px; }
+#cm-giftcart .cm-gift__label { margin-bottom: 8px; }
+#cm-giftcart .cm-gift__seg { margin-bottom: 14px; }
+#cm-giftcart .cm-gift__seg button { height: 36px; }
+#cm-giftcart .cm-gift__pills { margin-bottom: 14px; }
+#cm-giftcart .cm-gift__pills button { min-height: 32px; }
+#cm-giftcart .cm-gift__cta { height: 42px; font-size: 14.5px; border-radius: 10px; }
+#cm-giftcart .cm-gift--fertig .cm-gift__cta { opacity: .55; cursor: default; pointer-events: none; }
+/* Geschenk-Zeilen im Warenkorb ausblenden (BOGOS fügt sie als cart-items ein) */
+.drawer--cart .cart__item.cm-gift-line { display: none !important; }

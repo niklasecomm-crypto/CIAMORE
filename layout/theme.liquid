@@ -707,6 +707,7 @@ document.addEventListener('DOMContentLoaded', function () {
   {%- render 'cm-gutschein-korb' -%}
   {%- render 'cm-bundles-pause' -%}
   <script>
+
 /* BOGOS Geschenk-Fenster: aus den Varianten-Karten eine Auswahl im Shop-Stil bauen
    (Farbe, Größe, ein Button). Beim Bestätigen wird der passende BOGOS-Button geklickt.
    Schlägt hier etwas fehl, bleibt das Original-Karussell von BOGOS sichtbar. */
@@ -714,12 +715,37 @@ document.addEventListener('DOMContentLoaded', function () {
   var COLORS = /^(gold|platin|silber|ros[eé]gold|ros[eé])$/i;
   function t(el, sel) { var e = el.querySelector(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
   function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); }
+  /* Produktbild von Shopify holen (/products/HANDLE.js), gecacht.
+     fgData liefert den original_product_handle, damit brauchen wir kein BOGOS-DOM. */
+  var imgCache = {};
+  function preloadImages() {
+    try {
+      var offers = (window.fgData && window.fgData.offers) || [];
+      offers.forEach(function (o) {
+        (o.gift_products || []).forEach(function (g) {
+          var handle = g.original_product_handle;
+          var name = String(g.title || '').replace(/🎁\s*/g, '').replace(/\s*\(100% off\)/i, '').trim();
+          if (!handle || imgCache[name]) return;
+          imgCache[name] = ''; /* Platzhalter, damit nicht doppelt gefetcht wird */
+          fetch('/products/' + handle + '.js').then(function (r) { return r.json(); }).then(function (d) {
+            if (d.featured_image) imgCache[name] = d.featured_image; (d.variants || []).forEach(function (v) { var src = v.featured_image && v.featured_image.src; if (!src) return; (v.options || []).forEach(function (opt) { if (COLORS.test(opt)) imgCache[name + '|' + String(opt).toLowerCase()] = src; }); });
+          }).catch(function () {});
+        });
+      });
+    } catch (e) {}
+  }
+  preloadImages();
+  function fgThumb(productName, color) {
+    return (color && imgCache[productName + '|' + String(color).toLowerCase()]) || imgCache[productName] || '';
+  }
   function read(offer) {
     return [].slice.call(offer.querySelectorAll('.bogos-offer-gift-item')).map(function (c) {
       var parts = t(c, '.bogos-gift-variant-title').split('/').map(function (s) { return s.trim(); }).filter(Boolean);
       var color = parts.length && COLORS.test(parts[0]) ? parts.shift() : '';
+      var name = t(c, '.bogos-gift-product-title');
       var img = c.querySelector('.bogos-gift-item-image');
-      return { name: t(c, '.bogos-gift-product-title'), color: color, size: parts.join(' / '), img: img ? img.currentSrc || img.src : '', old: t(c, '.bogos-gift-item-compare-price'), btn: c.querySelector('.bogos-gift-item-add-container button') };
+      var imgSrc = fgThumb(name, color) || (img ? img.currentSrc || img.src : '');
+      return { name: name, color: color, size: parts.join(' / '), img: imgSrc, old: t(c, '.bogos-gift-item-compare-price'), btn: c.querySelector('.bogos-gift-item-add-container button') };
     }).filter(function (i) { return i.btn; });
   }
   /* Wie viele Geschenke darf der Kunde mitnehmen? BOGOS schreibt das in
@@ -750,6 +776,25 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     } catch (e) {}
     return Infinity;   /* unbekannt: hinten anstellen, Reihenfolge bleibt */
+  }
+
+  /* Name der Stufe ("X-Mas Gift", "Free Gift", "VIP Gift") zum Geschenk,
+     direkt aus der BOGOS-Konfiguration. Nicht fest verdrahtet, damit die
+     Überschrift stimmt, falls du die Angebote umbenennst. */
+  function stufenName(name) {
+    try {
+      var offers = (window.fgData && window.fgData.offers) || [];
+      for (var i = 0; i < offers.length; i++) {
+        var gp = offers[i].gift_products || [];
+        for (var j = 0; j < gp.length; j++) {
+          if (String(gp[j].title || '').indexOf(name) > -1) {
+            var t = offers[i].title || offers[i].offer_name || '';
+            if (t) return t;
+          }
+        }
+      }
+    } catch (e) {}
+    return '';
   }
 
   /* Alle Geschenk-Schwellen des Shops, aufsteigend. Daraus ergibt sich,
@@ -815,6 +860,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var fertigJetzt = {}; /* schon im Warenkorb, auch wenn BOGOS noch rendert */
   var korbLaeuft = false;
   var korbGelesen = false;   /* Warenkorb mindestens einmal abgefragt */
+  var korbSumme = 0;         /* Warenkorbwert in Cent, fuer Schwellen-Abgleich */
+  var waehlerCache = {};     /* bekannte Stufen (Name->Stufe/Items), ueberlebt BOGOS-Neuaufbau */
 
   /* BOGOS braucht nach dem Klick rund 2,5 Sekunden, bis es sein Fenster
      neu aufbaut. Im Warenkorb liegt das Geschenk aber schon nach etwa
@@ -865,6 +912,7 @@ document.addEventListener('DOMContentLoaded', function () {
           neu[String(it.product_title || '')] = { color: farbe, size: teile.join(' / ') };
         });
         ausKorb = neu;
+        korbSumme = c.total_price || 0;
         korbGelesen = true;
         korbLaeuft = false;
         if (dann) dann();
@@ -878,77 +926,47 @@ document.addEventListener('DOMContentLoaded', function () {
     return treffer ? ausKorb[treffer] : null;
   }
 
-  function build(offer) {
-    var all = read(offer); if (!all.length) return;
-    var namen = uniq(all.map(function (i) { return i.name; }));
-    namen.forEach(function (n) {
-      if (gezeigt[n]) return;
-      var erst = all.filter(function (i) { return i.name === n; })[0];
-      gezeigt[n] = { name: n, img: erst.img, old: erst.old };
-    });
-
-    var darf = allowed(offer);
-    /* Schon im Warenkorb, auch wenn BOGOS die Karten noch anzeigt. */
-    var offen = namen.filter(function (n) { return !fertigJetzt[n]; });
-    var teile = [];
-    if (offen.length > 1 && darf >= offen.length) {
-      offen.forEach(function (n) { teile.push({ name: n, items: all.filter(function (i) { return i.name === n; }) }); });
-    } else if (offen.length) {
-      teile.push({ name: offen[0], items: all.filter(function (i) { return offen.indexOf(i.name) > -1; }) });
-    }
-    /* Ein erledigter Kasten wird NUR gezeigt, wenn das Geschenk auch
-       wirklich im Warenkorb liegt. Früher reichte dafür, dass es einmal
-       angeboten wurde. Sank der Warenkorbwert später unter die Schwelle,
-       stand dort "Liegt im Warenkorb", obwohl nichts drin lag. */
-    var fehlt = false;
-    Object.keys(gezeigt).forEach(function (n) {
-      if (offen.indexOf(n) > -1) return;
-      delete laeuft[n];
-      if (variante(n)) { teile.push({ name: n, fertig: gezeigt[n] }); return; }
-      if (!korbGelesen) { fehlt = true; return; }   /* Warenkorb noch nicht geprüft */
-      delete gezeigt[n];                            /* liegt nicht drin: weg damit */
-      delete fertigJetzt[n];
-    });
-    if (fehlt) korbLesen(function () { offer.__cmSig = ''; run(); });
-    if (!teile.length) return;
-    teile.forEach(function (t, i) { t.s = schwelle(t.name); t.idx = i; });
-    teile.sort(function (a, b) { return a.s === b.s ? a.idx - b.idx : a.s - b.s; });
-
-    var sig = Object.keys(fertigJetzt).sort().join(',') + '|' + teile.map(function (t) {
-      var w = variante(t.name) || {};
-      return t.name + (t.fertig ? ':fertig:' + (w.color || '') + '/' + (w.size || '') : '');
-    }).join(';') + '#' +
-      all.map(function (i) { return [i.name, i.color, i.size, i.btn.disabled ? 'x' : 'o'].join('|'); }).join(';');
-    if (offer.__cmSig === sig && offer.querySelector('.cm-gift')) return;
-    offer.__cmSig = sig;
-    /* Scrollstand merken, sonst springt der Inhalt beim Neuaufbau. */
-    var scroller = offer.closest('.bogos-gift-slider-modal');
-    var stand = scroller ? scroller.scrollTop : 0;
-    [].forEach.call(offer.querySelectorAll('.cm-gift'), function (b) { b.remove(); });
-    var frag = document.createDocumentFragment();
-    teile.forEach(function (t) {
-      var box = t.fertig ? buildFertig(t.fertig) : buildOne(t.items, offer);
-      if (box) frag.appendChild(box);
-    });
-    if (!frag.childNodes.length) return;
-    offer.insertBefore(frag, offer.firstChild);
-    offer.classList.add('cm-gift-on');
-    if (scroller && stand) scroller.scrollTop = stand;
+  function cartBody() {
+    var d = document.querySelector('.drawer--cart');
+    return d ? d.querySelector('.drawer__body') : null;
   }
-
+  function giftContainer() {
+    var body = cartBody(); if (!body) return null;
+    var itemsBlock = [].slice.call(body.children).filter(function (ch) {
+      return ch.classList && ch.classList.contains('cart-block') && ch.querySelector('cart-items');
+    })[0];
+    var c = document.getElementById('cm-giftcart');
+    if (!c) { c = document.createElement('div'); c.id = 'cm-giftcart'; c.className = 'cm-giftcart'; }
+    if (itemsBlock) {
+      if (c.parentNode !== body || c.nextElementSibling !== itemsBlock) body.insertBefore(c, itemsBlock);
+    } else if (c.parentNode !== body) {
+      body.appendChild(c);
+    }
+    return c;
+  }
+  function hideNativeGiftLines() {
+    var drawer = document.querySelector('.drawer--cart'); if (!drawer) return;
+    [].forEach.call(drawer.querySelectorAll('.cart__item'), function (it) {
+      var t = it.getAttribute('data-item-title') || '';
+      if (/\u{1F381}|\(100% off\)/iu.test(t)) it.classList.add('cm-gift-line');
+    });
+  }
+  /* Baut die Geschenk-Kaesten fuer ein BOGOS-Angebot und gibt sie zurueck
+     (ohne sie einzuhaengen). Gerendert wird oben im Warenkorb, nicht im Popup. */
   /* Kasten für ein Geschenk, das in diesem Fenster schon genommen wurde. */
   function buildFertig(info) {
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     /* Gewählte Variante mit anzeigen, in derselben Schreibweise wie auf der
        Produktseite, damit der Kunde sieht, was im Warenkorb liegt. */
-    var gew = variante(info.name) || {};
+    var gew = variante(info.name) || {}; var vb = fgThumb(info.name, gew.color); if (vb) info = { name: info.name, img: vb, old: info.old };
     var zeilen = '';
     if (gew.color) zeilen += '<div class="cm-gift__label"><b>Veredelung:</b><small>' + esc(gew.color) + '</small></div>';
     if (gew.size) zeilen += '<div class="cm-gift__label"><b>Größe:</b><small>' + esc(gew.size) + '</small></div>';
     var box = document.createElement('div');
     box.className = 'cm-gift cm-gift--fertig';
     box.setAttribute('data-cm-produkt', info.name || '');
-    box.innerHTML = '<div class="cm-gift__top">' + (info.img ? '<img class="cm-gift__img" src="' + esc(info.img) + '" alt="">' : '') +
+    var stufe = stufenName(info.name);
+    box.innerHTML = (stufe ? '<p class="cm-gift__tier">' + esc(stufe) + '</p>' : '') + '<div class="cm-gift__top">' + (info.img ? '<img class="cm-gift__img" src="' + esc(info.img) + '" alt="">' : '') +
       '<div><p class="cm-gift__name">' + esc(info.name) + '</p><div class="cm-gift__price"><span class="cm-gift__free">Gratis</span>' +
       (info.old ? '<span class="cm-gift__old">' + esc(info.old) + '</span>' : '') + '</div></div></div>' +
       zeilen +
@@ -980,7 +998,8 @@ document.addEventListener('DOMContentLoaded', function () {
       var byName = items.filter(function (i) { return i.name === sel.name; });
       var colors = uniq(byName.map(function (i) { return i.color; })).filter(Boolean);
       var sizes = byName.filter(function (i) { return i.color === sel.color && i.size; });
-      var h = '<div class="cm-gift__top">' + (cur.img ? '<img class="cm-gift__img" src="' + esc(cur.img) + '" alt="">' : '') +
+      var stufe = stufenName(cur.name);
+      var h = (stufe ? '<p class="cm-gift__tier">' + esc(stufe) + '</p>' : '') + '<div class="cm-gift__top">' + (cur.img ? '<img class="cm-gift__img" src="' + esc(cur.img) + '" alt="">' : '') +
         '<div><p class="cm-gift__name">' + esc(cur.name) + '</p><div class="cm-gift__price"><span class="cm-gift__free">Gratis</span>' + (cur.old ? '<span class="cm-gift__old">' + esc(cur.old) + '</span>' : '') + '</div></div></div>';
       if (names.length > 1) h += row('Geschenk') + '<div class="cm-gift__seg">' + names.map(function (n) { return '<button type="button" data-k="name" data-v="' + esc(n) + '" class="' + (n === sel.name ? 'is-on' : '') + '">' + esc(n) + '</button>'; }).join('') + '</div>';
       var ci = Math.max(0, colors.indexOf(sel.color));
@@ -988,7 +1007,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (sizes.length > 1) h += row('Größe', esc(sel.size)) + '<div class="cm-gift__pills">' + sizes.map(function (i) { return '<button type="button" data-k="size" data-v="' + esc(i.size) + '" class="' + (i.size === sel.size ? 'is-on' : '') + '">' + esc(i.size) + '</button>'; }).join('') + '</div>';
       var wartet = !!laeuft[sel.name];
       var aus = wartet || cur.btn.disabled;
-      var text = wartet ? 'Wird hinzugefügt …' : (cur.btn.disabled ? 'Bereits gewählt' : 'Gratis hinzufügen');
+      var text = wartet ? 'Wird hinzugefügt …' : (cur.btn.disabled ? 'Bereits gewählt' : 'Geschenk hinzufügen');
       h += '<button type="button" class="cm-gift__cta"' + (aus ? ' disabled' : '') + '>' + text + '</button>';
       box.innerHTML = h;
       var seg = box.querySelector('.cm-gift__seg--color');
@@ -1026,79 +1045,133 @@ document.addEventListener('DOMContentLoaded', function () {
     return box;
   }
   function run() {
-    var pop = document.getElementById('freegifts-main-popup-container'); if (!pop) return;
+    var pop = document.getElementById('freegifts-main-popup-container');
+    var c = giftContainer();
     try {
-      /* Fenster zu (BOGOS setzt visibility auf hidden) oder kein Geschenk
-         mehr drin: eigene Kästen entfernen und Merkliste leeren, damit
-         beim nächsten Öffnen von vorne aufgebaut wird und kein veralteter
-         Kasten stehen bleibt. */
-      var zu = getComputedStyle(pop).visibility === 'hidden';
-      if (zu || !pop.querySelector('.bogos-offer-gift-item')) {
-        gezeigt = {}; auswahl = {}; laeuft = {}; ausKorb = {}; fertigJetzt = {}; korbGelesen = false;
-        [].forEach.call(pop.querySelectorAll('.cm-gift'), function (b) { b.remove(); });
-        [].forEach.call(pop.querySelectorAll('.cm-gift-on'), function (o) { o.classList.remove('cm-gift-on'); o.__cmSig = ''; });
+      if (!c) return;
+      var cartSig = [].slice.call(document.querySelectorAll('.drawer--cart .cart__item')).map(function (it) { return it.getAttribute('data-item') || ''; }).join(',');
+      if (c.__cartSig !== cartSig) { c.__cartSig = cartSig; korbGelesen = false; korbLesen(function () { run(); }); }
+      /* Eingelegte Geschenke immer aus dem echten Warenkorb ableiten, damit
+         sie auch ohne offene Angebote und nach einem Seitenwechsel sichtbar
+         bleiben. Fehlt die (versteckte) Warenkorb-Zeile, verschwindet die Kachel. */
+      var imKorb = {};
+      [].forEach.call(document.querySelectorAll('.drawer--cart .cart__item'), function (it) {
+        var titel = it.getAttribute('data-item-title') || '';
+        if (!/\u{1F381}|\(100% off\)/iu.test(titel)) return;
+        var nm = titel.replace(/^\s*\u{1F381}\s*/u, '').split('(100% off)')[0].trim();
+        if (!nm) return;
+        imKorb[nm] = true;
+        var im = it.querySelector('img'); var imgSrc = im ? im.getAttribute('src') : ''; if (!gezeigt[nm]) { gezeigt[nm] = { name: nm, img: imgSrc, seen: true }; }
+        else { gezeigt[nm].seen = true; if (imgSrc) gezeigt[nm].img = imgSrc; }
+        fertigJetzt[nm] = true;
+        if (!auswahl[nm]) {
+          var vt = '', dash = titel.lastIndexOf(' - ');
+          if (dash > -1) vt = titel.slice(dash + 3).trim();
+          var teile2 = vt.split('/').map(function (x) { return x.trim(); }).filter(Boolean);
+          var farbe2 = teile2.length && COLORS.test(teile2[0]) ? teile2.shift() : '';
+          auswahl[nm] = { color: farbe2, size: teile2.join(' / ') };
+        }
+      });
+      Object.keys(fertigJetzt).forEach(function (n) {
+        if (laeuft[n]) return;
+        if (!imKorb[n]) { delete fertigJetzt[n]; delete gezeigt[n]; delete auswahl[n]; }
+      });
+      /* BOGOS baut seinen Angebots-Container bei jeder Warenkorb-Aenderung
+         kurz ab und wieder auf; in dem Moment liefert read() nichts. Darum
+         merken wir die Stufen in waehlerCache und rendern die Waehler daraus,
+         unabhaengig vom momentanen BOGOS-Zustand. So laden die Bilder der
+         anderen Geschenke beim Einlegen nicht mehr nach. */
+      var liveOffers = pop ? [].slice.call(pop.querySelectorAll('.bogos-slider-offer')) : [];
+      liveOffers.forEach(function (offer) {
+        var all = read(offer);
+        if (!all.length) return;
+        uniq(all.map(function (i) { return i.name; })).forEach(function (n) {
+          var items = all.filter(function (i) { return i.name === n; });
+          waehlerCache[n] = { stage: schwelle(n), offer: offer, items: items };
+          if (!gezeigt[n]) gezeigt[n] = { name: n, img: items[0].img, old: items[0].old };
+        });
+      });
+      var hatCache = Object.keys(waehlerCache).length > 0;
+      if (!hatCache && !Object.keys(fertigJetzt).length) {
+        gezeigt = {}; auswahl = {}; laeuft = {}; ausKorb = {}; korbGelesen = false;
+        if (c.innerHTML) c.innerHTML = '';
+        hideNativeGiftLines();
+        return;
       }
-      /* Manche Modal-Skripte sperren das Scrollen, indem sie touchmove auf
-         dem Dokument abfangen. Innerhalb des Geschenk-Fensters lassen wir
-         das Ereignis nicht weiterlaufen, damit der Inhalt scrollbar bleibt. */
-      if (!pop.__cmTouch) {
-        pop.__cmTouch = true;
-        pop.addEventListener('touchmove', function (e) { e.stopPropagation(); }, { passive: true });
+      function cmSumme() {
+        var el = document.querySelector('.drawer--cart .cart__total__price, .drawer--cart [data-cart-total]');
+        if (el) {
+          var tt = el.textContent.replace(/[^0-9.,]/g, '').replace(/\./g, '').replace(',', '.');
+          var n = parseFloat(tt);
+          if (!isNaN(n)) return n;
+        }
+        return korbSumme / 100;
       }
-      [].forEach.call(pop.querySelectorAll('.bogos-slider-offer'), build);
-
-      /* Überschrift und Unterzeile richten sich danach, wie viele Geschenke
-         gerade im Fenster stehen. */
-      var kaesten = [].slice.call(pop.querySelectorAll('.cm-gift'));
-      var anzahl = kaesten.length;
-
-      /* Die Überschrift benennt jedes Geschenk so, wie es auch in der
-         Fortschrittsleiste im Warenkorb steht (X-Mas Gift, Free Gift,
-         VIP Gift), in der Reihenfolge der Kästen. Enden alle Namen auf
-         " Gift", wird das Wort nur einmal am Ende gezeigt, z. B.
-         "Dein X-Mas, Free & VIP Gift". Sonst werden die Namen voll
-         aufgezählt. Lässt sich keine Stufe bestimmen, bleibt es beim
-         neutralen "Dein Geschenk". */
-      var namen = kaesten.map(function (k) {
-        return stufenName(k.getAttribute('data-cm-produkt') || '');
-      }).filter(Boolean);
-      var titelText;
-      if (namen.length) {
-        var alleGift = namen.every(function (n) { return /\sGift$/i.test(n); });
-        var teile = alleGift ? namen.map(function (n) { return n.replace(/\s*Gift$/i, ''); }) : namen;
-        var reihe = teile.length === 1
-          ? teile[0]
-          : teile.slice(0, -1).join(', ') + ' & ' + teile[teile.length - 1];
-        titelText = 'Dein ' + reihe + (alleGift ? ' Gift' : '');
-      } else {
-        titelText = 'Dein Geschenk';
+      var summe = cmSumme();
+      /* Gewuenschte Boxen in Reihenfolge: erst Waehler fuer offene, erreichte
+         Stufen, dann "Liegt im Warenkorb" fuer eingelegte. */
+      var desired = [];
+      Object.keys(waehlerCache).forEach(function (n) {
+        if (fertigJetzt[n]) return;
+        var s = waehlerCache[n].stage;
+        if (isFinite(s) && s > summe + 0.001) return;
+        var items = waehlerCache[n].items;
+        var colors = uniq(items.map(function (i) { return i.color; })).filter(Boolean);
+        var sizes = uniq(items.map(function (i) { return i.size; })).filter(Boolean);
+        var key = (function () { var hatBild = items.some(function (i) { return i.img; }); return 'C|' + n + '|' + stufenName(n) + '|' + colors.join(',') + '|' + sizes.join(',') + '|img:' + (hatBild ? 1 : 0); })();
+        desired.push({ name: n, stage: s, key: key, make: function () { return buildOne(waehlerCache[n].items, waehlerCache[n].offer); } });
+      });
+      Object.keys(fertigJetzt).forEach(function (n) {
+        if (!gezeigt[n]) return;
+        var w = variante(n) || {};
+        var key = 'F|' + n + '|' + stufenName(n) + '|' + (w.color || '') + '/' + (w.size || '') + '|img:' + (gezeigt[n].img ? 1 : 0);
+        desired.push({ name: n, stage: schwelle(n), key: key, make: function () { return buildFertig(gezeigt[n]); } });
+      });
+      var gesehen = {};
+      desired = desired.filter(function (d) { if (gesehen[d.name]) return false; gesehen[d.name] = true; return true; });
+      desired.sort(function (a, b) {
+        var sa = isFinite(a.stage) ? a.stage : -1;
+        var sb = isFinite(b.stage) ? b.stage : -1;
+        return sa - sb;
+      });
+      if (!desired.length) {
+        if (c.innerHTML) c.innerHTML = '';
+        hideNativeGiftLines();
+        return;
       }
-
-      /* Der Satz fordert zuerst zur Auswahl auf, dann folgt, wie viele
-         gratis dazukommen. Das Zahlwort passt sich an: zwei -> "beide",
-         drei -> "alle drei", mehr -> "alle N". */
-      var subText;
-      if (anzahl === 1) {
-        subText = 'Wähle deine Variante, wir legen sie gratis dazu.';
-      } else {
-        var zahl = { 2: 'beide', 3: 'alle drei', 4: 'alle vier', 5: 'alle fünf', 6: 'alle sechs' };
-        var wort = zahl[anzahl] || 'alle ' + anzahl;
-        subText = 'Wähle je eine Variante, ' + wort + ' legen wir gratis dazu.';
-      }
-
-      var title = pop.querySelector('#bogos-gift-popup-title');
-      if (title && title.textContent.trim() !== titelText) title.textContent = titelText;
-
-      var head = pop.querySelector('.bogos-gifts-slider-header');
-      var sub = pop.querySelector('.cm-gift__sub');
-      if (!sub && head) { sub = document.createElement('p'); sub.className = 'cm-gift__sub'; head.parentNode.insertBefore(sub, head.nextSibling); }
-      if (sub && sub.textContent !== subText) sub.textContent = subText;
-    } catch (err) { [].forEach.call(pop.querySelectorAll('.cm-gift-on'), function (o) { o.classList.remove('cm-gift-on'); }); }
+      /* Abgleich statt Neuaufbau: Boxen mit gleichem Namen und gleichem
+         Zustand bleiben stehen (keine neu ladenden Bilder, kein Zucken),
+         nur geaenderte Boxen werden ersetzt. */
+      var head = c.querySelector('.cm-giftcart__head');
+      if (!head) { head = document.createElement('p'); head.className = 'cm-giftcart__head'; c.insertBefore(head, c.firstChild); }
+      var txt = desired.length > 1 ? 'Deine Gratis-Geschenke' : 'Dein Gratis-Geschenk';
+      if (head.textContent !== txt) head.textContent = txt;
+      var vorhanden = {};
+      [].forEach.call(c.querySelectorAll('.cm-gift'), function (el) { vorhanden[el.getAttribute('data-cm-produkt')] = el; });
+      var benutzt = {};
+      var prev = head;
+      desired.forEach(function (d) {
+        var el = vorhanden[d.name];
+        if (!(el && el.__cmKey === d.key)) {
+          var neu = d.make(); neu.__cmKey = d.key;
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+          el = neu;
+        }
+        benutzt[d.name] = true;
+        if (prev.nextSibling !== el) c.insertBefore(el, prev.nextSibling);
+        prev = el;
+      });
+      [].slice.call(c.querySelectorAll('.cm-gift')).forEach(function (el) {
+        if (!benutzt[el.getAttribute('data-cm-produkt')] && el.parentNode) el.parentNode.removeChild(el);
+      });
+      hideNativeGiftLines();
+    } catch (err) { }
   }
   var queued = false;
-  new MutationObserver(function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; run(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; run(); }); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   run();
 })();
+  
   </script>
   <script>
 /* Back-in-Stock "Benachrichtige mich, wenn verfügbar".

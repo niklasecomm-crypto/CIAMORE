@@ -33,7 +33,7 @@
      deshalb stehen unten die echten Dateinamen. Neues Bild = neuen
      Dateinamen hier eintragen. */
   section.cm-bp a.cm-bp__card[data-cm-glow-karte] {
-    background: #0b0b0f url('{{ 'glow-kachel.jpg_0cea0f13-9d3b-4ab0-a9fc-acb9ec9d78d7.jpg' | file_url }}') center / cover no-repeat !important;
+    background-color:#0b0b0f !important;background-image:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Cpath%20d=%22M50%2C2%20C51%2C44%2056%2C49%2098%2C50%20C56%2C51%2051%2C56%2050%2C98%20C49%2C56%2044%2C51%202%2C50%20C44%2C49%2049%2C44%2050%2C2%20Z%22%20fill=%22%23ffffff%22/%3E%3C/svg%3E'),url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Cpath%20d=%22M50%2C2%20C51%2C44%2056%2C49%2098%2C50%20C56%2C51%2051%2C56%2050%2C98%20C49%2C56%2044%2C51%202%2C50%20C44%2C49%2049%2C44%2050%2C2%20Z%22%20fill=%22%23ffffff%22/%3E%3C/svg%3E'),url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Cpath%20d=%22M50%2C2%20C51%2C44%2056%2C49%2098%2C50%20C56%2C51%2051%2C56%2050%2C98%20C49%2C56%2044%2C51%202%2C50%20C44%2C49%2049%2C44%2050%2C2%20Z%22%20fill=%22%23ffffff%22/%3E%3C/svg%3E'),url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Cpath%20d=%22M50%2C2%20C51%2C44%2056%2C49%2098%2C50%20C56%2C51%2051%2C56%2050%2C98%20C49%2C56%2044%2C51%202%2C50%20C44%2C49%2049%2C44%2050%2C2%20Z%22%20fill=%22%23ffffff%22/%3E%3C/svg%3E'),url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Cpath%20d=%22M50%2C2%20C51%2C44%2056%2C49%2098%2C50%20C56%2C51%2051%2C56%2050%2C98%20C49%2C56%2044%2C51%202%2C50%20C44%2C49%2049%2C44%2050%2C2%20Z%22%20fill=%22%23ffffff%22/%3E%3C/svg%3E'),url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Cpath%20d=%22M50%2C2%20C51%2C44%2056%2C49%2098%2C50%20C56%2C51%2051%2C56%2050%2C98%20C49%2C56%2044%2C51%202%2C50%20C44%2C49%2049%2C44%2050%2C2%20Z%22%20fill=%22%23ffffff%22/%3E%3C/svg%3E'),url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Cpath%20d=%22M50%2C2%20C51%2C44%2056%2C49%2098%2C50%20C56%2C51%2051%2C56%2050%2C98%20C49%2C56%2044%2C51%202%2C50%20C44%2C49%2049%2C44%2050%2C2%20Z%22%20fill=%22%23ffffff%22/%3E%3C/svg%3E') !important;background-position:right 46px top 30px,right 92px bottom 40px,right 150px top 52%,left 250px top 18px,right 22px top 78px,left 278px bottom 20px,right 120px top 24px !important;background-size:13px,16px,11px,10px,12px,14px,9px !important;background-repeat:no-repeat !important;
     border-color: rgba(233,207,138,.6) !important;
     color: #fff !important;
   }
@@ -52,6 +52,13 @@
     box-shadow: none !important;
   }
   section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__slot::before { display: none !important; }
+  /* --- Alles Gold -> Silber-Shimmer (Vorgabe Niklas) --- */
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte]{border-color:rgba(206,214,224,.5) !important;}
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__slot{border:1px solid rgba(206,214,224,.5) !important;}
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__slot span{background:linear-gradient(120deg,#8e97a1,#e9eef3 30%,#ffffff 50%,#c3cbd4 72%,#8e97a1) !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;color:transparent !important;}
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__per{color:#d4dae1 !important;}
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__badge{color:#e4e9ef !important;border:1px solid rgba(206,214,224,.55) !important;}
+  section.cm-bp a.cm-bp__card[data-cm-glow-karte] .cm-bp__go{background:linear-gradient(135deg,#c3cbd4,#eef2f6,#9aa3ad) !important;color:#161616 !important;}
 </style>
 
 {%- assign cm_ist_bundleseite = false -%}

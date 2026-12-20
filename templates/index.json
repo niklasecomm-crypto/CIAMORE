@@ -16,19 +16,47 @@
           "type": "slide",
           "name": "Xmas Banner",
           "settings": {
-            "image": "shopify://shop_images/banner-xmas-pc.jpg",
-            "image_mobile": "shopify://shop_images/meine_seite.png",
+            "image": "shopify://shop_images/38_9f8a98ad-9194-4b36-b30b-aa15ce404d5e.png",
+            "image_mobile": "shopify://shop_images/meine_seite_6f871a29-888e-49dd-bd6c-dd432c38230a.png",
             "link": "",
             "xmas_link_off": false,
+            "show_from": "",
+            "show_until": "2026-12-24T23:59:59+01:00",
             "alt": "CIAMORE Weihnachtsaktion",
-            "show_particles": false,
-            "show_until": "2026-12-24T23:59:59+01:00"
+            "show_particles": false
+          }
+        },
+        "slide_glow": {
+          "type": "slide",
+          "name": "New Year Glow Banner",
+          "settings": {
+            "image": "shopify://shop_images/Ciamore_Banner_ALLE_20.png",
+            "image_mobile": "shopify://shop_images/Ciamore_Banner_ALLE_17_6e615c25-3894-4dbd-b309-5c68bb3fafc1.png",
+            "link": "/apps/secomapp_freegifts_get_order/bundle/36180",
+            "xmas_link_off": true,
+            "show_from": "2026-12-25T00:00:00+01:00",
+            "show_until": "2026-12-31T23:59:59+01:00",
+            "alt": "CIAMORE New Year Glow",
+            "show_particles": false
+          }
+        },
+        "slide_neujahr": {
+          "type": "slide",
+          "name": "Banner ab 01.01.",
+          "settings": {
+            "link": "",
+            "xmas_link_off": true,
+            "show_from": "2027-01-01T00:00:00+01:00",
+            "show_until": "",
+            "alt": "CIAMORE",
+            "show_particles": false
           }
         },
         "gutschein_slide": {
           "type": "gutschein",
           "name": "Gutschein-Angebot",
           "settings": {
+            "show_from": "",
             "show_until": "2026-12-31T23:59:59+01:00",
             "eyebrow": "Du weißt nicht, was?",
             "heading": "Schenk, was immer",
@@ -46,31 +74,6 @@
             "button_link": "",
             "size": 40,
             "size_mobile": 28
-          }
-        },
-        "slide_glow": {
-          "type": "slide",
-          "name": "New Year Glow Banner",
-          "settings": {
-            "image": "shopify://shop_images/banner-newyear-pc.jpg",
-            "image_mobile": "shopify://shop_images/banner-newyear-handy.jpg",
-            "link": "/apps/secomapp_freegifts_get_order/bundle/36180",
-            "xmas_link_off": true,
-            "show_from": "2026-12-25T00:00:00+01:00",
-            "show_until": "2026-12-31T23:59:59+01:00",
-            "alt": "CIAMORE New Year Glow",
-            "show_particles": false
-          }
-        },
-        "slide_neujahr": {
-          "type": "slide",
-          "name": "Banner ab 01.01.",
-          "settings": {
-            "link": "",
-            "xmas_link_off": true,
-            "show_from": "2027-01-01T00:00:00+01:00",
-            "alt": "CIAMORE",
-            "show_particles": false
           }
         }
       },
@@ -215,6 +218,7 @@
         "button_label": "Anmelden",
         "hint_text": "Schon im Newsletter? Dann bekommst du alles automatisch.",
         "start_date": "2026-12-10T10:00:00",
+        "end_date": "2026-12-24T23:59:00",
         "klaviyo_list_id": "Y5yRHm",
         "size": 26,
         "size_mobile": 22,

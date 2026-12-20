@@ -29,50 +29,71 @@
 
   function injectDesktop() {
     document.querySelectorAll('.header__menu a.navlink--toplevel[href*="/collections/besteller"]').forEach(function (best) {
-      var anchor = best.closest('.menu__item') || best;
-      if (anchor.getAttribute('data-cm-nyg') === '1') return;
-      var clone = anchor.cloneNode(true);
-      strip(clone);
-      clone.classList.add('cm-nyg-navitem');
-      var ca = clone.querySelector('a.navlink--toplevel') || clone;
-      ca.setAttribute('href', URL);
-      ca.classList.add('cm-nyg-navlink');
-      setLabel(ca, TEXT);
-      anchor.insertAdjacentElement('afterend', clone);
-      anchor.setAttribute('data-cm-nyg', '1');
+      var bestItem = best.closest('.menu__item') || best;
+      var menu = bestItem.parentElement; if (!menu) return;
+      var existing = menu.querySelector('.cm-nyg-navitem');
+      if (!existing) {
+        var clone = bestItem.cloneNode(true);
+        strip(clone);
+        clone.classList.add('cm-nyg-navitem');
+        var ca = clone.querySelector('a.navlink--toplevel') || clone;
+        ca.setAttribute('href', URL);
+        ca.classList.add('cm-nyg-navlink');
+        setLabel(ca, TEXT);
+        bestItem.insertAdjacentElement('afterend', clone);
+        existing = clone;
+      }
+      /* immer direkt hinter Bestseller halten (zweite Kategorie, vor X-Mas) */
+      if (bestItem.nextElementSibling !== existing) {
+        bestItem.insertAdjacentElement('afterend', existing);
+      }
     });
   }
 
   function injectMobile() {
     document.querySelectorAll('a.sliderow__title[href*="/collections/besteller"]').forEach(function (a) {
       var row = a.closest('.sliderow'); if (!row) return;
-      var anchor = row.closest('.sliderule__wrapper') || row;
-      if (anchor.getAttribute('data-cm-nyg') === '1') return;
-      var clone = anchor.cloneNode(true);
-      strip(clone);
-      clone.classList.add('cm-nyg-sliderow');
-      var ca = clone.querySelector('a.sliderow__title');
-      if (ca) { ca.setAttribute('href', URL); setLabel(ca, TEXT); }
-      anchor.insertAdjacentElement('afterend', clone);
-      anchor.setAttribute('data-cm-nyg', '1');
+      var bestWrap = row.closest('.sliderule__wrapper') || row;
+      var menu = bestWrap.parentElement; if (!menu) return;
+      var existing = menu.querySelector('.cm-nyg-sliderow');
+      if (!existing) {
+        var clone = bestWrap.cloneNode(true);
+        strip(clone);
+        clone.classList.add('cm-nyg-sliderow');
+        var ca = clone.querySelector('a.sliderow__title');
+        if (ca) { ca.setAttribute('href', URL); setLabel(ca, TEXT); }
+        bestWrap.insertAdjacentElement('afterend', clone);
+        existing = clone;
+      }
+      /* Position: direkt hinter Bestseller (zweite Kategorie, vor X-Mas und Gutscheine) */
+      if (bestWrap.nextElementSibling !== existing) {
+        bestWrap.insertAdjacentElement('afterend', existing);
+      }
     });
   }
 
   function injectChips() {
     document.querySelectorAll('.cm-chips__track a.cm-chip[href*="/collections/besteller"]').forEach(function (best) {
-      if (best.getAttribute('data-cm-nyg') === '1') return;
-      var clone = best.cloneNode(true);
-      strip(clone);
-      clone.setAttribute('href', URL);
-      clone.classList.add('cm-nyg-chip', 'cm-chip--vip');
-      clone.classList.remove('cm-chip--outline', 'cm-chip--soft', 'cm-chip--sale', 'cm-chip--bundle', 'cm-chip--dark', 'is-current');
-      clone.removeAttribute('aria-current');
-      var media = clone.querySelector('.cm-chip__media'); if (media) media.innerHTML = '';
-      var label = clone.querySelector('.cm-chip__label');
-      if (label) { label.textContent = TEXT; } else { setLabel(clone, TEXT); }
-      if (location.pathname.indexOf('/bundle/36180') > -1) clone.classList.add('is-current');
-      best.insertAdjacentElement('afterend', clone);
-      best.setAttribute('data-cm-nyg', '1');
+      var track = best.parentElement; if (!track) return;
+      var existing = track.querySelector('.cm-nyg-chip');
+      if (!existing) {
+        var clone = best.cloneNode(true);
+        strip(clone);
+        clone.setAttribute('href', URL);
+        clone.classList.add('cm-nyg-chip', 'cm-chip--vip');
+        clone.classList.remove('cm-chip--outline', 'cm-chip--soft', 'cm-chip--sale', 'cm-chip--bundle', 'cm-chip--dark', 'is-current');
+        clone.removeAttribute('aria-current');
+        var media = clone.querySelector('.cm-chip__media'); if (media) media.innerHTML = '';
+        var label = clone.querySelector('.cm-chip__label');
+        if (label) { label.textContent = TEXT; } else { setLabel(clone, TEXT); }
+        if (location.pathname.indexOf('/bundle/36180') > -1) clone.classList.add('is-current');
+        best.insertAdjacentElement('afterend', clone);
+        existing = clone;
+      }
+      /* immer direkt hinter Bestseller-Chip halten (zweite Kategorie, vor X-Mas und Gutscheine) */
+      if (best.nextElementSibling !== existing) {
+        best.insertAdjacentElement('afterend', existing);
+      }
     });
   }
 
