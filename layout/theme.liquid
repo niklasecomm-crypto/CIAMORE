@@ -1390,6 +1390,10 @@ document.addEventListener('DOMContentLoaded', function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<script>
+/* Ciamore: Added-to-Cart an Klaviyo (Ausloeser fuer Warenkorb-Abbruch-Flow) */ (function () { if (window.__cmKlaviyoAtc) return; window.__cmKlaviyoAtc = true; function sende(cart) { if (!(window.klaviyo && window.klaviyo.track) && !window._learnq) return; if (!cart || !cart.items || !cart.items.length) return; var items = cart.items.filter(function (i) { return i.final_price > 0; }); if (!items.length) items = cart.items; var liste = items.map(function (i) { return { ProductID: String(i.product_id), ProductName: i.product_title, Quantity: i.quantity, ItemPrice: i.final_price / 100, RowTotal: i.final_line_price / 100, ProductURL: location.origin + String(i.url || '').split('?')[0], ImageURL: String(i.image || '').replace(/^\/\//, 'https://'), ProductCategories: i.product_type ? [i.product_type] : [] }; }); var payload = { $value: cart.total_price / 100, ItemNames: items.map(function (i) { return i.product_title; }), CheckoutURL: location.origin + '/checkout', Items: liste }; try { if (window.klaviyo && window.klaviyo.track) window.klaviyo.track('Added to Cart', payload); else window._learnq.push(['track', 'Added to Cart', payload]); } catch (e) {} } var letzteAnzahl = null, laeuft = false; function pruefe() { if (laeuft) return; laeuft = true; fetch('/cart.js', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) { laeuft = false; var n = c.item_count || 0; if (letzteAnzahl === null) { letzteAnzahl = n; return; } /* erster Lauf: nur merken */ if (n > letzteAnzahl) { letzteAnzahl = n; sende(c); } else { letzteAnzahl = n; } }).catch(function () { laeuft = false; }); } pruefe(); setInterval(function () { if (!document.hidden) pruefe(); }, 2500); })();
+</script>
+
   {%- render 'cm-bundle-preselect' -%}
 
 </html>
