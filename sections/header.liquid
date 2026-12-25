@@ -454,7 +454,7 @@
 {%- capture menu -%}
   <nav class="header__menu{% if settings.type_nav_caps %} caps{% endif %}" {{ highlight_style }}>
     {%- for link in linklists[main_menu_linklist].links -%}
-      {%- assign cm_lt = link.title | downcase -%}{%- if cm_lt contains 'geschenk' or link.url contains '/collections/geschenke' -%}{%- continue -%}{%- endif -%}
+      {%- assign cm_lt = link.title | downcase -%}{%- if cm_lt contains 'geschenk' or link.url contains '/collections/geschenke' or cm_lt contains 'guthaben' or cm_lt contains 'gutschein' or link.url contains 'guthaben' -%}{%- continue -%}{%- endif -%}
       {%- render 'nav-item', link: link, index: forloop.index, highlight_item: highlight_item -%}
     {%- endfor -%}
 
@@ -488,7 +488,7 @@
             <nav class="drawer__menu" data-scroll-lock-scrollable data-sliderule-pane="0" {{ highlight_style }}>
               <div class="drawer__main-menu{% if has_mobile_menu %} drawer__main-menu--desktop{% endif %}">
                 {%- for link in linklists[main_menu_linklist].links -%}
-                  {%- assign cm_lt = link.title | downcase -%}{%- if cm_lt contains 'geschenk' or link.url contains '/collections/geschenke' -%}{%- continue -%}{%- endif -%}
+                  {%- assign cm_lt = link.title | downcase -%}{%- if cm_lt contains 'geschenk' or link.url contains '/collections/geschenke' or cm_lt contains 'guthaben' or cm_lt contains 'gutschein' or link.url contains 'guthaben' -%}{%- continue -%}{%- endif -%}
                   {%- assign item_animation_delay = animation_delay_increment | times: forloop.index | plus: animation_delay -%}
                   {%- render 'nav-item-mobile', link: link, index: forloop.index, forloop_index: forloop.index, highlight_item: highlight_item, animation_delay: item_animation_delay, unique: 'mobile-menu--desktop' -%}
                 {%- endfor -%}
@@ -497,7 +497,7 @@
               {%- if has_mobile_menu -%}
                 <div class="drawer__main-menu drawer__main-menu--mobile">
                   {%- for link in linklists[mobile_menu_linklist].links -%}
-                    {%- assign cm_lt = link.title | downcase -%}{%- if cm_lt contains 'geschenk' or link.url contains '/collections/geschenke' -%}{%- continue -%}{%- endif -%}
+                    {%- assign cm_lt = link.title | downcase -%}{%- if cm_lt contains 'geschenk' or link.url contains '/collections/geschenke' or cm_lt contains 'guthaben' or cm_lt contains 'gutschein' or link.url contains 'guthaben' -%}{%- continue -%}{%- endif -%}
                     {%- assign item_animation_delay = animation_delay_increment | times: forloop.index | plus: animation_delay -%}
                     {%- render 'nav-item-mobile', link: link, index: forloop.index, forloop_index: forloop.index, highlight_item: highlight_item, animation_delay: item_animation_delay, unique: 'mobile-menu--mobile' -%}
                   {%- endfor -%}
