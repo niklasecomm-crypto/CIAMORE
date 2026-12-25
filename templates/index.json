@@ -80,8 +80,7 @@
       "block_order": [
         "slide_9GrUGg",
         "slide_glow",
-        "slide_neujahr",
-        "gutschein_slide"
+        "slide_neujahr"
       ],
       "name": "Rotierendes Banner",
       "settings": {
@@ -211,6 +210,7 @@
     },
     "ciamore_xmas_signup": {
       "type": "ciamore-xmas-signup",
+      "disabled": true,
       "settings": {
         "eyebrow": "X-Mas Sale · Jetzt anmelden",
         "heading": "Gratis-Piece sichern",
