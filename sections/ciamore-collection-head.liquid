@@ -70,13 +70,13 @@
   .cm-wear__label { font-family: var(--cm-body); font-size: 14px; font-weight: 600; color: var(--cm-ink); letter-spacing: 0; text-transform: none; }
   .cm-wear__track { position: relative; width: 44px; height: 26px; border-radius: 999px; background: #d9d4d4; }
   .cm-wear__knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); transition: transform .25s cubic-bezier(.3,.7,.4,1), background .25s; }
-  .cm-colhead.is-on .cm-wear__knob { transform: translateX(18px); background: #000; }
+  .cm-colhead.is-on .cm-wear__knob { transform: translateX(18px); background: #3c2e2b; }
   .cm-wear__input:focus-visible ~ .cm-wear .cm-wear__track { outline: 2px solid var(--cm-ink); outline-offset: 2px; }
 
   /* 1+3: Segment Produkt | Getragen, weiße Fläche gleitet */
   .cm-colhead[data-wear="seg"] .cm-ui--seg, .cm-colhead[data-wear="start"] .cm-ui--seg { display: inline-grid; }
   .cm-seg { position: relative; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 9px; isolation: isolate; overflow: hidden;
-    background: linear-gradient(135deg, #ecebe8 0%, #d9d7d3 52%, #cbc9c4 100%);
+    background: linear-gradient(135deg, #f3ece6 0%, #d9d7d3 52%, #cbc9c4 100%);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(0,0,0,.05), 0 1px 2px rgba(20,20,20,.06);
   }
   .cm-seg::after {
@@ -101,7 +101,7 @@
   .cm-thumbs { gap: 6px; }
   .cm-thumbs__btn {
     appearance: none; margin: 0; padding: 0; cursor: pointer; width: 42px; height: 42px; border-radius: 8px; overflow: hidden;
-    border: 2px solid transparent; background: #f3f1ee; opacity: .55; transition: opacity .2s, border-color .2s; -webkit-tap-highlight-color: transparent;
+    border: 2px solid transparent; background: #f7ede8; opacity: .55; transition: opacity .2s, border-color .2s; -webkit-tap-highlight-color: transparent;
   }
   .cm-thumbs__btn img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
   .cm-colhead:not(.is-on) .cm-thumbs__btn[data-on="0"], .cm-colhead.is-on .cm-thumbs__btn[data-on="1"] { opacity: 1; border-color: var(--cm-ink); }
@@ -125,7 +125,7 @@
   }
   .cm-dots { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 5px; z-index: 3; pointer-events: none; }
   .cm-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(33,33,33,.25); transition: background .2s, width .2s; }
-  .cm-dots i.is-active { background: #212121; width: 14px; border-radius: 3px; }
+  .cm-dots i.is-active { background: #43332f; width: 14px; border-radius: 3px; }
 </style>
 <script>
 (function () {
