@@ -2299,3 +2299,50 @@ a[href*="/collections/sale#"] {
 #cm-giftcart .cm-gift--fertig .cm-gift__cta { opacity: .55; cursor: default; pointer-events: none; }
 /* Geschenk-Zeilen im Warenkorb ausblenden (BOGOS fügt sie als cart-items ein) */
 .drawer--cart .cart__item.cm-gift-line { display: none !important; }
+
+/* ============================================================
+   SOFT-BLUSH: Verläufe raus, solide Beigetöne rein (26.12.)
+   ============================================================ */
+
+/* Varianten-/Größenauswahl: Verlauf-Track -> solides Beige */
+html body .cm-bvo__group--sw .cm-bvo__vals {
+  background: #f7ede8 !important;
+  box-shadow: inset 0 0 0 1px #e7dbd4 !important;
+}
+/* Ausgewähltes Feld: farbiger (helles Rosewood) statt weiß */
+html body .cm-bvo__group--sw .cm-bvo__vals::before {
+  background: #e3cac4 !important;
+  box-shadow: 0 1px 3px rgba(74,60,57,.18) !important;
+}
+/* Pill-Variante aktiv: Rosewood-Rahmen + zarter Füllton */
+html body .cm-bvo__group--pill .cm-bvo__btn.is-active {
+  border-color: #a5736b !important; background: #f7ede8 !important; color: #43332f !important;
+}
+
+/* Rabatt-Badge, Chips, Reviewkarten: Glas-Schimmer raus -> solides Beige */
+html body .product-item .sale-box,
+html body .cm-chips[data-v="glass"] .cm-chip:not(.cm-chip--vip) {
+  background: #f7ede8 !important;
+}
+html body .product-item .sale-box::before,
+html body .cm-chips[data-v="glass"] .cm-chip:not(.cm-chip--vip)::before {
+  display: none !important;
+}
+
+/* Bundle-Kopf: Silber-Verlauf -> solides Beige */
+html body .bogos-bundle-page-header {
+  background: #f7ede8 !important;
+  border: 1px solid #efe3dd !important;
+  box-shadow: 0 10px 24px -18px rgba(74,60,57,.30) !important;
+}
+/* 5 für 79 (VIP): dunkler Verlauf -> solides tiefes Rosewood */
+html body .cm-vip .bogos-bundle-page-header {
+  background: #43332f !important;
+  border: 1px solid rgba(165,115,107,.55) !important;
+}
+html body .cm-vip .bogos-bundle-page-header .ciamore-feature-badge,
+html body mobile-menu a.sliderow__title[href$="/bundle/28201"]::after {
+  background: #43332f !important;
+}
+
+/* generell: dunkle Schwarz-Glanz-Verläufe -> solides tiefes Rosewood */
