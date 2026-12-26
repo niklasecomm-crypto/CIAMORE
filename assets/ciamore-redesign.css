@@ -607,27 +607,24 @@ body:not(.cm-multi-pdp).template-product .product__images .image-wrapper { backg
 
 /* Rabatt-Badge im Glas-Look der "Was unsere Kundinnen sagen"-Karten */
 .product-item .sale-box {
-  background:
-    linear-gradient(145deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 38%, rgba(255,255,255,0) 60%),
-    #f7ede8 !important;
+  background: #f7ede8 !important;
   color: #4a3c39 !important;
   border: 1px solid rgba(0,0,0,.07) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.95),
     inset 0 -1px 0 rgba(0,0,0,.035),
     0 4px 12px -6px rgba(20,20,20,.18) !important;
   overflow: hidden;
 }
 .product-item .sale-box::before {
   content: ""; position: absolute; top: -60%; left: -30%; width: 60%; height: 220%;
-  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0));
+  background: transparent;
   transform: rotate(20deg); pointer-events: none;
 }
 
 /* "Trending now": Gold mit statischem Glanz, etwas größer als "Bestseller" */
 .cm-head .cm-head__sub {
   font-size: 1.15em; font-weight: inherit; letter-spacing: inherit; line-height: 1.05;
-  background: linear-gradient(100deg, #a5736b 0%, #a5736b 22%, #cda39b 42%, #a5736b 58%, #a5736b 78%, #cda39b 100%);
+  background: #a5736b;
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
 }
@@ -725,15 +722,15 @@ html body tooltip-component.swatch__button { border-radius: 6px !important; }
 /* Kollektions-Pills über dem Banner im Glas-Look der Rabatt-Badges (außer 5 für 79) */
 html body .cm-chips[data-v="glass"] .cm-chip:not(.cm-chip--vip) {
   position: relative; overflow: hidden;
-  background: linear-gradient(145deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 38%, rgba(255,255,255,0) 60%), #f7ede8 !important;
+  background: #f7ede8 !important;
   border: 1px solid rgba(0,0,0,.07) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.035), 0 4px 12px -6px rgba(20,20,20,.18) !important;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,.035), 0 4px 12px -6px rgba(20,20,20,.18) !important;
   isolation: isolate;
 }
 html body .cm-chips[data-v="glass"] .cm-chip:not(.cm-chip--vip):not(.cm-chip--sale) { color: #4a3c39 !important; }
 html body .cm-chips[data-v="glass"] .cm-chip:not(.cm-chip--vip)::before { z-index: -1;
   content: ""; position: absolute; top: -60%; left: -30%; width: 60%; height: 220%;
-  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0));
+  background: transparent;
   transform: rotate(20deg); pointer-events: none;
 }
 
@@ -852,8 +849,8 @@ html body .drawer--cart .drawer__head .drawer__close svg { width: 20px !importan
 
 /* Handy-Menü: Top-Deal-Badge im gleichen Schwarz-Glanz */
 html body mobile-menu a.sliderow__title[href$="/bundle/28201"]::after {
-  background: linear-gradient(155deg, #3a3a3a 0%, #0d0d0d 45%, #000 75%, #1a1a1a 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px rgba(201,164,92,.35) !important;
+  background: #43332f !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px rgba(165,115,107,.35) !important;
 }
 
 /* Handy-Menü-X wie beim Warenkorb: ohne Hintergrund, Symbol 20px */
@@ -869,19 +866,15 @@ html body .drawer--header .drawer__head .drawer__close svg { width: 20px !import
 /* Bundle-Seiten: Kopf-Kasten im gleichen Look wie die Startseiten-Karten */
 /* Mix your Set + 3 für 69: Silber-Verlauf mit Glanzstreifen */
 body:not(.cm-vip) .bogos-bundle-page-header {
-  background:
-    linear-gradient(115deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.55) 28%, rgba(255,255,255,0) 38%),
-    linear-gradient(135deg, #fdfbf8 0%, #f3ece6 55%, #ece0da 100%) !important;
+  background: #f7ede8 !important;
   border: 1px solid #efe3dd !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 24px -18px rgba(20,20,20,.35) !important;
+  box-shadow: 0 10px 24px -18px rgba(20,20,20,.35) !important;
 }
 /* 5 für 79: Schwarz-Glanz */
 .cm-vip .bogos-bundle-page-header {
-  background:
-    linear-gradient(115deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.08) 28%, rgba(255,255,255,0) 38%),
-    linear-gradient(155deg, #303030 0%, #0d0d0d 38%, #000 70%, #151515 100%) !important;
-  border: 1px solid rgba(201,164,92,.6) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 36px -18px rgba(0,0,0,.65), 0 10px 30px -22px rgba(201,164,92,.5) !important;
+  background: #43332f !important;
+  border: 1px solid rgba(165,115,107,.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 36px -18px rgba(0,0,0,.65), 0 10px 30px -22px rgba(165,115,107,.5) !important;
 }
 /* Die Zeile "★ TOP-DEAL" hatte hier einen eigenen dunklen Verlauf als
    Hintergrund. Weil das Pseudoelement display:block ist, lief der ueber
@@ -889,9 +882,9 @@ body:not(.cm-vip) .bogos-bundle-page-header {
    dahinter: sichtbar als schwarzer Kasten hinter der Zeile. Entfernt,
    das Banner bringt seinen Hintergrund schon selbst mit. */
 .cm-vip .bogos-bundle-page-header .ciamore-feature-badge {
-  background: linear-gradient(145deg, #2b2b2b 0%, #141414 60%, #0b0b0b 100%) !important;
+  background: #43332f !important;
   border: 0 !important;
-  box-shadow: inset 0 0 0 1px rgba(201,164,92,.45), inset 0 1px 0 rgba(255,255,255,.12);
+  box-shadow: inset 0 0 0 1px rgba(165,115,107,.45), inset 0 1px 0 rgba(255,255,255,.12);
 }
 
 /* =====================================================================
@@ -930,7 +923,7 @@ body.bundle-newyearglow .bogos-bundle-page-header {
   text-shadow: 0 1px 8px rgba(0,0,0,.85);
 }
 .bundle-newyearglow .bogos-bp-header-title {
-  background: linear-gradient(92deg, #a5736b 0%, #fff3cf 30%, #cda39b 52%, #ffffff 70%, #a5736b 100%);
+  background: #a5736b;
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent !important;
   filter: drop-shadow(0 2px 10px rgba(0,0,0,.9));
@@ -1005,7 +998,7 @@ body.bundle-xmas .bogos-bundle-page-header {
        Der Grundverlauf laeuft senkrecht, damit das Blau auch im
        sehr breiten Kasten oben steht und nicht nach links rutscht. */
     radial-gradient(640px 320px at 50% -60px, rgba(186,146,66,.26), rgba(186,146,66,0) 70%),
-    linear-gradient(180deg, #1c2639 0%, #0e1422 55%, #06080f 100%) !important;
+    #43332f !important;
   background-clip: padding-box !important;
   /* Kein echter Rahmen mehr. Die Linie zeichnet ::after als Verlauf,
      weil eine border nur eine Farbe kann. */
@@ -1027,9 +1020,7 @@ body.bundle-xmas .bogos-bundle-page-header::after {
   /* Die dunkelsten Stopps liegen bei #8a5f58, nicht tiefer. Mit
      #6f4c16 an den Enden verschwand die Kontur unten rechts fast
      im dunklen Grund. */
-  background: linear-gradient(120deg,
-    #8a5f58 0%, #c08f87 16%, #cda39b 32%, #fdfbf8 47%,
-    #c08f87 64%, #a5736b 82%, #8a5f58 100%);
+  background: #f7ede8;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
           mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -1050,7 +1041,7 @@ body.bundle-xmas .bogos-bundle-page-header::before {
   /* Enden bewusst nicht dunkler als #a5736b. Mit #8a5f58 lag der
      Kontrast der dunklen Schrift am linken Rand bei 3,3:1, zu wenig
      fuer 10-11px. So sind es 5,7:1. */
-  background: linear-gradient(100deg, #a5736b 0%, #fdfbf8 47%, #c08f87 100%) !important;
+  background: #f7ede8 !important;
   color: #211704 !important;
   opacity: 1 !important;
   font-size: 11px !important;
@@ -1075,9 +1066,7 @@ body.bundle-xmas .bogos-bundle-page-header::before {
 
 /* Titel: Goldfolie mit harter Kante */
 body.bundle-xmas .bogos-bp-header-title {
-  background: linear-gradient(94deg,
-    #6f4c16 0%, #a5736b 18%, #cda39b 34%, #fdfbf8 47%,
-    #fdfbf8 53%, #c08f87 66%, #a5736b 82%, #6f4c16 100%);
+  background: #f7ede8;
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent !important;
 }
@@ -1101,8 +1090,7 @@ body.bundle-xmas .bogos-bundle-page-header .ciamore-feature-badge::after {
   position: absolute; inset: 0; pointer-events: none;
   border-radius: 999px;
   padding: 1px;
-  background: linear-gradient(100deg,
-    #8a5f58 0%, #cda39b 28%, #fdfbf8 50%, #c08f87 72%, #8a5f58 100%);
+  background: #f7ede8;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
           mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -1120,8 +1108,7 @@ body.bundle-xmas .bogos-bundle-page-header .ciamore-feature-badge span {
    Die drei URLs stehen auch in snippets/freegifts-snippet.liquid. Wenn
    dort ein Icon getauscht wird, muss es hier mit. */
 body.bundle-xmas .bogos-bundle-page-header .ciamore-feature-badge img {
-  content: linear-gradient(100deg,
-    #8a5f58 0%, #cda39b 28%, #fdfbf8 50%, #c08f87 72%, #8a5f58 100%) !important;
+  content: #f7ede8 !important;
   filter: none !important;
   -webkit-mask-size: contain !important;     mask-size: contain !important;
   -webkit-mask-repeat: no-repeat !important; mask-repeat: no-repeat !important;
@@ -1173,7 +1160,7 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
    .cm-bp__card.is-featured schlaegt (sonst Gleichstand, und die inline
    im Sektions-Markup stehende Theme-Regel gewinnt die Reihenfolge). */
 [data-cm-xmas-sektion] .cm-bp__card.is-featured[data-cm-xmas-karte] {
-  background: linear-gradient(168deg, #1c2639 0%, #0e1422 55%, #06080f 100%) !important;
+  background: #43332f !important;
   border: 1px solid #c08f87 !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
 }
@@ -1225,7 +1212,7 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
    Der hellste Punkt im Verlauf bleibt bei #cda39b. Die Leiste liegt auf
    #fdfbf8, ein hellerer Ton waere darauf kaum noch zu sehen. */
 .cm-chips .cm-xm-chip .cm-chip__label {
-  background: linear-gradient(92deg, #8a6220 0%, #c08f87 30%, #a5736b 55%, #cda39b 75%, #7c561d 100%) !important;
+  background: #a5736b !important;
   -webkit-background-clip: text !important; background-clip: text !important;
   -webkit-text-fill-color: transparent !important; color: transparent !important;
 }
@@ -1240,12 +1227,12 @@ html body .cm-chips[data-v="text"] .cm-nyg-chip.is-current::after {
 /* Hoehere Spezifitaet als die VIP-Default-Regel. */
 .cm-chips[data-v="text"] .cm-xm-chip.cm-chip--vip::after {
   height: 2.5px !important;
-  background: linear-gradient(90deg, #a5736b, #cda39b, #a5736b) !important;
-  box-shadow: 0 1px 6px -1px rgba(201,164,92,.5) !important;
+  background: #a5736b !important;
+  box-shadow: 0 1px 6px -1px rgba(165,115,107,.5) !important;
 }
 /* Header-Menue (nicht die Chip-Leiste) */
 html body .cm-xm-navlink span {
-  background: linear-gradient(92deg, #8a6220 0%, #c08f87 30%, #a5736b 55%, #cda39b 75%, #7c561d 100%) !important;
+  background: #a5736b !important;
   -webkit-background-clip: text !important; background-clip: text !important;
   -webkit-text-fill-color: transparent !important; color: transparent !important;
   font-weight: 700 !important;
@@ -1253,7 +1240,7 @@ html body .cm-xm-navlink span {
 /* Handy-Menue: normale Zeile, nur die Schrift in Gold. Das Menue liegt
    auf Weiss, deshalb derselbe Verlauf wie oben und kein hellerer. */
 .cm-xm-sliderow .sliderow__title > span {
-  background: linear-gradient(92deg, #8a6220 0%, #c08f87 30%, #a5736b 55%, #cda39b 75%, #7c561d 100%) !important;
+  background: #a5736b !important;
   -webkit-background-clip: text !important; background-clip: text !important;
   -webkit-text-fill-color: transparent !important; color: transparent !important;
   font-weight: 700 !important;
@@ -1278,12 +1265,12 @@ html body.template-product .product__price .discount-badge {
 /* Produktseite: Veredelung-Auswahl im Silber-Verlauf mit Glanzstreifen (wie Bundle-Kacheln) */
 html body.template-product .radio__fieldset--swatches .radio__buttons {
   position: relative; isolation: isolate; overflow: hidden;
-  background: linear-gradient(135deg, #fdfbf8 0%, #f3ece6 55%, #ece0da 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px #efe3dd !important;
+  background: #f7ede8 !important;
+  box-shadow: inset 0 0 0 1px #efe3dd !important;
 }
 html body.template-product .radio__fieldset--swatches .radio__buttons::after {
   content: ""; position: absolute; z-index: -1; top: -60%; left: -10%; width: 40%; height: 220%; pointer-events: none;
-  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.6), rgba(255,255,255,0)); transform: rotate(18deg);
+  background: transparent; transform: rotate(18deg);
 }
 
 /* Bundle-Produkte (cm-multi-pdp): Veredelung-Toggle 1:1 wie Einzelprodukte */
@@ -1292,8 +1279,8 @@ html body.template-product .radio__fieldset--swatches .radio__buttons::after {
   display: grid !important; grid-auto-flow: column !important; grid-auto-columns: minmax(0, 1fr) !important; gap: 6px !important;
   padding: 4px; border-radius: 10px !important; margin: 0 -2px !important;
   position: relative; isolation: isolate; overflow: hidden;
-  background: linear-gradient(135deg, #fdfbf8 0%, #f3ece6 55%, #ece0da 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px #efe3dd !important;
+  background: #f7ede8 !important;
+  box-shadow: inset 0 0 0 1px #efe3dd !important;
 }
 /* Gleitende weiße Fläche (Slider-Pill) — 1:1 wie Einzelprodukte */
 .cm-multi-pdp .product__selectors .radio__buttons::before {
@@ -1306,7 +1293,7 @@ html body.template-product .radio__fieldset--swatches .radio__buttons::after {
 /* Shine-Overlay */
 .cm-multi-pdp .product__selectors .radio__buttons::after {
   content: ""; position: absolute; z-index: -1; top: -60%; left: -10%; width: 40%; height: 220%; pointer-events: none;
-  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.6), rgba(255,255,255,0)); transform: rotate(18deg);
+  background: transparent; transform: rotate(18deg);
 }
 .cm-multi-pdp .product__selectors .radio__button { display: flex !important; width: auto !important; align-items: center; justify-content: center; padding: 0 !important; position: relative; z-index: 1; }
 .cm-multi-pdp .product__selectors .radio__button label {
@@ -1348,13 +1335,13 @@ html body .cm-pdp-meta__material { color: #43332f !important; }
 html body.template-product .gg-gutscheincode-wrapper {
   position: relative; isolation: isolate; overflow: hidden; text-align: center;
   border: 0 !important; border-radius: 8px !important; padding: 14px 10px 13px !important;
-  background: linear-gradient(135deg, #fdfbf8 0%, #f3ece6 55%, #ece0da 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px #efe3dd !important;
+  background: #f7ede8 !important;
+  box-shadow: inset 0 0 0 1px #efe3dd !important;
   color: #43332f !important;
 }
 html body.template-product .gg-gutscheincode-wrapper::after {
   content: ""; position: absolute; z-index: -1; top: -60%; left: -10%; width: 40%; height: 220%; pointer-events: none;
-  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.6), rgba(255,255,255,0)); transform: rotate(18deg);
+  background: transparent; transform: rotate(18deg);
 }
 html body.template-product .gg-code-text { font-size: 13.5px !important; line-height: 1.45 !important; color: #43332f !important; }
 html body.template-product .gg-code-text b { font-weight: 700 !important; color: #43332f !important; }
@@ -1511,8 +1498,8 @@ html[data-fbt] body.template-product .bogos-fbt-upsell-product-original-price { 
 html[data-fbt] body.template-product .bogos-fbt-upsell-body-item-checkbox { accent-color: #43332f; }
 
 /* 3 dark: Schwarz-Glanz wie die 5-Pieces-Kachel, Preis und Button hell */
-html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-container { background: linear-gradient(135deg, #3a3a3a 0%, #161616 55%, #2b2b2b 100%) !important; }
-html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-container::after { content: ""; position: absolute; z-index: -1; top: -40%; left: -15%; width: 40%; height: 180%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.08), rgba(255,255,255,0)); transform: rotate(18deg); pointer-events: none; }
+html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-container { background: #43332f !important; }
+html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-container::after { content: ""; position: absolute; z-index: -1; top: -40%; left: -15%; width: 40%; height: 180%; background: transparent; transform: rotate(18deg); pointer-events: none; }
 html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-container,
 html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-container .bogos-fbt-header-title,
 html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-container .bogos-fbt-footer-price-title,
@@ -1525,7 +1512,7 @@ html[data-fbt="dark"] body.template-product .bogos-fbt-footer-discounted-price {
 html[data-fbt="dark"] body.template-product .bogos-fbt-footer-original-price, html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-product-original-price { color: #a8a8a8 !important; }
 html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-product-discounted-price { color: #cda39b !important; }
 html[data-fbt="dark"] body.template-product .bogos-fbt-footer-button-add { background: #fff !important; color: #43332f !important; }
-html[data-fbt="dark"] body.template-product .bogos-fbt-this-item { background: linear-gradient(100deg, #a5736b, #cda39b, #a5736b) !important; color: #161616 !important; }
+html[data-fbt="dark"] body.template-product .bogos-fbt-this-item { background: #a5736b !important; color: #161616 !important; }
 html[data-fbt="dark"] body.template-product .bogos-fbt-plus { color: #6b6b6b !important; }
 html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-body-item-checkbox { accent-color: #a5736b; }
 
@@ -1577,11 +1564,11 @@ html body .drawer--cart .express-toggle::after {
 }
 /* Express-Bearbeitung dezenter: hellerer Silber-Verlauf, leiserer Glanz, Schrift etwas leichter */
 html body .drawer--cart .express-toggle {
-  background: linear-gradient(135deg, #fdfdfc 0%, #f4f3f0 60%, #f3ece6 100%) !important;
+  background: #f7ede8 !important;
   box-shadow: inset 0 0 0 1px #ebe9e5 !important;
   padding: 8px 12px !important;
 }
-html body .drawer--cart .express-toggle::after { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.45), rgba(255,255,255,0)); }
+html body .drawer--cart .express-toggle::after { background: transparent; }
 html body .drawer--cart .express-toggle__title { font-weight: 600 !important; font-size: 11px !important; letter-spacing: .05em !important; color: #43332f !important; }
 html body .drawer--cart .express-toggle__price { font-weight: 600 !important; font-size: 12.5px !important; }
 html body .drawer--cart .express-toggle__text { font-size: 11.5px !important; color: #6e5f5a !important; }
@@ -1625,7 +1612,7 @@ html body .drawer--cart .express-toggle__icon { width: 16px !important; height: 
 .drawer--cart .drawer__menu-btn, .drawer--cart .drawer__submenu-btn {
   position: relative; display: flex !important; align-items: center; justify-content: space-between !important; width: 100% !important; min-height: 50px; margin: 0 !important;
   padding: 0 14px !important; border: 0 !important; border-radius: 10px !important; text-align: left !important;
-  background: linear-gradient(135deg, #fdfdfc 0%, #f4f3f0 60%, #f3ece6 100%) !important; box-shadow: inset 0 0 0 1px #ebe9e5 !important;
+  background: #f7ede8 !important; box-shadow: inset 0 0 0 1px #ebe9e5 !important;
   font-family: var(--cm-body) !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: #43332f !important;
   transition: background .2s ease, transform .15s ease;
 }
@@ -1635,7 +1622,7 @@ html body .drawer--cart .express-toggle__icon { width: 16px !important; height: 
 .drawer--cart .drawer__btn-back::before { content: ""; width: 7px; height: 7px; margin-right: 10px; border-bottom: 1.6px solid #43332f; border-left: 1.6px solid #43332f; transform: rotate(45deg); }
 .drawer--cart .drawer__btn-back { justify-content: flex-start !important; }
 .drawer--cart .drawer__menu-btn:active, .drawer--cart .drawer__submenu-btn:active { transform: scale(.98); }
-@media (hover: hover) and (pointer: fine) { .drawer--cart .drawer__menu-btn:hover, .drawer--cart .drawer__submenu-btn:hover { background: linear-gradient(135deg, #f7f6f3 0%, #ecebe7 100%) !important; } }
+@media (hover: hover) and (pointer: fine) { .drawer--cart .drawer__menu-btn:hover, .drawer--cart .drawer__submenu-btn:hover { background: #f7ede8 !important; } }
 .drawer--cart .drawer__submenu-heading { font-family: var(--cm-display) !important; font-weight: 800 !important; font-size: 19px !important; letter-spacing: -0.03em; text-align: left !important; margin: 0 0 10px !important; color: #43332f; }
 .drawer--cart .drawer__menu--products ~ * , .drawer--cart .drawer__empty__menu:has(.drawer__menu--products[style*="block"])::before { display: none; }
 
@@ -1786,8 +1773,8 @@ html body .bogos-product-detail-modal .bogos-product-title { margin-bottom: -8px
 .cm-bvo__name { font-family: Inter, var(--cm-body), sans-serif; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; }
 .cm-bvo__val { font-size: 12px; font-weight: 400; }
 .cm-bvo__q { margin-left: 4px; width: 16px; height: 16px; padding: 0; border: 0; background: #f8f8f8; color: #131313; font-size: 11px; line-height: 16px; text-align: center; cursor: pointer; }
-.cm-bvo__group--sw .cm-bvo__vals { position: relative; display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 6px; padding: 4px; margin: 0 -2px; border-radius: 10px; background: linear-gradient(135deg, #fdfbf8 0%, #f3ece6 55%, #ece0da 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px #efe3dd; }
-.cm-bvo__group--sw .cm-bvo__vals::before { content: ""; position: absolute; left: 4px; top: 4px; height: 44px; width: calc((100% - 8px - (var(--n, 2) - 1) * 6px) / var(--n, 2)); border-radius: 6px; background: #fff; box-shadow: 0 2px 5px rgba(20,20,20,.14), 0 1px 1px rgba(20,20,20,.05); transform: translateX(calc(var(--i, 0) * (100% + 6px))); transition: transform .38s cubic-bezier(.65,0,.25,1); }
+.cm-bvo__group--sw .cm-bvo__vals { position: relative; display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 6px; padding: 4px; margin: 0 -2px; border-radius: 10px; background: #f7ede8; box-shadow: inset 0 0 0 1px #efe3dd; }
+.cm-bvo__group--sw .cm-bvo__vals::before { content: ""; position: absolute; left: 4px; top: 4px; height: 44px; width: calc((100% - 8px - (var(--n, 2) - 1) * 6px) / var(--n, 2)); border-radius: 6px; background: #e7d8cf; box-shadow: 0 2px 5px rgba(20,20,20,.14), 0 1px 1px rgba(20,20,20,.05); transform: translateX(calc(var(--i, 0) * (100% + 6px))); transition: transform .38s cubic-bezier(.65,0,.25,1); }
 .cm-bvo__group--sw .cm-bvo__btn { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 12px; border: 0; background: transparent; font-family: var(--cm-body); font-size: 14px; font-weight: 600; color: #000; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cm-bvo__group--sw .cm-bvo__btn.is-soldout span:last-child { text-decoration: line-through; }
 .cm-bvo__dot { width: 16px; height: 16px; flex: 0 0 16px; border-radius: 50%; background-size: cover; background-position: center; }
@@ -1871,7 +1858,7 @@ html body .product-quick-add__form__inner .radio__button label { border-radius: 
 /* Quick-Add wie Produktseite: Veredelung als Segment-Schalter, Legende, Specs-Tabelle */
 html body .product-quick-add__form__inner .radio__legend { font-family: var(--cm-body); font-size: 14px; margin-bottom: 10px; }
 html body .product-quick-add__form__inner .radio__legend__option-name { font-weight: 700; text-transform: none; letter-spacing: 0; }
-html body .product-quick-add__form__inner .radio__fieldset--swatches .radio__buttons { --n: 2; --i: 0; display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; width: 100% !important; box-sizing: border-box; padding: 4px !important; border-radius: 999px !important; background: linear-gradient(135deg, #fdfbf8 0%, #f3ece6 55%, #ece0da 100%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px #efe3dd !important; position: relative; isolation: isolate; overflow: hidden; }
+html body .product-quick-add__form__inner .radio__fieldset--swatches .radio__buttons { --n: 2; --i: 0; display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; width: 100% !important; box-sizing: border-box; padding: 4px !important; border-radius: 999px !important; background: #f7ede8 !important; box-shadow: inset 0 0 0 1px #efe3dd !important; position: relative; isolation: isolate; overflow: hidden; }
 html body .product-quick-add__form__inner .radio__fieldset--swatches .radio__buttons::before { content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px - (var(--n) - 1) * 6px) / var(--n)); border-radius: 999px; background: #fff; box-shadow: 0 2px 5px rgba(20,20,20,.14), 0 1px 1px rgba(20,20,20,.05); transform: translateX(calc(var(--i) * (100% + 6px))); transition: transform .38s cubic-bezier(.65,0,.25,1); }
 html body .product-quick-add__form__inner .radio__fieldset--swatches .radio__buttons.no-anim::before { transition: none; }
 html body .product-quick-add__form__inner .radio__fieldset--swatches tooltip-component { position: relative !important; z-index: 1; display: flex !important; align-items: center; justify-content: center; gap: 8px; width: auto !important; height: 44px !important; margin: 0 !important; padding: 0 12px !important; border-radius: 999px !important; cursor: pointer; transition: none; }
@@ -1901,11 +1888,9 @@ html body .bogos-product-detail-modal .cm-pdp-tiles { margin: 16px 0 0 !importan
 html body .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input:checked + label,
 html body .cm-bvo__group--pill .cm-bvo__btn.is-active,
 html body .bogos-bp-product-variant-option-item[aria-selected="true"] {
-  background:
-    linear-gradient(115deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.55) 28%, rgba(255,255,255,0) 38%),
-    linear-gradient(135deg, #fdfbf8 0%, #f3ece6 55%, #ece0da 100%) !important;
-  border: 1px solid #d6d3ce !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9) !important;
+  background: #e7d8cf !important;
+  border: 1px solid #d8c4bb !important;
+  box-shadow: none !important;
   outline: 0 !important;
   color: #43332f !important;
 }
@@ -1984,17 +1969,17 @@ html body.cm-multi-pdp .product__selectors .radio__button label {
 .cm-gift__label b { font-weight: 600; }
 .cm-gift__label small { font-size: 12px; font-weight: 400; }
 /* Veredelung: gleicher Umschalter wie auf der Produktseite (Silber-Verlauf, gleitende weiße Fläche, Swatch-Kreis) */
-.cm-gift__seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 4px; margin: 0 0 18px; border-radius: 10px; background: linear-gradient(135deg, #fdfbf8, #f3ece6 55%, #ece0da); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px #efe3dd; }
+.cm-gift__seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 4px; margin: 0 0 18px; border-radius: 10px; background: #f7ede8; box-shadow: inset 0 0 0 1px #efe3dd; }
 .cm-gift__seg button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; font: 600 14px/1 var(--cm-body); color: #000; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cm-gift__seg button.is-on { font-weight: 700; }
 .cm-gift__seg:not(.cm-gift__seg--color) button.is-on { background: #fff; box-shadow: 0 2px 5px rgba(20,20,20,.14), 0 1px 1px rgba(20,20,20,.05); }
 .cm-gift__seg--color::before { content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px - (var(--n) - 1) * 6px) / var(--n)); border-radius: 6px; background: #fff; box-shadow: 0 2px 5px rgba(20,20,20,.14), 0 1px 1px rgba(20,20,20,.05); transform: translateX(calc(var(--i) * (100% + 6px))); transition: transform .38s cubic-bezier(.65,0,.25,1); }
-.cm-gift__dot { flex: 0 0 16px; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, #e3cac4, #c08f87) center / cover no-repeat; }
+.cm-gift__dot { flex: 0 0 16px; width: 16px; height: 16px; border-radius: 50%; background: #a5736b center / cover no-repeat; }
 .cm-gift__dot--platin, .cm-gift__dot--silber { background-color: #dcdbd8; background-image: linear-gradient(135deg, #f7ede8, #bdbcb8); }
 /* Größe: gleiche Pills wie auf der Produktseite */
 .cm-gift__pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 20px; }
 .cm-gift__pills button { min-height: 36px; padding: 8px 12px; border: 1px solid #808080; border-radius: 999px; background: transparent; font: 600 14px/19px var(--cm-body); color: #000; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.cm-gift__pills button.is-on { background: linear-gradient(115deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.55) 28%, rgba(255,255,255,0) 38%), linear-gradient(135deg, #fdfbf8 0%, #f3ece6 55%, #ece0da 100%); border-color: #d6d3ce; box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: #43332f; }
+.cm-gift__pills button.is-on { background: #f7ede8; border-color: #d6d3ce; box-shadow: none; color: #43332f; }
 .cm-gift__cta { display: block; width: 100%; height: 54px; border: 0; border-radius: 10px; background: var(--cm-ink); color: #fff; font: 700 16px/1 var(--cm-body); letter-spacing: .01em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cm-gift__cta[disabled] { opacity: .55; cursor: default; }
 
@@ -2126,7 +2111,7 @@ html body mobile-menu .drawer__main-menu > .sliderule__wrapper > mobile-sliderul
 }
 /* X-Mas: Pfeil mit demselben Goldverlauf wie die Schrift der Zeile. */
 html body mobile-menu .drawer__main-menu > .sliderule__wrapper.cm-xm-sliderow > .sliderow::after {
-  background: linear-gradient(92deg, #8a6220 0%, #c08f87 30%, #a5736b 55%, #cda39b 75%, #7c561d 100%);
+  background: #a5736b;
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
   opacity: 1;
@@ -2309,10 +2294,10 @@ html body .cm-bvo__group--sw .cm-bvo__vals {
   background: #f7ede8 !important;
   box-shadow: inset 0 0 0 1px #e7dbd4 !important;
 }
-/* Ausgewähltes Feld: farbiger (helles Rosewood) statt weiß */
+/* Ausgewähltes Feld: etwas dunkleres Beige statt weiß */
 html body .cm-bvo__group--sw .cm-bvo__vals::before {
-  background: #e3cac4 !important;
-  box-shadow: 0 1px 3px rgba(74,60,57,.18) !important;
+  background: #e7d8cf !important;
+  box-shadow: 0 1px 3px rgba(74,60,57,.14) !important;
 }
 /* Pill-Variante aktiv: Rosewood-Rahmen + zarter Füllton */
 html body .cm-bvo__group--pill .cm-bvo__btn.is-active {

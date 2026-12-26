@@ -101,12 +101,12 @@
   /* Strich-Animation: dezente Grundlinie, beim Drüberfahren / Antippen läuft der dunkle Strich von links rein */
   .cm-chips[data-v="text"] .cm-chip::after {
     height: 1.5px !important;
-    background: linear-gradient(var(--cm-ink), var(--cm-ink)) no-repeat left center / 0% 100%, rgba(33,33,33,.28) !important;
+    background: transparent no-repeat left center / 0% 100%, rgba(33,33,33,.28) !important;
     transition: background-size .38s cubic-bezier(.65,0,.25,1), height .2s ease, transform .2s ease;
   }
   .cm-chips[data-v="text"] .cm-chip { transition: color .2s ease, transform .2s ease; }
   .cm-chips[data-v="text"] .cm-chip--vip::after {
-    background: linear-gradient(90deg, #a5736b, #cda39b, #a5736b) no-repeat left center / 0% 100%, rgba(201,164,92,.45) !important;
+    background: #a5736b no-repeat left center / 0% 100%, rgba(165,115,107,.45) !important;
   }
   @media (hover: hover) and (pointer: fine) {
     .cm-chips[data-v="text"] .cm-chip:hover { color: var(--cm-ink) !important; }
