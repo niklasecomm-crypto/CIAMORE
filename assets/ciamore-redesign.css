@@ -2346,3 +2346,19 @@ html body mobile-menu a.sliderow__title[href$="/bundle/28201"]::after {
 }
 
 /* generell: dunkle Schwarz-Glanz-Verläufe -> solides tiefes Rosewood */
+
+/* Galerie-Thumbnails: aktiver voller Rahmen raus, stattdessen Strich darunter (GiveLove-Stil, etwas kräftiger/rund) */
+html body .template-product .product__thumb.is-active { box-shadow: none !important; }
+html body .template-product .product__thumb { position: relative !important; overflow: visible !important; }
+html body .template-product .product__thumbs__holder { padding-bottom: 10px !important; }
+html body .template-product .product__thumb.is-active::after {
+  content: ""; position: absolute; left: 14%; right: 14%; bottom: -7px;
+  height: 3px; border-radius: 3px; background: #a5736b;
+}
+
+/* Loox-Bewertungen: Sterne Rosewood, weiße Karten -> helles Beige */
+#looxReviews .loox-icon, #looxReviews svg[class*="star"] path,
+#looxReviews .loox-rating-label svg path { fill: #a5736b !important; }
+#looxReviews .loox-review, #looxReviews .loox-reviews-widget .loox-review,
+#looxReviews li.loox-review { background: #fbf7f0 !important; border-color: #efe3dd !important; }
+#looxReviews .loox-aggregate, #looxReviews .loox-reviews-header { background: transparent !important; }
