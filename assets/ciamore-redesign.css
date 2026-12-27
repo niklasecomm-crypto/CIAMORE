@@ -1255,7 +1255,7 @@ html body .cm-xm-navlink span {
 }
 
 /* Produktseite oben: Loox-Gold für Sterne, Preise wie auf den Karten, Spar-Badge dunkel */
-.cm-pdp-meta__stars { color: #8a4a52 !important; }
+.cm-pdp-meta__stars { color: #3e2328 !important; }
 html body.template-product .product__price:has(.discount-badge) .product__price--sale { color: #d82323 !important; }
 html body.template-product .product__price .product__price--strike { color: #6e5f5a !important; }
 html body.template-product .product__price .discount-badge {
@@ -2343,7 +2343,7 @@ html body .template-product .product__thumb.is-active::after {
 
 /* Loox-Bewertungen: Sterne Rosewood, weiße Karten -> helles Beige */
 #looxReviews .loox-icon, #looxReviews svg[class*="star"] path,
-#looxReviews .loox-rating-label svg path { fill: #8a4a52 !important; }
+#looxReviews .loox-rating-label svg path { fill: #3e2328 !important; }
 #looxReviews .loox-review, #looxReviews .loox-reviews-widget .loox-review,
 #looxReviews li.loox-review { background: #f1e2e3 !important; border-color: #e8d2d4 !important; }
 #looxReviews .loox-aggregate, #looxReviews .loox-reviews-header { background: transparent !important; }
@@ -2351,5 +2351,5 @@ html body .template-product .product__thumb.is-active::after {
 /* Loox-Sterne global auf Markenfarbe (auch Produktkarten/Badges, nicht nur #looxReviews) */
 .loox-icon svg path, .loox-icon path, svg.loox-icon path,
 .loox-rating .loox-icon, .loox-rating svg path,
-[class^="loox-"] svg[class*="star"] path, .loox-stars svg path { fill: #8a4a52 !important; }
+[class^="loox-"] svg[class*="star"] path, .loox-stars svg path { fill: #3e2328 !important; }
 .loox-rating-label, .loox-rating .loox-rating-label { color: #43272b !important; }
