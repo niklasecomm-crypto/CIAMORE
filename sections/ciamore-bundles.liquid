@@ -335,10 +335,9 @@
       </div>
       <div class="cm-stk__tiles">
         {%- for block in section.blocks -%}
-          {%- assign is_pct = block.settings.price contains '%' -%}
           <a class="cm-stk__opt{% if block.settings.featured %} is-on{% endif %}" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
             <span class="cm-stk__n">{{ block.settings.label }}{%- if block.settings.per != blank -%}<small>{{ block.settings.per }}</small>{%- endif -%}</span>
-            <span class="cm-stk__val">{%- if is_pct -%}<span class="cm-stk__mx">{{ block.settings.price }}</span>{%- else -%}<span class="cm-stk__p">{{ block.settings.price }}</span>{%- endif -%}</span>
+            <span class="cm-stk__val">{%- if block.settings.price contains '%' -%}<span class="cm-stk__mx">{{ block.settings.price }}</span>{%- else -%}<span class="cm-stk__p">{{ block.settings.price }}</span>{%- endif -%}</span>
           </a>
         {%- endfor -%}
       </div>
