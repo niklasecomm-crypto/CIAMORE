@@ -138,7 +138,7 @@
   assign backdrop_opacity = 1
 
   assign white = '#ffffff'
-  assign black = '#332f26'
+  assign black = '#2c2024'
 -%}
 
 <!-- CSS ================================================================== -->
@@ -196,7 +196,7 @@
         assign contrast_white = scheme.settings.links | color_contrast: white
         assign contrast_black = scheme.settings.links | color_contrast: black
         if contrast_white < contrast_limit and contrast_black > contrast_white
-          assign link_opposite = '#332f26'
+          assign link_opposite = '#2c2024'
         endif
       -%}
 
@@ -528,14 +528,14 @@
     /* === Button White ===*/
     --COLOR-TEXT-BTN-BG-WHITE: #fff;
     --COLOR-TEXT-BTN-BORDER-WHITE: #fff;
-    --COLOR-TEXT-BTN-WHITE: #332f26;
+    --COLOR-TEXT-BTN-WHITE: #2c2024;
     --COLOR-TEXT-BTN-BG-WHITE-BRIGHTER: {{ '#fff' | color_darken: 5 }};
 
     /* === Button Black ===*/
-    --COLOR-TEXT-BTN-BG-BLACK: #332f26;
-    --COLOR-TEXT-BTN-BORDER-BLACK: #332f26;
+    --COLOR-TEXT-BTN-BG-BLACK: #2c2024;
+    --COLOR-TEXT-BTN-BORDER-BLACK: #2c2024;
     --COLOR-TEXT-BTN-BLACK: #fff;
-    --COLOR-TEXT-BTN-BG-BLACK-BRIGHTER: {{ '#332f26' | color_lighten: 10 }};
+    --COLOR-TEXT-BTN-BG-BLACK-BRIGHTER: {{ '#2c2024' | color_lighten: 10 }};
 
     /* === Swatch Size ===*/
     --swatch-size-filters: {{ swatch_size_filters }}rem;
