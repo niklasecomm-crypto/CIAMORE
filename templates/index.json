@@ -189,9 +189,9 @@
         }
       },
       "block_order": [
-        "mix",
+        "three",
         "five",
-        "three"
+        "mix"
       ],
       "settings": {
         "layout": "stack",
