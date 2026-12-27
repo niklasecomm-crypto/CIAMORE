@@ -150,7 +150,7 @@
           "settings": {
             "label": "Mix your Set",
             "price": "-50 %",
-            "per": "ab 4 Pieces",
+            "per": "Selbst zusammenstellen",
             "badge": "Beliebt",
             "pieces": 4,
             "plus": true,
@@ -162,9 +162,9 @@
         "five": {
           "type": "bundle",
           "settings": {
-            "label": "5 Pieces",
+            "label": "5 Teile",
             "price": "79 €",
-            "per": "nur 15,80 € pro Piece",
+            "per": "15,80 €/Stück",
             "badge": "Top-Deal",
             "pieces": 5,
             "plus": false,
@@ -176,9 +176,9 @@
         "three": {
           "type": "bundle",
           "settings": {
-            "label": "3 Pieces",
+            "label": "3 Teile",
             "price": "69 €",
-            "per": "23 € pro Piece",
+            "per": "23 €/Stück",
             "badge": "",
             "pieces": 3,
             "plus": false,
@@ -194,14 +194,14 @@
         "three"
       ],
       "settings": {
-        "layout": "slots",
+        "layout": "stack",
         "collection": "besteller",
         "head_style": "classic",
         "card_bg": "silver",
-        "dark": false,
+        "dark": true,
         "eyebrow": "Unsere Bundles",
-        "heading": "Bau dir deinen Stack.",
-        "text": "Kombinier deine Lieblinge zu deinem eigenen Set. Such dir einfach das Bundle aus, das zu dir passt.",
+        "heading": "Bau dir dein Set",
+        "text": "Mehr Teile, weniger Preis pro Stück.",
         "button_label": "",
         "button_link": "https://www.ciamore.de/apps/secomapp_freegifts_get_order/bundle/28202",
         "mt": 24,

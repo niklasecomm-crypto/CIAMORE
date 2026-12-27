@@ -323,6 +323,52 @@
     .cm-bt--{{ section.id }} .cm-bt__price { font-size: 32px; }
   }
 </style>
+{%- elsif section.settings.layout == 'stack' -%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<section class="cm-stk cm-stk--{{ section.id }}" aria-labelledby="CmStkTitle-{{ section.id }}">
+  <div class="cm-stk__inner">
+    <div class="cm-stk__box">
+      <div class="cm-stk__head">
+        {%- if section.settings.eyebrow != blank -%}<span class="cm-stk__eye">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2 class="cm-stk__title" id="CmStkTitle-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p class="cm-stk__copy">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      <div class="cm-stk__tiles">
+        {%- for block in section.blocks -%}
+          {%- assign is_pct = block.settings.price contains '%' -%}
+          <a class="cm-stk__opt{% if block.settings.featured %} is-on{% endif %}" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+            <span class="cm-stk__n">{{ block.settings.label }}{%- if block.settings.per != blank -%}<small>{{ block.settings.per }}</small>{%- endif -%}</span>
+            <span class="cm-stk__val">{%- if is_pct -%}<span class="cm-stk__mx">{{ block.settings.price }}</span>{%- else -%}<span class="cm-stk__p">{{ block.settings.price }}</span>{%- endif -%}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cm-stk--{{ section.id }} { margin-top: {{ section.settings.mt | default: 24 }}px; }
+  .cm-stk--{{ section.id }} .cm-stk__inner { max-width: 1120px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px)); }
+  .cm-stk--{{ section.id }} .cm-stk__box { background: #3e2328; border-radius: 18px; padding: 34px 28px; }
+  .cm-stk--{{ section.id }} .cm-stk__head { text-align: center; margin-bottom: 18px; }
+  .cm-stk--{{ section.id }} .cm-stk__eye { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #d7a9ad; }
+  .cm-stk--{{ section.id }} .cm-stk__title { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-size: 27px; line-height: 1.1; color: #fff; margin: 8px 0 5px; }
+  .cm-stk--{{ section.id }} .cm-stk__copy { font-size: 13.5px; color: #cda7ab; margin: 0; }
+  .cm-stk--{{ section.id }} .cm-stk__tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cm-stk--{{ section.id }} .cm-stk__opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1.5px solid #fff; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .cm-stk--{{ section.id }} .cm-stk__opt:hover { transform: translateY(-1px); }
+  .cm-stk--{{ section.id }} .cm-stk__opt.is-on { border-color: #8a4a52; }
+  .cm-stk--{{ section.id }} .cm-stk__n { font-family: 'Outfit', -apple-system, sans-serif; font-weight: 600; font-size: 15px; color: #241a1c; }
+  .cm-stk--{{ section.id }} .cm-stk__n small { display: block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 11px; font-weight: 500; color: #a08f91; }
+  .cm-stk--{{ section.id }} .cm-stk__val { flex: 0 0 72px; display: flex; justify-content: flex-end; align-items: center; }
+  .cm-stk--{{ section.id }} .cm-stk__p { font-family: 'Outfit', -apple-system, sans-serif; font-weight: 600; font-size: 16px; color: #8a4a52; }
+  .cm-stk--{{ section.id }} .cm-stk__mx { font-weight: 700; font-size: 13px; border-radius: 999px; padding: 5px 11px; background: #3e2328; color: #fff; }
+  @media (max-width: 600px) {
+    .cm-stk--{{ section.id }} { margin-top: {{ section.settings.mt_mobile | default: 14 }}px; }
+    .cm-stk--{{ section.id }} .cm-stk__box { padding: 26px 18px; }
+    .cm-stk--{{ section.id }} .cm-stk__tiles { grid-template-columns: 1fr; }
+    .cm-stk--{{ section.id }} .cm-stk__val { flex: 0 0 auto; }
+  }
+</style>
 {%- else -%}
 <section class="cm-bun cm-bun--{{ section.id }}{% if section.settings.dark %} cm-bun--dark{% endif %}" aria-labelledby="CmBunTitle-{{ section.id }}">
   <div class="cm-bun__inner">
@@ -431,7 +477,7 @@
 {
   "name": "Ciamore Bundles",
   "settings": [
-    { "type": "select", "id": "layout", "label": "Darstellung", "options": [{ "value": "list", "label": "Liste im Kasten" }, { "value": "tiles", "label": "Bild-Kacheln" }, { "value": "pieces", "label": "Teile-Reihe" }, { "value": "slots", "label": "Nummerierte Felder" }], "default": "list" },
+    { "type": "select", "id": "layout", "label": "Darstellung", "options": [{ "value": "list", "label": "Liste im Kasten" }, { "value": "tiles", "label": "Bild-Kacheln" }, { "value": "pieces", "label": "Teile-Reihe" }, { "value": "slots", "label": "Nummerierte Felder" }, { "value": "stack", "label": "Stack (dunkel, Pills)" }], "default": "list" },
     { "type": "collection", "id": "collection", "label": "Kollektion für die Kachel-Bilder" },
     { "type": "select", "id": "head_style", "label": "Stil der Überschrift", "options": [{ "value": "classic", "label": "Klassisch" }, { "value": "center", "label": "Mittig mit Gold" }, { "value": "center2", "label": "Mittig, Rauten" }, { "value": "center3", "label": "Mittig, Gold-Strich" }, { "value": "center4", "label": "Mittig, Gold-Pill" }, { "value": "center5", "label": "Mittig, Stack groß" }, { "value": "left1", "label": "Links, Stack groß + Strich" }, { "value": "left2", "label": "Links, versetzt" }, { "value": "left3", "label": "Links, Goldlinie" }, { "value": "left4", "label": "Links, Stack XXL" }, { "value": "gold", "label": "Gold-Wort" }, { "value": "marker", "label": "Textmarker" }, { "value": "badge", "label": "Schwarz-Badge" }], "default": "classic" },
     { "type": "select", "id": "card_bg", "label": "Hintergrund Mix/3 Pieces", "options": [{ "value": "silver", "label": "Silber-Verlauf" }, { "value": "pearl", "label": "Perlmutt" }, { "value": "champagne", "label": "Champagner" }, { "value": "mist", "label": "Nebel" }], "default": "silver" },
