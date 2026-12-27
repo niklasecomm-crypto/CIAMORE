@@ -14,11 +14,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Shopify CLI installieren
         run: npm install -g @shopify/cli @shopify/theme
-      - name: Neues unveroeffentlichtes Theme erstellen (Sand)
+      - name: Review-Theme Sand aktualisieren (ID 204257788248, unveroeffentlicht)
         env:
           SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_THEME_TOKEN }}
           SHOPIFY_FLAG_STORE: c1yu1t-gq.myshopify.com
         run: |
-          shopify theme push --unpublished --theme "Ciamore Sand (Review)" --path . --json > push.json || true
+          shopify theme push --theme 204257788248 --path . --json > push.json || true
           echo "===== OUTPUT ====="; cat push.json; echo "=================="
           node -e "try{const d=JSON.parse(require('fs').readFileSync('push.json','utf8'));const t=d.theme||d;console.log('THEME_ID='+t.id);console.log('VORSCHAU: https://c1yu1t-gq.myshopify.com/?preview_theme_id='+t.id);}catch(e){console.log('parse-fehler',e.message)}"
