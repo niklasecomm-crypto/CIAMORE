@@ -2353,3 +2353,17 @@ html body .template-product .product__thumb.is-active::after {
 .loox-rating .loox-icon, .loox-rating svg path,
 [class^="loox-"] svg[class*="star"] path, .loox-stars svg path { fill: #141210 !important; }
 .loox-rating-label, .loox-rating .loox-rating-label { color: #241f16 !important; }
+
+/* ===== Creme: Produktseite-Sections differenzierter ===== */
+/* Veredelung / Groesse (natives Swatch-Picker): unausgewaehlt leichtes Beige, kein schwarzer Rand */
+html body .radio__buttons{ background:transparent !important; box-shadow:none !important; border:0 !important; }
+html body .radio__buttons .swatch__button{ background:#f3ece0 !important; border:0 !important; box-shadow:none !important; outline:0 !important; border-radius:9px !important; }
+html body .radio__buttons .swatch__button:has(input:checked),
+html body .radio__buttons .swatch__button.is-selected,
+html body .radio__buttons .swatch__button[aria-checked="true"]{ background:#ffffff !important; box-shadow:0 1px 4px rgba(20,18,16,.14), inset 0 0 0 1px #e8e0cf !important; border:0 !important; }
+
+/* XMS / Rabattcode-Box: weiche Beige-Flaeche statt Rand */
+html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f6f1e9 !important; border:0 !important; box-shadow:none !important; border-radius:12px !important; }
+
+/* Frequently Bought Together: Beige-Flaeche statt nur Umriss */
+html body .bogos-fbt-upsell-view-block{ background:#f6f1e9 !important; border:0 !important; box-shadow:none !important; border-radius:14px !important; padding:16px !important; }
