@@ -39,8 +39,8 @@
     -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #1d1a14 6%, #1d1a14 94%, transparent 100%);
-            mask-image: linear-gradient(to right, transparent 0, #1d1a14 6%, #1d1a14 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #5e2439 6%, #5e2439 94%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #5e2439 6%, #5e2439 94%, transparent 100%);
   }
   #cm-rv-{{ section.id }} .cm-rv__viewport::-webkit-scrollbar { display: none; }
   #cm-rv-{{ section.id }} .cm-rv__track {
@@ -110,8 +110,8 @@
   #cm-rv-{{ section.id }} .cm-rv__card {
     position: relative;
     overflow: hidden;
-    background: #f1e8d7;
-    border: 1px solid #e8e0cf;
+    background: #efe2d8;
+    border: 1px solid #e5d6ca;
     box-shadow: 0 8px 22px -12px rgba(74,60,57,.16);
   }
   #cm-rv-{{ section.id }} .cm-rv__card::before { display: none; }
@@ -355,9 +355,9 @@
     { "type": "range", "id": "resume_delay", "min": 1, "max": 6, "step": 1, "unit": "s", "label": "Nach Wischen wieder starten nach", "default": 2 },
     { "type": "checkbox", "id": "pause_hover", "label": "Am Desktop bei Mouse-Over anhalten", "default": true },
     { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#ffffff" },
-    { "type": "color", "id": "card_bg", "label": "Kartenfarbe", "default": "#f6f1e9" },
-    { "type": "color", "id": "text", "label": "Textfarbe", "default": "#1d1a14" },
-    { "type": "color", "id": "star", "label": "Sternfarbe", "default": "#141210" },
+    { "type": "color", "id": "card_bg", "label": "Kartenfarbe", "default": "#f6efe9" },
+    { "type": "color", "id": "text", "label": "Textfarbe", "default": "#5e2439" },
+    { "type": "color", "id": "star", "label": "Sternfarbe", "default": "#5e2439" },
     { "type": "range", "id": "pt", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Abstand oben", "default": 40 },
     { "type": "range", "id": "pb", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Abstand unten", "default": 40 }
   ],
