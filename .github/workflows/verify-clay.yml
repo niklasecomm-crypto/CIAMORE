@@ -1,0 +1,22 @@
+name: Clay verifizieren
+on:
+  push:
+    branches: [ops-verify]
+  workflow_dispatch:
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install -g @shopify/cli @shopify/theme
+      - name: Pull aus Theme 204428935512
+        env:
+          SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_THEME_TOKEN }}
+          SHOPIFY_FLAG_STORE: c1yu1t-gq.myshopify.com
+        run: |
+          mkdir -p live
+          shopify theme pull --theme 204428935512 --path live --only templates/index.json --only assets/ciamore-redesign.css --nodelete || true
+          echo "===== INDEX heading/subline ====="
+          grep -nE '"heading"|"subline"' live/templates/index.json | grep -A0 -iE 'trending|bestseller' || echo "nicht gefunden"
+          echo "===== CSS Marker ====="
+          grep -nE 'cm_heading_bestseller' live/assets/ciamore-redesign.css | head || echo "CSS-Override NICHT im Theme"
