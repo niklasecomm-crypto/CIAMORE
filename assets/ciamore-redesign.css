@@ -104,13 +104,22 @@ input[type="email"], input[type="text"], input[type="search"], input[type="tel"]
    ===================================================================== */
 .product-item .product-item__image { overflow: hidden; }
 .product-item .product-item__image img { mix-blend-mode: multiply; }
-.product-item .product-item__title {
+.product-item .product-item__title,
+.product-grid-title {
   font-family: var(--cm-body);
-  font-size: 14.5px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #6f564e;
+}
+/* Preis einzeln (keine durchgestrichenen Preise am Produkt) in Kakao */
+.product-item .product-item__price,
+.product-item .product-item__price__holder .product-item__price,
+.product-grid-price {
+  color: var(--cm-ink) !important;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0;
-  text-transform: none;
 }
 /* Preise wie im alten Shop: Aktionspreis rot, Vergleichspreis durchgestrichen daneben.
    Rabatt-Badge wieder oben links auf dem Bild, Farbe wie vorher, Form leicht pillig */
