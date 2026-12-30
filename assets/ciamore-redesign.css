@@ -107,11 +107,11 @@ input[type="email"], input[type="text"], input[type="search"], input[type="tel"]
 .product-item .product-item__title,
 .product-grid-title {
   font-family: var(--cm-body);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: .09em;
-  text-transform: uppercase;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
   color: #6f564e;
 }
 /* Preis einzeln (keine durchgestrichenen Preise am Produkt) in Kakao */
