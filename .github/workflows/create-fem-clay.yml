@@ -1,0 +1,19 @@
+name: Review-Theme erstellen (Clay Rose)
+on:
+  push:
+    branches: [theme-fem-clay]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install -g @shopify/cli @shopify/theme
+      - name: Clay Rose erstellen
+        env:
+          SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_THEME_TOKEN }}
+          SHOPIFY_FLAG_STORE: c1yu1t-gq.myshopify.com
+        run: |
+          shopify theme push --unpublished --theme "Clay Rose" --path . --json > push.json || true
+          echo "===== OUTPUT ====="; cat push.json; echo "=================="
+          node -e "try{const d=JSON.parse(require('fs').readFileSync('push.json','utf8'));const t=d.theme||d;console.log('THEME_ID='+t.id);}catch(e){console.log('parse-fehler',e.message)}"
