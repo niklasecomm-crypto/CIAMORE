@@ -1,0 +1,21 @@
+name: Themes aufraeumen
+on:
+  push:
+    branches: [ops-cleanup]
+  workflow_dispatch:
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install -g @shopify/cli @shopify/theme
+      - name: Loeschen
+        env:
+          SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_THEME_TOKEN }}
+          SHOPIFY_FLAG_STORE: c1yu1t-gq.myshopify.com
+        run: |
+          for id in 192577864024 193043005784 193369047384 193786544472 194000912728 195324772696 198965789016 200037794136 200235417944 201921888600 204210995544 204234654040 204257591640 204257788248; do
+            echo "--- delete $id ---"
+            shopify theme delete --theme $id --force || echo "FEHLER bei $id"
+          done
+          echo "FERTIG"
