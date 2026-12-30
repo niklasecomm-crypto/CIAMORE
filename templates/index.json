@@ -406,6 +406,7 @@
         "link_label": "Jetzt shoppen",
         "link_url": "shopify://collections/besteller",
         "round_arrow": false,
+        "editorial": true,
         "size": 42,
         "size_mobile": 28,
         "pt": 64,

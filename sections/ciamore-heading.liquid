@@ -42,6 +42,22 @@
     .cm-head--{{ section.id }} .cm-head__link { font-size: 15px; }
     .cm-head--{{ section.id }} .cm-head__circle { width: 38px; height: 38px; }
   }
+  {%- if section.settings.editorial -%}
+  /* Editorial #9: zentriert, gesperrte Versalien, Eyebrow unter dem Titel */
+  .cm-head--{{ section.id }} {
+    flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px;
+  }
+  .cm-head--{{ section.id }} .cm-head__title {
+    max-width: none; font-family: var(--cm-body); font-weight: 600;
+    text-transform: uppercase; letter-spacing: .14em; line-height: 1.12; color: var(--cm-ink);
+  }
+  .cm-head--{{ section.id }} .cm-head__sub {
+    display: block; margin-top: 12px; font-size: 14px; font-weight: 500;
+    letter-spacing: .24em; color: #b08978;
+  }
+  .cm-head--{{ section.id }} .cm-head__link { justify-content: center; }
+  .cm-head--{{ section.id }} .cm-head__label::after { content: "  \203A"; }
+  {%- endif -%}
 </style>
 {% schema %}
 {
@@ -52,6 +68,7 @@
     { "type": "text", "id": "link_label", "label": "Link-Text", "default": "Jetzt shoppen" },
     { "type": "url", "id": "link_url", "label": "Link" },
     { "type": "checkbox", "id": "round_arrow", "label": "Runder Pfeil", "default": true },
+    { "type": "checkbox", "id": "editorial", "label": "Editorial-Stil (zentriert, gesperrte Versalien)", "default": false },
     { "type": "range", "id": "size", "label": "Schriftgröße Desktop", "min": 24, "max": 64, "step": 2, "unit": "px", "default": 42 },
     { "type": "range", "id": "size_mobile", "label": "Schriftgröße Handy", "min": 20, "max": 40, "step": 1, "unit": "px", "default": 28 },
     { "type": "range", "id": "pt", "label": "Abstand oben (Desktop)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
