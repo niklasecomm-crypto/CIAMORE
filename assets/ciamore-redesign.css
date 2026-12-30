@@ -1341,7 +1341,7 @@ html body.template-product .radio__fieldset--swatches .radio__buttons::after {
 .cm-multi-pdp .product__selectors .radio__button.cm-unavailable label::before {
   opacity: .55 !important;
 }
-html body .cm-pdp-meta__material { color: #4a3a35 !important; }
+html body .cm-pdp-meta__material { color: #c6bba4 !important; }
 
 /* Gutschein-Box wie im alten Shop angeordnet (eine Zeile + Hinweis drunter), Silber-Verlauf, schwarze Schrift */
 html body.template-product .gg-gutscheincode-wrapper {
