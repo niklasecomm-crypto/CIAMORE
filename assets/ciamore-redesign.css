@@ -121,7 +121,7 @@ input[type="email"], input[type="text"], input[type="search"], input[type="tel"]
 .product-item .product-item__price .new-price,
 .product-item .product-item__price .new-price .money,
 .product-grid-price {
-  color: var(--cm-ink) !important;
+  color: #6f564e !important;
   font-weight: 600;
 }
 /* Preise wie im alten Shop: Aktionspreis rot, Vergleichspreis durchgestrichen daneben.
