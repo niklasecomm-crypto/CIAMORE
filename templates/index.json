@@ -401,8 +401,8 @@
     "cm_heading_bestseller": {
       "type": "ciamore-heading",
       "settings": {
-        "heading": "Bestseller",
-        "subline": "Trending now",
+        "heading": "Trending now",
+        "subline": "Bestseller",
         "link_label": "Jetzt shoppen",
         "link_url": "shopify://collections/besteller",
         "round_arrow": false,

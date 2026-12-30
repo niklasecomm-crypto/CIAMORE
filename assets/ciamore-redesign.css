@@ -2379,3 +2379,30 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
 
 /* Frequently Bought Together: Beige-Flaeche statt nur Umriss */
 html body .bogos-fbt-upsell-view-block{ background:#f1e7e1 !important; border:0 !important; box-shadow:none !important; border-radius:14px !important; padding:16px !important; }
+
+/* ===== Bestseller-Header als #9: zentriert, gesperrte Versalien, Eyebrow unter Titel ===== */
+html body .cm-head--cm_heading_bestseller{
+  flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; gap: 14px !important;
+}
+html body .cm-head--cm_heading_bestseller .cm-head__title{
+  max-width: none !important;
+  font-family: var(--cm-body) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .14em !important;
+  line-height: 1.12 !important;
+  color: var(--cm-ink) !important;
+}
+html body .cm-head--cm_heading_bestseller .cm-head__sub{
+  display: block !important;
+  margin-top: 12px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: .24em !important;
+  color: #b08978 !important;
+}
+html body .cm-head--cm_heading_bestseller .cm-head__link{
+  justify-content: center !important;
+}
+html body .cm-head--cm_heading_bestseller .cm-head__label::after{ content: "  \203A"; }
