@@ -43,22 +43,20 @@
     .cm-head--{{ section.id }} .cm-head__circle { width: 38px; height: 38px; }
   }
   {%- if section.settings.editorial -%}
-  /* Editorial #9: zentriert, gesperrte Versalien, Eyebrow unter dem Titel */
+  /* Editorial #9: zentriert, gesperrte Versalien, Eyebrow unter dem Titel.
+     display:block + text-align:center zentriert Titel, Eyebrow und Link ganz ohne Flex-Overrides. */
   .cm-head--{{ section.id }} {
-    flex-direction: column !important; align-items: center !important; justify-content: center !important;
-    text-align: center !important; gap: 12px !important;
+    display: block; text-align: center;
   }
   .cm-head--{{ section.id }} .cm-head__title {
-    width: 100%; max-width: none; text-align: center;
-    font-family: var(--cm-body); font-weight: 600;
+    max-width: none; font-family: var(--cm-body); font-weight: 600;
     text-transform: uppercase; letter-spacing: .14em; line-height: 1.12; color: var(--cm-ink);
   }
   .cm-head--{{ section.id }} .cm-head__sub {
-    display: block; margin-top: 12px; font-size: 14px; font-weight: 500;
-    letter-spacing: .24em; color: #b08978; text-align: center;
+    display: block; margin-top: 12px; font-size: 14px; font-weight: 500; letter-spacing: .24em; color: #b08978;
   }
-  .cm-head--{{ section.id }} .cm-head__link { align-self: center !important; justify-content: center; }
-  .cm-head--{{ section.id }} .cm-head__label::after { content: "  \203A"; }
+  .cm-head--{{ section.id }} .cm-head__link { margin-top: 14px; }
+  .cm-head--{{ section.id }} .cm-head__label::after { content: " \203A"; }
   {%- endif -%}
 </style>
 {% schema %}
