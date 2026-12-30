@@ -97,7 +97,7 @@
     background-size:100% var(--cmxs-h);
     background-position:center top var(--cmxs-y);
     background-repeat:no-repeat;
-    color:#f5eeda;
+    color:#f7f1e5;
     padding:{{ section.settings.pt_mobile }}px 16px {{ section.settings.pb_mobile }}px;
     text-align:center;
     position:relative;
@@ -116,8 +116,8 @@
 
   /* ---- Schnee (hinterste Ebene) ---- */
   .cmxs--{{ section.id }} .cmxs__snow{position:absolute;inset:0;pointer-events:none;z-index:0}
-  .cmxs--{{ section.id }} .cmxs__snow i{position:absolute;top:-8px;border-radius:50%;background:#cabfae;animation:cmxs-fall linear infinite}
-  .cmxs--{{ section.id }} .cmxs__snow i.cmxs--glow{background:radial-gradient(circle,#ece4d3 0%,#cabfae 60%,transparent 100%);animation:cmxs-fall linear infinite,cmxs-glow ease-in-out infinite}
+  .cmxs--{{ section.id }} .cmxs__snow i{position:absolute;top:-8px;border-radius:50%;background:#d0c7b9;animation:cmxs-fall linear infinite}
+  .cmxs--{{ section.id }} .cmxs__snow i.cmxs--glow{background:radial-gradient(circle,#efe8db 0%,#d0c7b9 60%,transparent 100%);animation:cmxs-fall linear infinite,cmxs-glow ease-in-out infinite}
 
   /* ---- Layout ---- */
   .cmxs--{{ section.id }} .cmxs__inner{
@@ -172,7 +172,7 @@
   .cmxs--{{ section.id }} .cmxs__countdown{display:flex;justify-content:center;gap:14px;margin:12px 0 0}
   .cmxs--{{ section.id }} .cmxs__cd-box{text-align:center;min-width:36px}
   .cmxs--{{ section.id }} .cmxs__cd-num{
-    font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;font-size:24px;line-height:1;color:#cabfae;
+    font-family:var(--cm-display,'Jost',sans-serif);font-weight:700;font-size:24px;line-height:1;color:#d0c7b9;
     display:inline-block;min-width:1.4em;
   }
   .cmxs--{{ section.id }} .cmxs__cd-label{
@@ -192,7 +192,7 @@
     -webkit-appearance:none;appearance:none;
     width:100%;height:100%;padding:0 12px;margin:0;
     border:0;border-radius:0;
-    background:transparent;color:#f5eeda;
+    background:transparent;color:#f7f1e5;
     font-family:var(--cm-body,sans-serif);font-size:16px;outline:none;
     touch-action:manipulation;
   }
@@ -211,8 +211,8 @@
   /* ---- Status nach dem Absenden ---- */
   .cmxs--{{ section.id }} .cmxs__status{width:100%;max-width:300px;margin:12px auto 0;font-family:var(--cm-body,sans-serif)}
   .cmxs--{{ section.id }} .cmxs__status--ok{padding:12px 14px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(230,201,114,.3)}
-  .cmxs--{{ section.id }} .cmxs__status-title{margin:0 0 4px;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#cabfae}
-  .cmxs--{{ section.id }} .cmxs__status-text{margin:0;font-size:13px;line-height:1.45;color:#f5eeda}
+  .cmxs--{{ section.id }} .cmxs__status-title{margin:0 0 4px;font-family:var(--cm-display,'Jost',sans-serif);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#d0c7b9}
+  .cmxs--{{ section.id }} .cmxs__status-text{margin:0;font-size:13px;line-height:1.45;color:#f7f1e5}
   .cmxs--{{ section.id }} .cmxs__status-note{margin:6px 0 0;font-size:11px;color:#8a94a8}
   .cmxs--{{ section.id }} .cmxs__status--err{font-size:12px;color:#f08a8a}
   .cmxs--{{ section.id }} .cmxs__submit:disabled{opacity:.7;cursor:default}

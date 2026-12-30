@@ -57,7 +57,7 @@
   .cm-bp--{{ section.id }} .cm-bp__pieces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .cm-bp--{{ section.id }} .cm-bp__piece { position: relative; aspect-ratio: 1; border-radius: 6px; background: #ffffff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   .cm-bp--{{ section.id }} .cm-bp__piece img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-  .cm-bp--{{ section.id }} .cm-bp__piece--plus { background: transparent; border: 1.5px dashed #efe6d4; font-size: 22px; font-weight: 500; color: #9d968c; }
+  .cm-bp--{{ section.id }} .cm-bp__piece--plus { background: transparent; border: 1.5px dashed #f2ebde; font-size: 22px; font-weight: 500; color: #9d968c; }
   .cm-bp--{{ section.id }} .cm-bp__bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .cm-bp--{{ section.id }} .cm-bp__per { font-size: 13px; color: var(--cm-muted); }
   .cm-bp--{{ section.id }} .cm-bp__go { width: 28px; height: 28px; border-radius: 999px; background: var(--cm-black); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -69,7 +69,7 @@
   .cm-bp--{{ section.id }} .cm-bp__card.is-featured .cm-bp__piece { background: #ffffff; }
   /* Zahlenfelder im Glas-Look der Rabatt-Badges */
   .cm-bp--{{ section.id }} .cm-bp__slot {
-    background: #f6f1e9;
+    background: #f8f4ec;
     border: 1px solid rgba(0,0,0,.07);
     box-shadow: inset 0 -1px 0 rgba(0,0,0,.035), 0 4px 12px -6px rgba(20,20,20,.18);
   }
@@ -80,7 +80,7 @@
   }
   .cm-bp--{{ section.id }} .cm-bp__slot span { position: relative; font-family: var(--cm-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; color: #2a2720; }
   /* Karten mit mehr Präsenz: warme graue Fläche statt dünnem Rahmen */
-  .cm-bp--{{ section.id }} .cm-bp__card:not(.is-featured) { background: #f5eeda; border-color: #f5eeda; }
+  .cm-bp--{{ section.id }} .cm-bp__card:not(.is-featured) { background: #f7f1e5; border-color: #f7f1e5; }
   /* Schwarzer Rand nur als Klick-Bestätigung (Antippen), am Handy kein "hängenbleibender" Hover */
   .cm-bp--{{ section.id }} .cm-bp__card:not(.is-featured):active { border-color: var(--cm-ink); }
   .cm-bp--{{ section.id }} .cm-bp__card.is-featured:active { border-color: var(--cm-gold); }
@@ -143,7 +143,7 @@
   .cm-bp--{{ section.id }} [data-head="left2"] .cm-bp__hl { margin-left: 36px; }
   .cm-bp--{{ section.id }} [data-head="left2"] .cm-bp__copy { margin-left: 36px; max-width: 300px; }
   /* left3: feine goldene Linie links über den ganzen Kopf */
-  .cm-bp--{{ section.id }} [data-head="left3"] { border-left: 2px solid transparent; border-image: linear-gradient(180deg, #cabfae, #141210) 1; padding-left: 16px !important; margin-left: 8px; }
+  .cm-bp--{{ section.id }} [data-head="left3"] { border-left: 2px solid transparent; border-image: linear-gradient(180deg, #d0c7b9, #141210) 1; padding-left: 16px !important; margin-left: 8px; }
   /* left4: "Bau dir deinen" klein über "Stack.", Text daneben kursiv-leicht */
   .cm-bp--{{ section.id }} [data-head="left4"] .cm-bp__eyebrow { display: none; }
   .cm-bp--{{ section.id }} [data-head="left4"] .cm-bp__title { font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6e6a65; font-family: var(--cm-body); }
@@ -179,7 +179,7 @@
   /* ===== Karten-Hintergründe (Mix + 3 Pieces). Testen per ?bp=silver|pearl|champagne|mist ===== */
   .cm-bp--{{ section.id }} .cm-bp__card:not(.is-featured) { position: relative; overflow: hidden; isolation: isolate; }
   .cm-bp--{{ section.id }}[data-bg="silver"] .cm-bp__card:not(.is-featured) {
-    background: #f6f1e9 !important; border-color: #e6e4e0 !important;
+    background: #f8f4ec !important; border-color: #e6e4e0 !important;
     box-shadow: 0 10px 24px -18px rgba(20,20,20,.35) !important;
   }
   .cm-bp--{{ section.id }}[data-bg="silver"] .cm-bp__card:not(.is-featured)::after {
@@ -187,15 +187,15 @@
     background: transparent; transform: rotate(18deg); pointer-events: none;
   }
   .cm-bp--{{ section.id }}[data-bg="pearl"] .cm-bp__card:not(.is-featured) {
-    background: radial-gradient(120% 140% at 0% 0%, #ffffff 0%, #f3f2ef 45%, #e7e5e1 100%) !important; border-color: #f4ecdb !important;
+    background: radial-gradient(120% 140% at 0% 0%, #ffffff 0%, #f3f2ef 45%, #e7e5e1 100%) !important; border-color: #f6efe2 !important;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 12px 26px -20px rgba(20,20,20,.4) !important;
   }
   .cm-bp--{{ section.id }}[data-bg="champagne"] .cm-bp__card:not(.is-featured) {
-    background: #f6f1e9 !important; border-color: #ece6da !important;
+    background: #f8f4ec !important; border-color: #ece6da !important;
     box-shadow: 0 10px 24px -18px rgba(120,95,50,.35) !important;
   }
   .cm-bp--{{ section.id }}[data-bg="mist"] .cm-bp__card:not(.is-featured) {
-    background: #f6f1e9 !important; border-color: #e4e4e1 !important;
+    background: #f8f4ec !important; border-color: #e4e4e1 !important;
     box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 30px -22px rgba(20,20,20,.45) !important;
   }
   /* 5 für 79: Schwarz-Glanz */
@@ -298,7 +298,7 @@
     position: absolute; top: 10px; left: 10px; z-index: 1; padding: 5px 9px; border-radius: 6px;
     background: #fff; color: var(--cm-ink); font-size: 11px; font-weight: 700; letter-spacing: .02em;
   }
-  .cm-bt--{{ section.id }} .cm-bt__info { padding: 14px 14px 14px; display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid #f5eeda; border-top: 0; border-radius: 0 0 10px 10px; flex: 1; }
+  .cm-bt--{{ section.id }} .cm-bt__info { padding: 14px 14px 14px; display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid #f7f1e5; border-top: 0; border-radius: 0 0 10px 10px; flex: 1; }
   .cm-bt--{{ section.id }} .cm-bt__row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .cm-bt--{{ section.id }} .cm-bt__row--sub { align-items: center; }
   .cm-bt--{{ section.id }} .cm-bt__label { font-size: 16px; font-weight: 700; }

@@ -58,7 +58,7 @@
     "badge_new_date_limit": 20,
     "badge_alignment": "align--top-left",
     "quickview_enable": true,
-    "cutline_color": "#e8e0cf",
+    "cutline_color": "#ece5d9",
     "form_style": "modern",
     "sale_badge": false,
     "show_variant_image": false,
@@ -80,7 +80,7 @@
     "checkout_logo_size": "large",
     "checkout_body_background_color": "#ffffff",
     "checkout_input_background_color_mode": "white",
-    "checkout_sidebar_background_color": "#f6f1e9",
+    "checkout_sidebar_background_color": "#f8f4ec",
     "checkout_heading_font": "Open Sans",
     "checkout_body_font": "Open Sans",
     "checkout_accent_color": "#141210",
@@ -137,7 +137,7 @@
         "settings": {
           "section_text": "#2a2720",
           "section_bg": "#ffffff",
-          "section_bg_light": "#f6f1e9",
+          "section_bg_light": "#f8f4ec",
           "section_bg_gradient": "",
           "btn_primary_bg": "#141210",
           "btn_primary_text": "#ffffff",
@@ -146,14 +146,14 @@
           "btn_secondary_text": "#ffffff",
           "btn_secondary_border": "#141210",
           "accent": "#141210",
-          "lines_and_border": "#e8e0cf",
+          "lines_and_border": "#ece5d9",
           "overlay": "#000000",
           "links": "#141210"
         }
       },
       "scheme-2": {
         "settings": {
-          "section_text": "#faf5ec",
+          "section_text": "#fcf9f2",
           "section_bg": "#141210",
           "section_bg_light": "#262219",
           "section_bg_gradient": "",
@@ -166,14 +166,14 @@
           "accent": "#141210",
           "lines_and_border": "rgba(255,255,255,0.18)",
           "overlay": "#644d3e",
-          "links": "#faf5ec"
+          "links": "#fcf9f2"
         }
       },
       "scheme-3": {
         "settings": {
           "section_text": "#2a2720",
           "section_bg": "#ffffff",
-          "section_bg_light": "#f6f1e9",
+          "section_bg_light": "#f8f4ec",
           "section_bg_gradient": "",
           "btn_primary_bg": "#141210",
           "btn_primary_text": "#ffffff",
@@ -182,7 +182,7 @@
           "btn_secondary_text": "#ffffff",
           "btn_secondary_border": "#141210",
           "accent": "#141210",
-          "lines_and_border": "#e8e0cf",
+          "lines_and_border": "#ece5d9",
           "overlay": "#333333",
           "links": "#141210"
         }
@@ -191,7 +191,7 @@
         "settings": {
           "section_text": "#2a2720",
           "section_bg": "#ffffff",
-          "section_bg_light": "#f6f1e9",
+          "section_bg_light": "#f8f4ec",
           "section_bg_gradient": "",
           "btn_primary_bg": "#141210",
           "btn_primary_text": "#ffffff",
@@ -200,7 +200,7 @@
           "btn_secondary_text": "#ffffff",
           "btn_secondary_border": "#141210",
           "accent": "#141210",
-          "lines_and_border": "#e8e0cf",
+          "lines_and_border": "#ece5d9",
           "overlay": "#333333",
           "links": "#141210"
         }
@@ -209,7 +209,7 @@
         "settings": {
           "section_text": "#2a2720",
           "section_bg": "#ffffff",
-          "section_bg_light": "#f6f1e9",
+          "section_bg_light": "#f8f4ec",
           "section_bg_gradient": "",
           "btn_primary_bg": "#141210",
           "btn_primary_text": "#ffffff",
@@ -218,7 +218,7 @@
           "btn_secondary_text": "#ffffff",
           "btn_secondary_border": "#141210",
           "accent": "#141210",
-          "lines_and_border": "#e8e0cf",
+          "lines_and_border": "#ece5d9",
           "overlay": "#333333",
           "links": "#141210"
         }
@@ -227,7 +227,7 @@
         "settings": {
           "section_text": "#2a2720",
           "section_bg": "#ffffff",
-          "section_bg_light": "#f6f1e9",
+          "section_bg_light": "#f8f4ec",
           "section_bg_gradient": "",
           "btn_primary_bg": "#141210",
           "btn_primary_text": "#ffffff",
@@ -236,7 +236,7 @@
           "btn_secondary_text": "#ffffff",
           "btn_secondary_border": "#141210",
           "accent": "#141210",
-          "lines_and_border": "#e8e0cf",
+          "lines_and_border": "#ece5d9",
           "overlay": "#333333",
           "links": "#141210"
         }
@@ -245,7 +245,7 @@
         "settings": {
           "section_text": "#2a2720",
           "section_bg": "#ffffff",
-          "section_bg_light": "#f6f1e9",
+          "section_bg_light": "#f8f4ec",
           "section_bg_gradient": "",
           "btn_primary_bg": "#141210",
           "btn_primary_text": "#ffffff",
@@ -254,7 +254,7 @@
           "btn_secondary_text": "#ffffff",
           "btn_secondary_border": "#141210",
           "accent": "#141210",
-          "lines_and_border": "#e8e0cf",
+          "lines_and_border": "#ece5d9",
           "overlay": "#333333",
           "links": "#141210"
         }
@@ -263,7 +263,7 @@
         "settings": {
           "section_text": "#2a2720",
           "section_bg": "#ffffff",
-          "section_bg_light": "#f6f1e9",
+          "section_bg_light": "#f8f4ec",
           "section_bg_gradient": "",
           "btn_primary_bg": "#141210",
           "btn_primary_text": "#ffffff",
@@ -272,7 +272,7 @@
           "btn_secondary_text": "#ffffff",
           "btn_secondary_border": "#141210",
           "accent": "#141210",
-          "lines_and_border": "#e8e0cf",
+          "lines_and_border": "#ece5d9",
           "overlay": "#333333",
           "links": "#141210"
         }
@@ -281,7 +281,7 @@
         "settings": {
           "section_text": "#2a2720",
           "section_bg": "#ffffff",
-          "section_bg_light": "#f6f1e9",
+          "section_bg_light": "#f8f4ec",
           "section_bg_gradient": "",
           "btn_primary_bg": "#141210",
           "btn_primary_text": "#ffffff",
@@ -290,7 +290,7 @@
           "btn_secondary_text": "#ffffff",
           "btn_secondary_border": "#141210",
           "accent": "#141210",
-          "lines_and_border": "#e8e0cf",
+          "lines_and_border": "#ece5d9",
           "overlay": "#333333",
           "links": "#141210"
         }
@@ -299,7 +299,7 @@
         "settings": {
           "section_text": "#2a2720",
           "section_bg": "rgba(0,0,0,0)",
-          "section_bg_light": "#f6f1e9",
+          "section_bg_light": "#f8f4ec",
           "section_bg_gradient": "",
           "btn_primary_bg": "#141210",
           "btn_primary_text": "#ffffff",
@@ -308,7 +308,7 @@
           "btn_secondary_text": "#ffffff",
           "btn_secondary_border": "#141210",
           "accent": "#141210",
-          "lines_and_border": "#e8e0cf",
+          "lines_and_border": "#ece5d9",
           "overlay": "#333333",
           "links": "#141210"
         }
@@ -317,7 +317,7 @@
         "settings": {
           "section_text": "#2a2720",
           "section_bg": "#ffffff",
-          "section_bg_light": "#f6f1e9",
+          "section_bg_light": "#f8f4ec",
           "section_bg_gradient": "",
           "btn_primary_bg": "#141210",
           "btn_primary_text": "#ffffff",
@@ -326,7 +326,7 @@
           "btn_secondary_text": "#ffffff",
           "btn_secondary_border": "#141210",
           "accent": "#141210",
-          "lines_and_border": "#e8e0cf",
+          "lines_and_border": "#ece5d9",
           "overlay": "#333333",
           "links": "#141210"
         }
@@ -481,7 +481,7 @@
         },
         "scheme-5": {
           "settings": {
-            "section_text": "#cabfae",
+            "section_text": "#d0c7b9",
             "section_bg": "#868154",
             "section_bg_light": "#f5f2ec",
             "section_bg_gradient": "",
@@ -666,7 +666,7 @@
       "final_sale": true,
       "swatch_style": "circle",
       "sibling_style": "swatch",
-      "swatch_color_list": "Black: #000000\nWhite: #fafafa\nBlue: #6686A8\nMacadamia: #F6F0E2\nBlank: blank.png\nCharcoal: #5D585A\nBrown: #806C61\nGrey: #EBE8E0\nSage: #A9C1B4\nMint: #96B0A7\nForest: #4B6867\nMango: #ece4d3\nGreige: #9E998E\nTan: #cabfae\nSmoke Grey: #EDEAE2\nSun: #cabfae\nPigment Dye Black: #444444\nAqua Blue: #4AAAC8\nCreme: #F7F2ED\nForest Green: #094C25\nHeather Grey: #BAB8B6\nHeather Sand: #EAE7DD\nIndigo Camo: #252F3F\nIndigo Paisley: #2D3953\nMulticolor: #6E1B1E\nOcean Blue: #4ACEEA\nOffwhite: #F7F7E8\nOlive Green: #141210",
+      "swatch_color_list": "Black: #000000\nWhite: #fafafa\nBlue: #6686A8\nMacadamia: #F6F0E2\nBlank: blank.png\nCharcoal: #5D585A\nBrown: #806C61\nGrey: #EBE8E0\nSage: #A9C1B4\nMint: #96B0A7\nForest: #4B6867\nMango: #efe8db\nGreige: #9E998E\nTan: #d0c7b9\nSmoke Grey: #EDEAE2\nSun: #d0c7b9\nPigment Dye Black: #444444\nAqua Blue: #4AAAC8\nCreme: #F7F2ED\nForest Green: #094C25\nHeather Grey: #BAB8B6\nHeather Sand: #EAE7DD\nIndigo Camo: #252F3F\nIndigo Paisley: #2D3953\nMulticolor: #6E1B1E\nOcean Blue: #4ACEEA\nOffwhite: #F7F7E8\nOlive Green: #141210",
       "free_shipping_limit": "200",
       "show_lock_icon": true,
       "enable_accept_terms": false,
@@ -739,9 +739,9 @@
             "btn_primary_bg": "#020303",
             "btn_primary_text": "#ffffff",
             "btn_primary_border": "#020303",
-            "btn_secondary_bg": "#cabfae",
+            "btn_secondary_bg": "#d0c7b9",
             "btn_secondary_text": "#000000",
-            "btn_secondary_border": "#cabfae",
+            "btn_secondary_border": "#d0c7b9",
             "accent": "#1d2226",
             "lines_and_border": "#f0f0f0",
             "overlay": "#000000",
@@ -757,10 +757,10 @@
             "btn_primary_bg": "#fcfcfc",
             "btn_primary_text": "#1d2226",
             "btn_primary_border": "#fcfcfc",
-            "btn_secondary_bg": "#cabfae",
+            "btn_secondary_bg": "#d0c7b9",
             "btn_secondary_text": "#000000",
-            "btn_secondary_border": "#cabfae",
-            "accent": "#cabfae",
+            "btn_secondary_border": "#d0c7b9",
+            "accent": "#d0c7b9",
             "lines_and_border": "#ffffff",
             "overlay": "#000000",
             "links": "#ffffff"
@@ -775,7 +775,7 @@
             "btn_primary_bg": "#020303",
             "btn_primary_text": "#ffffff",
             "btn_primary_border": "#020303",
-            "btn_secondary_bg": "#cabfae",
+            "btn_secondary_bg": "#d0c7b9",
             "btn_secondary_text": "#020303",
             "btn_secondary_border": "#020303",
             "accent": "#f0f0f0",
@@ -793,7 +793,7 @@
             "btn_primary_bg": "#030405",
             "btn_primary_text": "#ffffff",
             "btn_primary_border": "#030405",
-            "btn_secondary_bg": "#cabfae",
+            "btn_secondary_bg": "#d0c7b9",
             "btn_secondary_text": "#030405",
             "btn_secondary_border": "#030405",
             "accent": "#1d2226",
@@ -829,9 +829,9 @@
             "btn_primary_bg": "#1d2226",
             "btn_primary_text": "#ffffff",
             "btn_primary_border": "#1d2226",
-            "btn_secondary_bg": "#cabfae",
+            "btn_secondary_bg": "#d0c7b9",
             "btn_secondary_text": "#000000",
-            "btn_secondary_border": "#cabfae",
+            "btn_secondary_border": "#d0c7b9",
             "accent": "#ffffff",
             "lines_and_border": "#000000",
             "overlay": "#000000",
@@ -1020,7 +1020,7 @@
             "btn_secondary_text": "#ffffff",
             "btn_secondary_border": "#12543f",
             "accent": "#7a7066",
-            "lines_and_border": "#ece4d3",
+            "lines_and_border": "#efe8db",
             "overlay": "#000000",
             "links": "#000000"
           }
@@ -1031,12 +1031,12 @@
             "section_bg": "#7a7066",
             "section_bg_light": "#f4f2e2",
             "section_bg_gradient": "",
-            "btn_primary_bg": "#ece4d3",
+            "btn_primary_bg": "#efe8db",
             "btn_primary_text": "#000000",
-            "btn_primary_border": "#ece4d3",
-            "btn_secondary_bg": "#cabfae",
+            "btn_primary_border": "#efe8db",
+            "btn_secondary_bg": "#d0c7b9",
             "btn_secondary_text": "#000000",
-            "btn_secondary_border": "#cabfae",
+            "btn_secondary_border": "#d0c7b9",
             "accent": "#ffffff",
             "lines_and_border": "#f3f3f3",
             "overlay": "#000000",
@@ -1046,7 +1046,7 @@
         "scheme-3": {
           "settings": {
             "section_text": "#000000",
-            "section_bg": "#ece4d3",
+            "section_bg": "#efe8db",
             "section_bg_light": "#faf3e8",
             "section_bg_gradient": "",
             "btn_primary_bg": "#7a7066",
@@ -1055,7 +1055,7 @@
             "btn_secondary_bg": "#12543f",
             "btn_secondary_text": "#ffffff",
             "btn_secondary_border": "#12543f",
-            "accent": "#cabfae",
+            "accent": "#d0c7b9",
             "lines_and_border": "#7a7066",
             "overlay": "#000000",
             "links": "#000000"
@@ -1065,7 +1065,7 @@
           "settings": {
             "section_text": "#000000",
             "section_bg": "#faf3e8",
-            "section_bg_light": "#ece4d3",
+            "section_bg_light": "#efe8db",
             "section_bg_gradient": "",
             "btn_primary_bg": "#be979f",
             "btn_primary_text": "#000000",
@@ -1073,7 +1073,7 @@
             "btn_secondary_bg": "#7a7066",
             "btn_secondary_text": "#000000",
             "btn_secondary_border": "#7a7066",
-            "accent": "#ece4d3",
+            "accent": "#efe8db",
             "lines_and_border": "#7a7066",
             "overlay": "#000000",
             "links": "#12543f"
@@ -1085,9 +1085,9 @@
             "section_bg": "#4b2e11",
             "section_bg_light": "#141210",
             "section_bg_gradient": "",
-            "btn_primary_bg": "#ece4d3",
+            "btn_primary_bg": "#efe8db",
             "btn_primary_text": "#000000",
-            "btn_primary_border": "#ece4d3",
+            "btn_primary_border": "#efe8db",
             "btn_secondary_bg": "#d1def9",
             "btn_secondary_text": "#000000",
             "btn_secondary_border": "#d1def9",
@@ -1127,7 +1127,7 @@
             "btn_secondary_bg": "#7a7066",
             "btn_secondary_text": "#000000",
             "btn_secondary_border": "#7a7066",
-            "accent": "#ece4d3",
+            "accent": "#efe8db",
             "lines_and_border": "#7a7066",
             "overlay": "#000000",
             "links": "#000000"
@@ -1136,7 +1136,7 @@
         "scheme-8": {
           "settings": {
             "section_text": "#000000",
-            "section_bg": "#ece4d3",
+            "section_bg": "#efe8db",
             "section_bg_light": "#7a7066",
             "section_bg_gradient": "",
             "btn_primary_bg": "#be979f",
@@ -1145,7 +1145,7 @@
             "btn_secondary_bg": "#4b2e11",
             "btn_secondary_text": "#ffffff",
             "btn_secondary_border": "#4b2e11",
-            "accent": "#ece4d3",
+            "accent": "#efe8db",
             "lines_and_border": "#141210",
             "overlay": "#000000",
             "links": "#000000"
@@ -1281,7 +1281,7 @@
       "btn_primary_bg_color": "#001da3",
       "btn_primary_text_color": "#ffffff",
       "btn_primary_border_color": "#001da3",
-      "btn_secondary_bg_color": "#ece4d3",
+      "btn_secondary_bg_color": "#efe8db",
       "btn_secondary_text_color": "#000000",
       "btn_secondary_border_color": "#000000",
       "checkout_logo_position": "left",
@@ -1318,7 +1318,7 @@
             "btn_primary_bg": "#001da3",
             "btn_primary_text": "#ffffff",
             "btn_primary_border": "#001da3",
-            "btn_secondary_bg": "#ece4d3",
+            "btn_secondary_bg": "#efe8db",
             "btn_secondary_text": "#000000",
             "btn_secondary_border": "#000000",
             "accent": "#001da3",
@@ -1339,7 +1339,7 @@
             "btn_secondary_bg": "#ffffff",
             "btn_secondary_text": "#001da3",
             "btn_secondary_border": "#001da3",
-            "accent": "#ece4d3",
+            "accent": "#efe8db",
             "lines_and_border": "#d1d1d1",
             "overlay": "#000000",
             "links": "#000000"
@@ -1354,9 +1354,9 @@
             "btn_primary_bg": "#001da3",
             "btn_primary_text": "#ffffff",
             "btn_primary_border": "#001da3",
-            "btn_secondary_bg": "#ece4d3",
+            "btn_secondary_bg": "#efe8db",
             "btn_secondary_text": "#000000",
-            "btn_secondary_border": "#ece4d3",
+            "btn_secondary_border": "#efe8db",
             "accent": "#001da3",
             "lines_and_border": "#ffffff",
             "overlay": "#000000",
@@ -1369,9 +1369,9 @@
             "section_bg": "#bbcad9",
             "section_bg_light": "#f7f9fa",
             "section_bg_gradient": "",
-            "btn_primary_bg": "#ece4d3",
+            "btn_primary_bg": "#efe8db",
             "btn_primary_text": "#000000",
-            "btn_primary_border": "#ece4d3",
+            "btn_primary_border": "#efe8db",
             "btn_secondary_bg": "#001da3",
             "btn_secondary_text": "#ffffff",
             "btn_secondary_border": "#001da3",
@@ -1390,9 +1390,9 @@
             "btn_primary_bg": "#061c81",
             "btn_primary_text": "#ffffff",
             "btn_primary_border": "#061c81",
-            "btn_secondary_bg": "#cabfae",
+            "btn_secondary_bg": "#d0c7b9",
             "btn_secondary_text": "#000000",
-            "btn_secondary_border": "#cabfae",
+            "btn_secondary_border": "#d0c7b9",
             "accent": "#e7ebff",
             "lines_and_border": "#061c81",
             "overlay": "#000000",
@@ -1403,15 +1403,15 @@
           "settings": {
             "section_text": "#ffffff",
             "section_bg": "#061c81",
-            "section_bg_light": "#cabfae",
+            "section_bg_light": "#d0c7b9",
             "section_bg_gradient": "",
-            "btn_primary_bg": "#cabfae",
+            "btn_primary_bg": "#d0c7b9",
             "btn_primary_text": "#000000",
-            "btn_primary_border": "#cabfae",
+            "btn_primary_border": "#d0c7b9",
             "btn_secondary_bg": "#e7ebff",
             "btn_secondary_text": "#000000",
             "btn_secondary_border": "#e7ebff",
-            "accent": "#cabfae",
+            "accent": "#d0c7b9",
             "lines_and_border": "#ffffff",
             "overlay": "#000000",
             "links": "#ffffff"
@@ -1420,7 +1420,7 @@
         "scheme-7": {
           "settings": {
             "section_text": "#000000",
-            "section_bg": "#ece4d3",
+            "section_bg": "#efe8db",
             "section_bg_light": "#ffffff",
             "section_bg_gradient": "",
             "btn_primary_bg": "#001da3",
@@ -1444,10 +1444,10 @@
             "btn_primary_bg": "#f7f9fa",
             "btn_primary_text": "#000000",
             "btn_primary_border": "#f7f9fa",
-            "btn_secondary_bg": "#ece4d3",
+            "btn_secondary_bg": "#efe8db",
             "btn_secondary_text": "#000000",
-            "btn_secondary_border": "#ece4d3",
-            "accent": "#ece4d3",
+            "btn_secondary_border": "#efe8db",
+            "accent": "#efe8db",
             "lines_and_border": "#ffffff",
             "overlay": "#000000",
             "links": "#ffffff"
@@ -1462,10 +1462,10 @@
             "btn_primary_bg": "#f7f9fa",
             "btn_primary_text": "#000000",
             "btn_primary_border": "#f7f9fa",
-            "btn_secondary_bg": "#ece4d3",
+            "btn_secondary_bg": "#efe8db",
             "btn_secondary_text": "#000000",
-            "btn_secondary_border": "#ece4d3",
-            "accent": "#ece4d3",
+            "btn_secondary_border": "#efe8db",
+            "accent": "#efe8db",
             "lines_and_border": "#ffffff",
             "overlay": "#000000",
             "links": "#ffffff"
@@ -1480,10 +1480,10 @@
             "btn_primary_bg": "#f7f9fa",
             "btn_primary_text": "#000000",
             "btn_primary_border": "#f7f9fa",
-            "btn_secondary_bg": "#ece4d3",
+            "btn_secondary_bg": "#efe8db",
             "btn_secondary_text": "#000000",
-            "btn_secondary_border": "#ece4d3",
-            "accent": "#ece4d3",
+            "btn_secondary_border": "#efe8db",
+            "accent": "#efe8db",
             "lines_and_border": "#ffffff",
             "overlay": "#000000",
             "links": "#ffffff"
@@ -1498,10 +1498,10 @@
             "btn_primary_bg": "#f7f9fa",
             "btn_primary_text": "#000000",
             "btn_primary_border": "#f7f9fa",
-            "btn_secondary_bg": "#ece4d3",
+            "btn_secondary_bg": "#efe8db",
             "btn_secondary_text": "#000000",
-            "btn_secondary_border": "#ece4d3",
-            "accent": "#ece4d3",
+            "btn_secondary_border": "#efe8db",
+            "accent": "#efe8db",
             "lines_and_border": "#ffffff",
             "overlay": "#000000",
             "links": "#ffffff"
