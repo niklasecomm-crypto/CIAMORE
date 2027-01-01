@@ -898,19 +898,40 @@
       if (total < 2) return;
       gallery.dataset.cmProgress = '1';
 
-      /* Ein Indikator pro Bild, direkt in den .image-wrapper (das sichtbare Produktbild).
-         Dadurch sitzt er immer exakt am Bildrand, ohne Messung; jedes Bild zeigt seinen eigenen Stand. */
-      slides.forEach(function (slide, i) {
-        var imgw = slide.querySelector('.image-wrapper') || slide;
-        if (imgw.querySelector('.cm-gallery-progress')) return;
-        var wrap = document.createElement('div');
-        wrap.className = 'cm-gallery-progress';
-        wrap.style.setProperty('--total', total);
+      /* EIN statischer Indikator, fest über der Galerie. Nur das Segment wandert beim Wechsel (mit weicher Verzoegerung). */
+      var anchor = gallery.closest('product-images') || gallery.parentNode;
+      var wrap = document.createElement('div');
+      wrap.className = 'cm-gallery-progress';
+      wrap.style.setProperty('--total', total);
+      wrap.style.setProperty('--idx', 0);
+      wrap.innerHTML = '<div class="cm-gp__track"><div class="cm-gp__fill"></div></div>' +
+        '<div class="cm-gp__count"><span class="cm-gp__cur">1</span> / ' + total + '</div>';
+      anchor.appendChild(wrap);
+
+      var cur = wrap.querySelector('.cm-gp__cur');
+      var idx = -1;
+      function setIdx(i) {
+        if (i < 0) i = 0; if (i > total - 1) i = total - 1;
+        if (i === idx) return;
+        idx = i;
         wrap.style.setProperty('--idx', i);
-        wrap.innerHTML = '<div class="cm-gp__track"><div class="cm-gp__fill"></div></div>' +
-          '<div class="cm-gp__count">' + (i + 1) + ' / ' + total + '</div>';
-        imgw.appendChild(wrap);
-      });
+        cur.textContent = (i + 1);
+      }
+      setIdx(0);
+
+      gallery.addEventListener('scroll', function () {
+        var w = gallery.clientWidth || 1;
+        setIdx(Math.round(gallery.scrollLeft / w));
+      }, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          var best = null, r = 0;
+          entries.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio > r) { r = e.intersectionRatio; best = e.target; } });
+          if (best && r >= 0.5) { var i = slides.indexOf(best); if (i > -1) setIdx(i); }
+        }, { root: gallery, threshold: [0.5, 0.75] });
+        slides.forEach(function (s) { io.observe(s); });
+      }
     }
     if (document.readyState !== 'loading') init();
     else document.addEventListener('DOMContentLoaded', init);
