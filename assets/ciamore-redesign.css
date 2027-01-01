@@ -1284,7 +1284,7 @@ html body.template-product .product__price .discount-badge {
 html body.template-product .radio__fieldset--swatches .radio__buttons {
   position: relative; isolation: isolate; overflow: hidden;
   background: #f1e7e1 !important;
-  box-shadow: inset 0 0 0 1px #e4d4cb !important;
+  box-shadow: none !important;
 }
 html body.template-product .radio__fieldset--swatches .radio__buttons::after {
   content: ""; position: absolute; z-index: -1; top: -60%; left: -10%; width: 40%; height: 220%; pointer-events: none;
@@ -1298,7 +1298,7 @@ html body.template-product .radio__fieldset--swatches .radio__buttons::after {
   padding: 4px; border-radius: 10px !important; margin: 0 -2px !important;
   position: relative; isolation: isolate; overflow: hidden;
   background: #f1e7e1 !important;
-  box-shadow: inset 0 0 0 1px #e4d4cb !important;
+  box-shadow: none !important;
 }
 /* Gleitende weiße Fläche (Slider-Pill) — 1:1 wie Einzelprodukte */
 .cm-multi-pdp .product__selectors .radio__buttons::before {
@@ -1354,7 +1354,7 @@ html body.template-product .gg-gutscheincode-wrapper {
   position: relative; isolation: isolate; overflow: hidden; text-align: center;
   border: 0 !important; border-radius: 8px !important; padding: 14px 10px 13px !important;
   background: #f1e7e1 !important;
-  box-shadow: inset 0 0 0 1px #e4d4cb !important;
+  box-shadow: none !important;
   color: #4a3a35 !important;
 }
 html body.template-product .gg-gutscheincode-wrapper::after {
@@ -1878,7 +1878,7 @@ html body .product-quick-add__form__inner .radio__button label { border-radius: 
 /* Quick-Add wie Produktseite: Veredelung als Segment-Schalter, Legende, Specs-Tabelle */
 html body .product-quick-add__form__inner .radio__legend { font-family: var(--cm-body); font-size: 14px; margin-bottom: 10px; }
 html body .product-quick-add__form__inner .radio__legend__option-name { font-weight: 700; text-transform: none; letter-spacing: 0; }
-html body .product-quick-add__form__inner .radio__fieldset--swatches .radio__buttons { --n: 2; --i: 0; display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; width: 100% !important; box-sizing: border-box; padding: 4px !important; border-radius: 999px !important; background: #f1e7e1 !important; box-shadow: inset 0 0 0 1px #e4d4cb !important; position: relative; isolation: isolate; overflow: hidden; }
+html body .product-quick-add__form__inner .radio__fieldset--swatches .radio__buttons { --n: 2; --i: 0; display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; width: 100% !important; box-sizing: border-box; padding: 4px !important; border-radius: 999px !important; background: #f1e7e1 !important; box-shadow: none !important; position: relative; isolation: isolate; overflow: hidden; }
 html body .product-quick-add__form__inner .radio__fieldset--swatches .radio__buttons::before { content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px - (var(--n) - 1) * 6px) / var(--n)); border-radius: 999px; background: #fff; box-shadow: 0 2px 5px rgba(20,20,20,.14), 0 1px 1px rgba(20,20,20,.05); transform: translateX(calc(var(--i) * (100% + 6px))); transition: transform .38s cubic-bezier(.65,0,.25,1); }
 html body .product-quick-add__form__inner .radio__fieldset--swatches .radio__buttons.no-anim::before { transition: none; }
 html body .product-quick-add__form__inner .radio__fieldset--swatches tooltip-component { position: relative !important; z-index: 1; display: flex !important; align-items: center; justify-content: center; gap: 8px; width: auto !important; height: 44px !important; margin: 0 !important; padding: 0 12px !important; border-radius: 999px !important; cursor: pointer; transition: none; }
@@ -2457,3 +2457,13 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
    aufgehoben werden, daher hier genau eine gezielte Regel (kein Holzhammer).
    Selected-Zustand hat eigene Quell-Regel weiter oben. */
 .template-product .radio__fieldset .radio__button label { border: 0 !important; }
+
+/* Nicht verfügbare Größen: gleicher heller Look wie verfügbare (nicht ausgegraut),
+   nur der Text durchgestrichen – wie bei ausverkauften Varianten. */
+.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.sold-out + label,
+.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.unavailable + label,
+.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input:disabled + label {
+  background-color: var(--cm-soft) !important;
+  color: var(--cm-ink) !important;
+  text-decoration: line-through !important;
+}
