@@ -2431,3 +2431,16 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
 }
 /* 20%-Box: Rand weg (falls die App noch einen setzt) */
 .template-product .gg-rabatt-wrapper { border: 0 !important; box-shadow: none !important; }
+
+/* Größen-Pills: Rand in ALLEN Zuständen weg (hover/active/focus/checked), plus Ring/Outline */
+.template-product .radio__fieldset .radio__button label,
+.template-product .radio__fieldset .radio__button label:hover,
+.template-product .radio__fieldset .radio__button label:active,
+.template-product .radio__fieldset .radio__button label:focus,
+.template-product .radio__fieldset .radio__button label:focus-visible,
+.template-product .radio__fieldset .radio__button input:checked ~ label,
+.template-product .radio__fieldset .radio__button input:focus ~ label {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
