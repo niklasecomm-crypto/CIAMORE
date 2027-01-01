@@ -2444,3 +2444,17 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
   outline: 0;
   box-shadow: none;
 }
+
+/* Größen- und Swatch-Felder: Rand garantiert weg (Override nahm ohne !important nicht) */
+.template-product .radio__fieldset .radio__button label,
+.template-product .radio__fieldset .radio__button label:hover,
+.template-product .radio__fieldset .radio__button label:active,
+.template-product .radio__fieldset .radio__button label:focus,
+.template-product .radio__fieldset .radio__button label:focus-visible,
+.template-product .radio__fieldset .radio__button input:checked ~ label,
+.template-product .radio__fieldset .radio__button input:focus ~ label,
+.template-product .radio__buttons .swatch__button,
+.template-product .radio__buttons .swatch__button[aria-checked="true"] {
+  border: 0 !important;
+  outline: 0 !important;
+}
