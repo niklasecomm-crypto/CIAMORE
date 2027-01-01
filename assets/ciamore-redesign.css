@@ -1904,12 +1904,19 @@ html body .bogos-product-detail-modal .bogos-product-add-btn[disabled] { backgro
 html body .bogos-product-detail-modal .cm-pdp-tiles { margin: 16px 0 0 !important; }
 
 
-/* Größen-Auswahl überall: gewählte Größe im Silber-Verlauf (wie FALL20-Box) statt schwarzem Rahmen */
-html body .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input:checked + label,
+/* Gewählte Größe: dunkler Hintergrund, weisse Schrift, kein Rahmen */
+html body .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input:checked + label {
+  background: #4a3a35 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  color: #ffffff !important;
+}
+/* Bundle-Pills: bisheriges Aussehen, nur Rahmen weg */
 html body .cm-bvo__group--pill .cm-bvo__btn.is-active,
 html body .bogos-bp-product-variant-option-item[aria-selected="true"] {
   background: #e7d9d0 !important;
-  border: 1px solid #e7d9d0 !important;
+  border: 0 !important;
   box-shadow: none !important;
   outline: 0 !important;
   color: #4a3a35 !important;
@@ -2443,18 +2450,4 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
   border: 0;
   outline: 0;
   box-shadow: none;
-}
-
-/* Größen- und Swatch-Felder: Rand garantiert weg (Override nahm ohne !important nicht) */
-.template-product .radio__fieldset .radio__button label,
-.template-product .radio__fieldset .radio__button label:hover,
-.template-product .radio__fieldset .radio__button label:active,
-.template-product .radio__fieldset .radio__button label:focus,
-.template-product .radio__fieldset .radio__button label:focus-visible,
-.template-product .radio__fieldset .radio__button input:checked ~ label,
-.template-product .radio__fieldset .radio__button input:focus ~ label,
-.template-product .radio__buttons .swatch__button,
-.template-product .radio__buttons .swatch__button[aria-checked="true"] {
-  border: 0 !important;
-  outline: 0 !important;
 }
