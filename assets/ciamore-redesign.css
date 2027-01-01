@@ -2451,3 +2451,9 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
   outline: 0;
   box-shadow: none;
 }
+
+/* Theme/App injiziert inline 'input[type="radio"] + label { border:1px solid grey !important }'
+   auf ALLE Radio-Labels. Laut CSS-Kaskade kann ein !important nur durch !important
+   aufgehoben werden, daher hier genau eine gezielte Regel (kein Holzhammer).
+   Selected-Zustand hat eigene Quell-Regel weiter oben. */
+.template-product .radio__fieldset .radio__button label { border: 0 !important; }
