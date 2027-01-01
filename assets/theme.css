@@ -25786,7 +25786,7 @@ cart-count.header__cart__status {
   justify-content: center;
 
   /* === Hintergrund === */
-  background-color:rgb(248, 248, 248);   /* Farbe des Vierecks */
+  background-color: var(--cm-soft);   /* Farbe des Vierecks */
   border-radius: 0px;          /* 0 = scharfe Ecken, höher = mehr Rundung */
 
   /* === Größe des Vierecks === */
@@ -25794,7 +25794,7 @@ cart-count.header__cart__status {
   height: 16px;
 
   /* === Fragezeichen === */
-  color:rgb(19, 19, 19);              /* Farbe des Fragezeichens */
+  color: var(--cm-ink);              /* Farbe des Fragezeichens */
   font-size: 11px;             /* Größe des Fragezeichens */
   font-weight: 400;            /* Stärke/Dicke des Fragezeichens */
 

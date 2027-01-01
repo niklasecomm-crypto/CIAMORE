@@ -348,7 +348,7 @@ mobile-menu .header__logo__link--drawer figure,
 .template-product .product__form__outer .radio__fieldset--swatches tooltip-component::after {
   content: attr(data-tooltip) !important; position: static !important; transform: none !important; opacity: 1 !important; visibility: visible !important;
   background: none !important; width: auto !important; height: auto !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important;
-  font-family: var(--cm-body); font-size: 14px; font-weight: 600; color: var(--cm-muted); white-space: nowrap; line-height: 1;
+  font-family: var(--cm-body); font-size: 14px; font-weight: 600; color: var(--cm-ink); white-space: nowrap; line-height: 1;
 }
 .template-product .product__form__outer .radio__fieldset--swatches label {
   position: static !important; width: 16px !important; height: 16px !important; flex: 0 0 16px; margin: 0 !important; padding: 0 !important;
