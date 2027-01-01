@@ -2376,6 +2376,3 @@ html body .radio__buttons .swatch__button[aria-checked="true"]{ background:#ffff
 
 /* XMS / Rabattcode-Box: weiche Beige-Flaeche statt Rand */
 html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f1e7e1 !important; border:0 !important; box-shadow:none !important; border-radius:12px !important; }
-
-/* Frequently Bought Together: Beige-Flaeche statt nur Umriss */
-html body .bogos-fbt-upsell-view-block{ background:#f1e7e1 !important; border:0 !important; box-shadow:none !important; border-radius:14px !important; padding:16px !important; }
