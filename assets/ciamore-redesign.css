@@ -532,7 +532,7 @@ mobile-menu .header__logo__link--drawer figure,
 .rb-frame .rb { border-radius: 0 !important; }
 .product-item .product-item__image,
 .product-item .product-item__image .image-wrapper,
-.product-item .product-item__image img { border-radius: 0; }
+.product-item .product-item__image img { border-radius: 0 !important; }
 
 /* Bundle-Block wie das Banner: gleicher Seitenabstand, gleiche Rundung */
 .cm-bun .cm-bun__card { border-radius: 10px !important; }
@@ -545,7 +545,7 @@ mobile-menu .header__logo__link--drawer figure,
 .template-product .product__images .image-wrapper,
 .template-product .product__images .image-wrapper img,
 .template-product .product__images .product__slide,
-.template-product .product__images .product__photo { border-radius: 0; }
+.template-product .product__images .product__photo { border-radius: 0 !important; }
 .template-product .gg-gutscheincode-wrapper { border-radius: 10px !important; }
 .template-product .custom-code table:not(.shipping-table):not(.return-table) { border-radius: 8px !important; }
 .template-product .product__form__outer .radio__fieldset--swatches .radio__buttons { border-radius: 10px !important; }
@@ -1745,7 +1745,7 @@ body.template-product .shipping-content .shipping-zone { margin: 0 0 10px !impor
 /* Produktseite: Vorschaubilder ohne beigen Streifen unten (sah aus wie ein Bild dahinter) */
 .template-product .product__thumb { background: transparent !important; border-radius: 0 !important; overflow: visible !important; }
 .template-product .product__thumb .image-wrapper,
-.template-product .product__thumb .image-wrapper img { border-radius: 0; }
+.template-product .product__thumb .image-wrapper img { border-radius: 0 !important; }
 .template-product .product__thumb .image-wrapper { background: transparent !important; }
 /* Produktseite PC: Bildwechsel ohne Überblenden (sonst scheinen die Bilder durch Multiply ineinander) */
 @media (min-width: 750px) {
