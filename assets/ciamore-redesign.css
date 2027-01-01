@@ -2401,10 +2401,14 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
   }
 }
 
-/* PDP mobil: jedes Produktbild volle Breite, kein Peek/Gap (1:1 bleibt) */
+/* PDP mobil: jedes Produktbild volle Breite (100vw), kein Peek/Gap (1:1 bleibt) */
 @media (max-width: 749px) {
-  .template-product .product__images--mobile-slider .product__slides { margin-left: 0; margin-right: 0; }
-  .template-product .product__images--mobile-slider .product__slides::after { padding-right: 0; }
+  .template-product .product__images--mobile-slider .product__slides {
+    margin-left: 0; margin-right: 0; padding-left: 0; scroll-padding: 0;
+  }
+  .template-product .product__images--mobile-slider .product__slides::after { display: none; }
   .template-product .product__images--mobile-slider .product__slide,
-  .template-product .product__images--mobile-slider .product__slide:only-child { width: 100%; margin-right: 0; }
+  .template-product .product__images--mobile-slider .product__slide:only-child {
+    flex: 0 0 100vw; width: 100vw; max-width: 100vw; margin: 0;
+  }
 }
