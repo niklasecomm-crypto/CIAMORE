@@ -2398,6 +2398,7 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
   .template-product .product__images {
     margin-left: calc(-1 * var(--outer));
     margin-right: calc(-1 * var(--outer));
+    margin-bottom: 3px;
   }
 }
 
