@@ -898,58 +898,19 @@
       if (total < 2) return;
       gallery.dataset.cmProgress = '1';
 
-      var wrap = document.createElement('div');
-      wrap.className = 'cm-gallery-progress';
-      wrap.innerHTML = '<div class="cm-gp__track"><div class="cm-gp__fill"></div></div>' +
-        '<div class="cm-gp__count"><span class="cm-gp__cur">1</span> / ' + total + '</div>';
-
-      var anchor = gallery.closest('product-images') || gallery;
-      anchor.appendChild(wrap);
-
-      var track = wrap.querySelector('.cm-gp__track');
-      var cur = wrap.querySelector('.cm-gp__cur');
-      track.style.setProperty('--total', total);
-      var idx = -1;
-      function setIdx(i) {
-        if (i < 0) i = 0; if (i > total - 1) i = total - 1;
-        if (i === idx) return;
-        idx = i;
-        track.style.setProperty('--idx', i);
-        cur.textContent = (i + 1);
-      }
-      setIdx(0);
-
-      /* Indikator am echten Bild-Element ausrichten (unten im sichtbaren Produktbild) */
-      function place() {
-        var img = slides[0].querySelector('.image-wrapper') || slides[0];
-        var ir = img.getBoundingClientRect();
-        var cr = anchor.getBoundingClientRect();
-        if (!ir.height) return;
-        var bottomWithin = ir.bottom - cr.top;
-        var t = bottomWithin - wrap.offsetHeight - 10;
-        if (t < 0) t = 0;
-        wrap.style.top = t + 'px';
-        wrap.style.bottom = 'auto';
-      }
-      requestAnimationFrame(place);
-      window.addEventListener('resize', place);
-      window.addEventListener('load', place);
-      setTimeout(place, 600);
-
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          var best = null, bestRatio = 0;
-          entries.forEach(function (e) {
-            if (e.isIntersecting && e.intersectionRatio > bestRatio) { bestRatio = e.intersectionRatio; best = e.target; }
-          });
-          if (best && bestRatio >= 0.5) { var i = slides.indexOf(best); if (i > -1) setIdx(i); }
-        }, { root: gallery, threshold: [0.5, 0.75, 1] });
-        slides.forEach(function (s) { io.observe(s); });
-      }
-      gallery.addEventListener('scroll', function () {
-        var w = gallery.clientWidth || 1;
-        setIdx(Math.round(gallery.scrollLeft / w));
-      }, { passive: true });
+      /* Ein Indikator pro Bild, direkt in den .image-wrapper (das sichtbare Produktbild).
+         Dadurch sitzt er immer exakt am Bildrand, ohne Messung; jedes Bild zeigt seinen eigenen Stand. */
+      slides.forEach(function (slide, i) {
+        var imgw = slide.querySelector('.image-wrapper') || slide;
+        if (imgw.querySelector('.cm-gallery-progress')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'cm-gallery-progress';
+        wrap.style.setProperty('--total', total);
+        wrap.style.setProperty('--idx', i);
+        wrap.innerHTML = '<div class="cm-gp__track"><div class="cm-gp__fill"></div></div>' +
+          '<div class="cm-gp__count">' + (i + 1) + ' / ' + total + '</div>';
+        imgw.appendChild(wrap);
+      });
     }
     if (document.readyState !== 'loading') init();
     else document.addEventListener('DOMContentLoaded', init);
