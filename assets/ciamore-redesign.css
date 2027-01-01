@@ -2385,9 +2385,10 @@ html body .radio__buttons .swatch__button[aria-checked="true"]{ background:#ffff
 /* XMS / Rabattcode-Box: weiche Beige-Flaeche statt Rand */
 html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f1e7e1 !important; border:0 !important; box-shadow:none !important; border-radius:12px !important; }
 
-/* ===== PDP Galerie-Fortschritt (mobil): Track + Segment + Zaehler ===== */
-.cm-gallery-progress { display: flex; align-items: center; gap: 14px; padding: 12px 20px 0; }
-.cm-gallery-progress .cm-gp__track { position: relative; flex: 1 1 auto; height: 2px; background: #e4d4cb; overflow: hidden; }
+/* ===== PDP Galerie-Fortschritt (mobil): im Bild unten, zentriert (Variante 2) ===== */
+.template-product .product__images { position: relative; }
+.cm-gallery-progress { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 7px; pointer-events: none; }
+.cm-gallery-progress .cm-gp__track { position: relative; width: 46%; height: 2px; background: #d9cabb; overflow: hidden; }
 .cm-gallery-progress .cm-gp__fill { position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% / var(--total, 1)); transform: translateX(calc(var(--idx, 0) * 100%)); background: #4a3a35; transition: transform .25s ease; }
-.cm-gallery-progress .cm-gp__count { flex: 0 0 auto; font-family: var(--cm-body); font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #6f564e; }
+.cm-gallery-progress .cm-gp__count { font-family: var(--cm-body); font-size: 13px; font-weight: 600; letter-spacing: .03em; color: #4a3a35; }
 @media (min-width: 750px) { .cm-gallery-progress { display: none; } }

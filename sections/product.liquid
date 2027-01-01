@@ -904,7 +904,7 @@
         '<div class="cm-gp__count"><span class="cm-gp__cur">1</span> / ' + total + '</div>';
 
       var anchor = gallery.closest('product-images') || gallery;
-      anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+      anchor.appendChild(wrap);
 
       var track = wrap.querySelector('.cm-gp__track');
       var cur = wrap.querySelector('.cm-gp__cur');
