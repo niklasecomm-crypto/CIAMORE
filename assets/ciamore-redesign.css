@@ -2392,3 +2392,11 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
 .cm-gallery-progress .cm-gp__fill { position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% / var(--total, 1)); transform: translateX(calc(var(--idx, 0) * 100%)); background: #4a3a35; transition: transform .25s ease; }
 .cm-gallery-progress .cm-gp__count { font-family: var(--cm-body); font-size: 8px; font-weight: 600; letter-spacing: .03em; color: #4a3a35; }
 @media (min-width: 750px) { .cm-gallery-progress { display: none; } }
+
+/* ===== PDP: Produktbilder mobil volle Breite (randlos), 1:1 bleibt ===== */
+@media (max-width: 749px) {
+  .template-product .product__images {
+    margin-left: calc(-1 * var(--outer));
+    margin-right: calc(-1 * var(--outer));
+  }
+}
