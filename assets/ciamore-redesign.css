@@ -324,7 +324,7 @@ mobile-menu .header__logo__link--drawer figure,
 }
 
 /* Gutschein-Box */
-.template-product .gg-gutscheincode-wrapper { border: 1.5px dashed #bfb3a1 !important; background: #fff !important;
+.template-product .gg-gutscheincode-wrapper { border: 0 !important; background: #f1e7e1 !important;
   padding: 14px 16px !important; font-family: var(--cm-body) !important;
 }
 .template-product .gg-gutscheincode-wrapper * { font-family: var(--cm-body) !important; }
@@ -2380,7 +2380,7 @@ html body .radio__buttons{ background:transparent !important; box-shadow:none !i
 html body .radio__buttons .swatch__button{ background:#efe2db !important; border:0 !important; box-shadow:none !important; outline:0 !important; border-radius:9px !important; }
 html body .radio__buttons .swatch__button:has(input:checked),
 html body .radio__buttons .swatch__button.is-selected,
-html body .radio__buttons .swatch__button[aria-checked="true"]{ background:#ffffff !important; box-shadow:0 1px 4px rgba(74,58,53,.14), inset 0 0 0 1px #e4d4cb !important; border:0 !important; }
+html body .radio__buttons .swatch__button[aria-checked="true"]{ background:#ffffff !important; box-shadow:0 1px 4px rgba(74,58,53,.14) !important; border:0 !important; }
 
 /* XMS / Rabattcode-Box: weiche Beige-Flaeche statt Rand */
 html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f1e7e1 !important; border:0 !important; box-shadow:none !important; border-radius:12px !important; }
@@ -2413,3 +2413,21 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
     flex: 0 0 100vw; width: 100vw; max-width: 100vw; margin: 0;
   }
 }
+
+/* ===== Größen-Pills: keine Ränder, nicht ausgewählt heller, ausgewählt dunkler ===== */
+.template-product .radio__fieldset .radio__button label {
+  border: 0;
+  background-color: var(--cm-soft);
+  color: var(--cm-ink);
+}
+.template-product .radio__fieldset .radio__button label:hover {
+  border: 0;
+  background-color: var(--cm-sand);
+}
+.template-product .radio__fieldset .radio__button input:checked ~ label {
+  border: 0;
+  background-color: var(--cm-ink);
+  color: #ffffff;
+}
+/* 20%-Box: Rand weg (falls die App noch einen setzt) */
+.template-product .gg-rabatt-wrapper { border: 0 !important; box-shadow: none !important; }
