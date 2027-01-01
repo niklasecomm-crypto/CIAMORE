@@ -919,6 +919,23 @@
       }
       setIdx(0);
 
+      /* Indikator am echten Bild-Element ausrichten (unten im sichtbaren Produktbild) */
+      function place() {
+        var img = slides[0].querySelector('.image-wrapper') || slides[0];
+        var ir = img.getBoundingClientRect();
+        var cr = anchor.getBoundingClientRect();
+        if (!ir.height) return;
+        var bottomWithin = ir.bottom - cr.top;
+        var t = bottomWithin - wrap.offsetHeight - 10;
+        if (t < 0) t = 0;
+        wrap.style.top = t + 'px';
+        wrap.style.bottom = 'auto';
+      }
+      requestAnimationFrame(place);
+      window.addEventListener('resize', place);
+      window.addEventListener('load', place);
+      setTimeout(place, 600);
+
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           var best = null, bestRatio = 0;
