@@ -884,6 +884,62 @@
   });
 </script>
 
+<script>
+  /* CIAMORE: PDP Galerie-Fortschrittsanzeige (mobil) */
+  (function () {
+    function init() {
+      var gallery = document.querySelector('.template-product .product__slides, .template-product [data-product-media-list]');
+      if (!gallery || gallery.dataset.cmProgress) return;
+      var slides = Array.prototype.filter.call(
+        gallery.querySelectorAll('.product__slide'),
+        function (s) { return !s.classList.contains('flickity-clone') && !s.classList.contains('product__photo--blank'); }
+      );
+      var total = slides.length;
+      if (total < 2) return;
+      gallery.dataset.cmProgress = '1';
+
+      var wrap = document.createElement('div');
+      wrap.className = 'cm-gallery-progress';
+      wrap.innerHTML = '<div class="cm-gp__track"><div class="cm-gp__fill"></div></div>' +
+        '<div class="cm-gp__count"><span class="cm-gp__cur">1</span> / ' + total + '</div>';
+
+      var anchor = gallery.closest('product-images') || gallery;
+      anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+
+      var track = wrap.querySelector('.cm-gp__track');
+      var cur = wrap.querySelector('.cm-gp__cur');
+      track.style.setProperty('--total', total);
+      var idx = -1;
+      function setIdx(i) {
+        if (i < 0) i = 0; if (i > total - 1) i = total - 1;
+        if (i === idx) return;
+        idx = i;
+        track.style.setProperty('--idx', i);
+        cur.textContent = (i + 1);
+      }
+      setIdx(0);
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          var best = null, bestRatio = 0;
+          entries.forEach(function (e) {
+            if (e.isIntersecting && e.intersectionRatio > bestRatio) { bestRatio = e.intersectionRatio; best = e.target; }
+          });
+          if (best && bestRatio >= 0.5) { var i = slides.indexOf(best); if (i > -1) setIdx(i); }
+        }, { root: gallery, threshold: [0.5, 0.75, 1] });
+        slides.forEach(function (s) { io.observe(s); });
+      }
+      gallery.addEventListener('scroll', function () {
+        var w = gallery.clientWidth || 1;
+        setIdx(Math.round(gallery.scrollLeft / w));
+      }, { passive: true });
+    }
+    if (document.readyState !== 'loading') init();
+    else document.addEventListener('DOMContentLoaded', init);
+    window.addEventListener('load', init);
+  })();
+</script>
+
 {% schema %}
 {
   "name": "Product pages",
