@@ -2498,3 +2498,26 @@ html body.template-product .radio__fieldset,
 html body.template-product .radio__fieldset--swatches { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
 html[data-fbt] body.template-product .bogos-fbt-upsell-container { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
 html body.template-product .bogos-fbt-product-item-select-variant { border-color: var(--cm-divider) !important; }
+
+/* Ausverkaufte Größe: anklickbar, und WENN ausgewählt -> dunkelbraun + weiße Schrift + durchgestrichen */
+html body.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.sold-out:checked + label,
+html body.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.unavailable:checked + label {
+  background-color: var(--cm-ink) !important;
+  color: #ffffff !important;
+  text-decoration: line-through !important;
+}
+
+/* Größentabelle (hinter dem "?"): Linien = Divider, jede Schrift = Dunkelbraun wie Produkttitel */
+html body .size-chart-scroll table,
+html body .size-chart-scroll table tr,
+html body .size-chart-scroll table td,
+html body .size-chart-scroll table th,
+html body .cm-bvo-chart__rte table,
+html body .cm-bvo-chart__rte td,
+html body .cm-bvo-chart__rte th { border-color: var(--cm-divider) !important; }
+html body .size-chart-scroll table,
+html body .size-chart-scroll table td,
+html body .size-chart-scroll table th,
+html body .cm-bvo-chart__rte,
+html body .cm-bvo-chart__rte td,
+html body .cm-bvo-chart__rte th { color: var(--cm-ink) !important; }
