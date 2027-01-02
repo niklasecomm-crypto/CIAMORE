@@ -2502,3 +2502,10 @@ html body.template-product .return-accordion { border-top-color: var(--cm-divide
 /* Versand-Tabelle */
 html body.template-product .shipping-table,
 html body.template-product .shipping-table td { border-color: var(--cm-divider) !important; }
+
+/* Nachtrag: wirklich ALLE Produkt-Trennstriche auf denselben hellen Ton */
+html body.template-product .product__block { border-bottom-color: var(--cm-divider) !important; }
+html body.template-product .radio__fieldset,
+html body.template-product .radio__fieldset--swatches { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
+html body.template-product .bogos-fbt-upsell-container { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
+html body.template-product .bogos-fbt-product-item-select-variant { border-color: var(--cm-divider) !important; }
