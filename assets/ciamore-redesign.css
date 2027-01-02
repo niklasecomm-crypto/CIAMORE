@@ -137,7 +137,7 @@ input[type="email"], input[type="text"], input[type="search"], input[type="tel"]
 .product-item .quick-add__holder {
   position: absolute !important;
   right: 8px; bottom: 8px; left: auto !important; top: auto !important;
-  width: 40px !important; height: 40px !important;
+  width: 32px !important; height: 32px !important;
   opacity: 1 !important; visibility: visible !important; transform: none !important;
   z-index: 4;
 }
@@ -145,7 +145,7 @@ input[type="email"], input[type="text"], input[type="search"], input[type="tel"]
 .product-item .quick-add__holder { animation: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: transparent !important; }
 .product-item .quick-add__button::after, .product-item .quick-add__button::before { display: none !important; }
 .product-item .quick-add__button {
-  width: 40px !important; height: 40px !important; min-width: 0 !important;
+  width: 32px !important; height: 32px !important; min-width: 0 !important;
   padding: 0 !important;
   border-radius: 9px !important;
   background: #fff !important; color: var(--cm-ink) !important;
@@ -159,14 +159,14 @@ input[type="email"], input[type="text"], input[type="search"], input[type="tel"]
 .product-item .quick-add__button .btn__plus {
   /* altes Warenkorb-Symbol aus dem Theme (Tasche mit Plus) */
   display: inline-block !important; position: static !important; opacity: 1 !important; transform: none !important;
-  --icon-size: 20px; width: 20px !important; height: 20px !important; margin: 0 !important;
+  --icon-size: 16px; width: 16px !important; height: 16px !important; margin: 0 !important;
   color: var(--cm-ink) !important; background: var(--cm-ink) !important;
 }
 .product-item .quick-add__button .btn__plus::before,
 .product-item .quick-add__button .btn__plus::after { background: var(--cm-ink) !important; }
 @media (max-width: 749px) {
-  .product-item .quick-add__holder { width: 36px !important; height: 36px !important; }
-  .product-item .quick-add__button { width: 36px !important; height: 36px !important; }
+  .product-item .quick-add__holder { width: 30px !important; height: 30px !important; }
+  .product-item .quick-add__button { width: 30px !important; height: 30px !important; }
 }
 
 /* =====================================================================
