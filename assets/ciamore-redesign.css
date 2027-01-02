@@ -2480,4 +2480,8 @@ html body .product-item__image, html body .product-item__image img {
 }
 
 /* "?"-Groessenhilfe-Kaestchen abgerundet wie die Groessen-Boxen */
-html body .btn-question-mark { border-radius: 9px !important; }
+html body .btn-question-mark { border-radius: 4px !important; }
+
+/* Veredelung: innere Pillen konzentrisch zum 9px-Container (9px minus 4px Abstand) */
+html body .radio__fieldset--swatches .radio__buttons .swatch__button,
+html body .radio__fieldset--swatches .radio__buttons .swatch__button[aria-checked="true"] { border-radius: 5px !important; }
