@@ -2458,12 +2458,13 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
    Selected-Zustand hat eigene Quell-Regel weiter oben. */
 .template-product .radio__fieldset .radio__button label { border: 0 !important; }
 
-/* Nicht verfügbare Größen: normaler heller Look, NUR durchgestrichen (nicht ausgegraut) */
+/* Nicht verfügbare Größen: dezent ausgegraut im Rosé-Grau-Schema, durchgestrichen.
+   Hintergrund = Divider-Ton, Schrift gedämpft (--cm-faint), kein Hart-Grau. */
 .template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.sold-out + label,
 .template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.unavailable + label,
 .template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input:disabled + label {
-  background-color: var(--cm-soft) !important;
-  color: var(--cm-ink) !important;
+  background-color: var(--cm-divider) !important;
+  color: var(--cm-faint) !important;
   text-decoration: line-through !important;
 }
 
@@ -2497,34 +2498,3 @@ html body.template-product .radio__fieldset,
 html body.template-product .radio__fieldset--swatches { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
 html[data-fbt] body.template-product .bogos-fbt-upsell-container { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
 html body.template-product .bogos-fbt-product-item-select-variant { border-color: var(--cm-divider) !important; }
-
-/* ===== Veredelung wie die Größenauswahl: helle Chips, ausgewählt dunkelbraun + weiße Schrift ===== */
-/* Container: kein Segmented-/Box-Look mehr, Chips stehen einzeln wie bei den Größen */
-html body.template-product .radio__fieldset--swatches .radio__buttons {
-  background: transparent !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  gap: 8px !important;
-  border-radius: 0 !important;
-}
-html body.template-product .radio__fieldset--swatches .radio__buttons::before,
-html body.template-product .radio__fieldset--swatches .radio__buttons::after { content: none !important; display: none !important; }
-/* Chip unausgewählt: heller Rosé wie Größen, dunkle Schrift */
-html body.template-product .radio__fieldset--swatches .swatch__button {
-  background: var(--cm-soft) !important;
-  border-radius: 9px !important;
-  box-shadow: none !important;
-}
-html body.template-product .radio__fieldset--swatches .swatch__button::after { color: var(--cm-ink) !important; }
-/* Chip ausgewählt: dunkelbraun + weiße Schrift wie ausgewählte Größe */
-html body.template-product .radio__fieldset--swatches .swatch__button[aria-checked="true"],
-html body.template-product .radio__fieldset--swatches .swatch__button:has(input:checked) {
-  background: var(--cm-ink) !important;
-  box-shadow: none !important;
-}
-html body.template-product .radio__fieldset--swatches .swatch__button[aria-checked="true"]::after,
-html body.template-product .radio__fieldset--swatches .swatch__button:has(input:checked)::after { color: #ffffff !important; }
-/* Ausverkauft (z.B. Platin): nur durchgestrichen, sonst normaler Look */
-html body.template-product .radio__fieldset--swatches .swatch__button:has(input.sold-out)::after,
-html body.template-product .radio__fieldset--swatches .swatch__button:has(input.unavailable)::after,
-html body.template-product .radio__fieldset--swatches .swatch__button.cm-so::after { text-decoration: line-through !important; }
