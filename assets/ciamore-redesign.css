@@ -2509,3 +2509,5 @@ html body.template-product .radio__fieldset,
 html body.template-product .radio__fieldset--swatches { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
 html body.template-product .bogos-fbt-upsell-container { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
 html body.template-product .bogos-fbt-product-item-select-variant { border-color: var(--cm-divider) !important; }
+/* FBT-Box: Kante hat hoehere Spezifitaet ([data-fbt]) -> auf Token heben */
+html[data-fbt] body.template-product .bogos-fbt-upsell-container { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
