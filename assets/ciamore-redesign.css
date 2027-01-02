@@ -2458,33 +2458,12 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
    Selected-Zustand hat eigene Quell-Regel weiter oben. */
 .template-product .radio__fieldset .radio__button label { border: 0 !important; }
 
-/* ===== Einheitlicher "nicht verfügbar"-Zustand: Größen + Veredelung/Swatches =====
-   Dezent ausgegraut im Rosé-Grau (Divider-Hintergrund, --cm-faint-Schrift), durchgestrichen.
-   Bleibt ausgegraut AUCH wenn angeklickt/ausgewählt (kein dunkles "ausgewählt"). */
-html body.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.sold-out + label,
-html body.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.unavailable + label,
-html body.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input:disabled + label,
-html body.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.sold-out:checked + label,
-html body.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.unavailable:checked + label,
-html body.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.sold-out:checked ~ label,
-html body.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.unavailable:checked ~ label {
+/* Nicht verfügbare Größen: dezent ausgegraut im Rosé-Grau-Schema, durchgestrichen.
+   Hintergrund = Divider-Ton, Schrift gedämpft (--cm-faint), kein Hart-Grau. */
+.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.sold-out + label,
+.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.unavailable + label,
+.template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input:disabled + label {
   background-color: var(--cm-divider) !important;
-  color: var(--cm-faint) !important;
-  text-decoration: line-through !important;
-}
-/* Veredelung/Swatches (z.B. Platin ausverkauft): gleicher Look, auch wenn ausgewählt */
-html body .radio__fieldset--swatches .swatch__button:has(input.sold-out),
-html body .radio__fieldset--swatches .swatch__button:has(input.unavailable),
-html body .radio__fieldset--swatches .swatch__button.cm-so,
-html body .radio__fieldset--swatches .swatch__button:has(input.sold-out)[aria-checked="true"],
-html body .radio__fieldset--swatches .swatch__button:has(input:checked.sold-out),
-html body .radio__fieldset--swatches .swatch__button.cm-so[aria-checked="true"] {
-  background: var(--cm-divider) !important;
-  box-shadow: none !important;
-}
-html body .radio__fieldset--swatches .swatch__button:has(input.sold-out)::after,
-html body .radio__fieldset--swatches .swatch__button:has(input.unavailable)::after,
-html body .radio__fieldset--swatches .swatch__button.cm-so::after {
   color: var(--cm-faint) !important;
   text-decoration: line-through !important;
 }
