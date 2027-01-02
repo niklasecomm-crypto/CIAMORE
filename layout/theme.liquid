@@ -480,6 +480,29 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 <script>
+/* USP-Laufband: Icon-Bilder in Markenbraun einfaerben (Bild als Maske, exakte Farbe) */
+(function(){
+  var BROWN='#4a3a35';
+  var BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  function tint(img){
+    if(img.dataset.cmTinted) return;
+    var url=img.currentSrc||img.getAttribute('src');
+    if(!url||url===BLANK) return;
+    img.dataset.cmTinted='1';
+    img.style.setProperty('background-color',BROWN,'important');
+    img.style.setProperty('-webkit-mask','url("'+url+'") center/contain no-repeat','important');
+    img.style.setProperty('mask','url("'+url+'") center/contain no-repeat','important');
+    img.setAttribute('src',BLANK);
+  }
+  function run(){ document.querySelectorAll('.cm-usp__icon').forEach(tint); }
+  document.addEventListener('DOMContentLoaded',run);
+  setTimeout(run,800); setTimeout(run,2500);
+  var t=0;
+  new MutationObserver(function(){ if(t)return; t=1; setTimeout(function(){t=0;run();},60); })
+    .observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<script>
   window.__cmSwatchList = {{ settings.swatch_color_list | json }};
   window.__cmFilesBase = '{{ 'x.png' | file_url | split: 'x.png' | first }}';
   window.__cmSwatchNames = {{ 'general.swatches.color' | t | json }};
