@@ -2478,3 +2478,6 @@ html body .bogos-bundle-page-banner img,
 html body .product-item__image, html body .product-item__image img {
   border-radius: 0 !important;
 }
+
+/* "?"-Groessenhilfe-Kaestchen abgerundet wie die Groessen-Boxen */
+html body .btn-question-mark { border-radius: 9px !important; }
