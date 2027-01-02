@@ -1464,10 +1464,10 @@ html body.template-product .radio__fieldset--swatches tooltip-component::after {
 html body.template-product .tooltip-default { display: none !important; }
 
 /* Benefits Produktseite: ruhiges Raster mit Haarlinien und den Original-Icons (keine Pills, kein dunkler Kasten) */
-.cm-usp { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #e4d4cb; }
-.cm-usp__item { display: flex; align-items: center; gap: 10px; padding: 14px 10px 14px 2px; border-bottom: 1px solid #e4d4cb; min-width: 0; }
+.cm-usp { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--cm-divider); }
+.cm-usp__item { display: flex; align-items: center; gap: 10px; padding: 14px 10px 14px 2px; border-bottom: 1px solid var(--cm-divider); min-width: 0; }
 .cm-usp__item:not(.cm-usp__item--wide):nth-child(odd) { padding-left: 14px; position: relative; }
-.cm-usp__item:not(.cm-usp__item--wide):nth-child(odd)::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 1px; background: #e4d4cb; }
+.cm-usp__item:not(.cm-usp__item--wide):nth-child(odd)::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 1px; background: var(--cm-divider); }
 .cm-usp__item--wide { grid-column: 1 / -1; }
 .cm-usp__icon { flex: 0 0 22px; width: 22px; height: 22px; object-fit: contain; }
 .cm-usp__item--wide .cm-usp__icon { flex-basis: 26px; width: 26px; height: 26px; }
@@ -1536,8 +1536,8 @@ html[data-fbt="dark"] body.template-product .bogos-fbt-upsell-body-item-checkbox
 
 /* Versand / Rücksendung: abgesetzt von den Details, Plus ohne Hintergrund, Aufklappen wie bei den FAQs */
 html body.template-product .shopify-section:has(.shipping-accordion) { margin-top: 22px; }
-html body.template-product .shipping-accordion { border-top: 1px solid #ebddd5 !important; }
-html body.template-product .shipping-accordion, html body.template-product .return-accordion { border-bottom: 1px solid #ebddd5 !important; padding: 0 !important; }
+html body.template-product .shipping-accordion { border-top: 1px solid var(--cm-divider) !important; }
+html body.template-product .shipping-accordion, html body.template-product .return-accordion { border-bottom: 1px solid var(--cm-divider) !important; padding: 0 !important; }
 html body.template-product .shipping-accordion summary, html body.template-product .return-accordion summary {
   margin: 0 !important; padding: 18px 2px !important; font-size: 15.5px !important; font-weight: 700 !important; color: #4a3a35 !important; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
@@ -1720,8 +1720,8 @@ html body .product-quick-add__form__inner .radio__fieldset--swatches tooltip-com
 .drawer--cart .drawer__empty__menu:has(.drawer__menu--products:not([style*="none"]))::before { display: none !important; }
 
 /* Produktseite Versand-Akkordeon: Tabellen luftig wie im alten Shop */
-body.template-product .shipping-table { border: 1px solid #f0e4dd !important; border-collapse: collapse !important; width: 100%; margin-bottom: 24px !important; }
-body.template-product .shipping-table td { padding: 12px 14px !important; border: 1px solid #f0e4dd !important; font-size: 15px !important; vertical-align: middle; }
+body.template-product .shipping-table { border: 1px solid var(--cm-divider) !important; border-collapse: collapse !important; width: 100%; margin-bottom: 24px !important; }
+body.template-product .shipping-table td { padding: 12px 14px !important; border: 1px solid var(--cm-divider) !important; font-size: 15px !important; vertical-align: middle; }
 body.template-product .shipping-table td:first-child { width: 38%; }
 body.template-product .shipping-content .subtitle { margin-bottom: 26px !important; }
 body.template-product .shipping-content .shipping-zone { margin: 0 0 10px !important; }
@@ -2486,28 +2486,15 @@ html body .btn-question-mark { border-radius: 4px !important; }
 html body .radio__fieldset--swatches .radio__buttons .swatch__button,
 html body .radio__fieldset--swatches .radio__buttons .swatch__button[aria-checked="true"] { border-radius: 5px !important; }
 
-/* ===== Einheitliche, weiche Trennstriche auf der Produktseite ===== */
-:root { --cm-divider: #f4efe9; }
-/* Haupt-Trennstriche zwischen den Produkt-Bloecken (20%-Box/Veredelung/Groesse/Benefits) */
-html body.template-product .product__block { border-top-color: var(--cm-divider) !important; }
-/* Benefit-Leiste: waagerechte + senkrechte Linie */
-html body .cm-usp { border-top-color: var(--cm-divider) !important; }
-html body .cm-usp__item { border-bottom-color: var(--cm-divider) !important; }
-html body .cm-usp__item:not(.cm-usp__item--wide):nth-child(odd)::before { background: var(--cm-divider) !important; }
-/* Produkt-Infobox (Material/Steine/Veredelung/Wasserfest) */
-html body.template-product .cm-specs[data-v="lines"] .cm-specs__row { border-bottom-color: var(--cm-divider) !important; }
-/* Versand- und Ruecksende-Akkordeon */
-html body.template-product .shipping-accordion,
-html body.template-product .return-accordion { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
-/* Versand-Tabelle */
-html body.template-product .shipping-table,
-html body.template-product .shipping-table td { border-color: var(--cm-divider) !important; }
 
-/* Nachtrag: wirklich ALLE Produkt-Trennstriche auf denselben hellen Ton */
-html body.template-product .product__block { border-bottom-color: var(--cm-divider) !important; }
+/* ===== Trennstrich-Farbe: EINE Stelle (Token) steuert alles ===== */
+/* Farbe aendern = nur diese Zeile anpassen. Clay-eigene Striche (cm-usp, shipping,
+   return, shipping-table, cm-specs) referenzieren den Token direkt an ihrer Quelle.
+   Die folgenden Striche kommen aus dem Basis-Theme (Broadcast) und werden hier
+   auf denselben Token gehoben: */
+:root { --cm-divider: #f4efe9; }
+html body.template-product .product__block { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
 html body.template-product .radio__fieldset,
 html body.template-product .radio__fieldset--swatches { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
-html body.template-product .bogos-fbt-upsell-container { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
-html body.template-product .bogos-fbt-product-item-select-variant { border-color: var(--cm-divider) !important; }
-/* FBT-Box: Kante hat hoehere Spezifitaet ([data-fbt]) -> auf Token heben */
 html[data-fbt] body.template-product .bogos-fbt-upsell-container { border-top-color: var(--cm-divider) !important; border-bottom-color: var(--cm-divider) !important; }
+html body.template-product .bogos-fbt-product-item-select-variant { border-color: var(--cm-divider) !important; }
