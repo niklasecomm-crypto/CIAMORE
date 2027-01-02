@@ -1387,7 +1387,7 @@ html body .cm-pdp-tile--icon {
 }
 html body .cm-pdp-tile--icon:first-child { padding-left: 0 !important; }
 html body .cm-pdp-tile--icon + .cm-pdp-tile--icon::before {
-  content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 1px; background: #e4d4cb;
+  content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 1px; background: var(--cm-divider);
 }
 html body .cm-pdp-tile--icon span { color: #6f564e !important; }
 
@@ -2458,13 +2458,13 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
    Selected-Zustand hat eigene Quell-Regel weiter oben. */
 .template-product .radio__fieldset .radio__button label { border: 0 !important; }
 
-/* Nicht verfügbare Größen: gleicher heller Look wie verfügbare (nicht ausgegraut),
-   nur der Text durchgestrichen – wie bei ausverkauften Varianten. */
+/* Nicht verfügbare Größen: dezent ausgegraut im Rosé-Grau-Schema, durchgestrichen.
+   Hintergrund = Divider-Ton, Schrift gedämpft (--cm-faint), kein Hart-Grau. */
 .template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.sold-out + label,
 .template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.unavailable + label,
 .template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input:disabled + label {
-  background-color: var(--cm-soft) !important;
-  color: var(--cm-ink) !important;
+  background-color: var(--cm-divider) !important;
+  color: var(--cm-faint) !important;
   text-decoration: line-through !important;
 }
 
