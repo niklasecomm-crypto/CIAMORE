@@ -2487,7 +2487,7 @@ html body .radio__fieldset--swatches .radio__buttons .swatch__button,
 html body .radio__fieldset--swatches .radio__buttons .swatch__button[aria-checked="true"] { border-radius: 5px !important; }
 
 /* ===== Einheitliche, weiche Trennstriche auf der Produktseite ===== */
-:root { --cm-divider: #efe7df; }
+:root { --cm-divider: #f4efe9; }
 /* Haupt-Trennstriche zwischen den Produkt-Bloecken (20%-Box/Veredelung/Groesse/Benefits) */
 html body.template-product .product__block { border-top-color: var(--cm-divider) !important; }
 /* Benefit-Leiste: waagerechte + senkrechte Linie */
