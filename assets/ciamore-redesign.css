@@ -2458,13 +2458,12 @@ html body .gg-rabatt-wrapper, html body .gg-gutscheincode-wrapper{ background:#f
    Selected-Zustand hat eigene Quell-Regel weiter oben. */
 .template-product .radio__fieldset .radio__button label { border: 0 !important; }
 
-/* Nicht verfügbare Größen: dezent ausgegraut im Rosé-Grau-Schema, durchgestrichen.
-   Hintergrund = Divider-Ton, Schrift gedämpft (--cm-faint), kein Hart-Grau. */
+/* Nicht verfügbare Größen: normaler heller Rosé-Look wie verfügbare, NUR durchgestrichen, bleibt anklickbar. */
 .template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.sold-out + label,
 .template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input.unavailable + label,
 .template-product .radio__fieldset:not(.radio__fieldset--swatches) .radio__button input:disabled + label {
-  background-color: var(--cm-divider) !important;
-  color: var(--cm-faint) !important;
+  background-color: var(--cm-soft) !important;
+  color: var(--cm-ink) !important;
   text-decoration: line-through !important;
 }
 
