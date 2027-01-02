@@ -442,7 +442,7 @@ document.addEventListener('DOMContentLoaded', function () {
     [/^This item:?$/,'Dieser Artikel'],
     [/\((\d+\s?%)\s*OFF\)/g,'($1 Rabatt)'],
     [/\((\d+)\s*products?\)/g,'($1 Produkte)'],
-    [/\((\d+)\s*product\(s\)\)/gi,'($1 Produkte)'],
+    [/\((\d+)\s*product\(s\)\)/gi,function(m,n){return '('+n+(n==='1'?' Produkt':' Produkte')+')';}],
     [/\bitem\(s\)/g,'Artikel'],
     [/^\(s\)$/,''],[/^OFF$/,'Rabatt'],[/^(\d+\s?%)\s*OFF$/i,'$1 Rabatt'],
     [/^(\d+\s+)?items?$/,function(m,a){return (a||'')+'Artikel';}],
